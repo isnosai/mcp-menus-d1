@@ -1,0 +1,2023 @@
+{
+ "recetas": [
+  {
+   "id": "huevos-pericos",
+   "nombre": "Huevos pericos con arepa",
+   "comidas": [
+    "desayuno"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "huevo",
+     "por_persona": 2,
+     "opciones": [
+      "12000291",
+      "12003315"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arepa",
+     "por_persona": 2,
+     "opciones": [
+      "12006920"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 30,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 20,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 5,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 1,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 15,
+     "pasos": [
+      "Sofríe la cebolla y el tomate picados en una sartén con un poco de aceite.",
+      "Agrega los huevos batidos con sal y revuelve a fuego bajo hasta que cuajen.",
+      "Asa las arepas en la misma sartén o en un budare, 4 minutos por lado."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas",
+      "sanduchera"
+     ],
+     "tiempo_min": 10,
+     "pasos": [
+      "Mezcla los huevos batidos con tomate, cebolla y sal en un recipiente apto para microondas.",
+      "Cocina 1 minuto, revuelve y cocina 30 a 60 segundos más hasta que cuajen.",
+      "Calienta las arepas en la sanduchera unos 5 minutos."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas"
+     ],
+     "tiempo_min": 8,
+     "pasos": [
+      "Mezcla los huevos batidos con tomate, cebolla y sal en un recipiente apto para microondas.",
+      "Cocina 1 minuto, revuelve y cocina 30 a 60 segundos más.",
+      "Calienta las arepas envueltas en una servilleta húmeda, 40 segundos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chocolate-pan-queso",
+   "nombre": "Chocolate con pan y queso",
+   "comidas": [
+    "desayuno"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "chocolate de mesa",
+     "por_persona": 20,
+     "opciones": [
+      "12001919"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "leche",
+     "por_persona": 200,
+     "opciones": [
+      "12000094"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "pan tajado",
+     "por_persona": 60,
+     "opciones": [
+      "12000050"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 40,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 10,
+     "pasos": [
+      "Calienta la leche con el chocolate partido en una olla, batiendo hasta que hierva y espume.",
+      "Sirve con el pan y el queso en tajadas (el queso se puede meter en el chocolate)."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas"
+     ],
+     "tiempo_min": 6,
+     "pasos": [
+      "Calienta la leche 2 minutos, agrega el chocolate rallado, revuelve y calienta 1 minuto más. Bátelo con molinillo o tenedor para que espume.",
+      "Sirve con el pan y el queso."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arepa-queso-cafe",
+   "nombre": "Arepa con queso y café con leche",
+   "comidas": [
+    "desayuno"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "arepa",
+     "por_persona": 2,
+     "opciones": [
+      "12006920"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 50,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "café",
+     "por_persona": 10,
+     "opciones": [
+      "12002417"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "leche",
+     "por_persona": 150,
+     "opciones": [
+      "12000094"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "panela",
+     "por_persona": 15,
+     "opciones": [
+      "12002415"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 12,
+     "pasos": [
+      "Asa las arepas en sartén o budare y rellénalas con queso para que se derrita.",
+      "Prepara el café en agua caliente con panela y agrega la leche caliente."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "sanduchera",
+      "microondas"
+     ],
+     "tiempo_min": 10,
+     "pasos": [
+      "Abre las arepas, rellénalas con queso y ponlas en la sanduchera 5 minutos.",
+      "Calienta agua y leche en el microondas y prepara el café con panela."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arroz-con-pollo",
+   "nombre": "Arroz con pollo",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "arroz",
+     "por_persona": 80,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "pollo",
+     "por_persona": 130,
+     "opciones": [
+      "12001277",
+      "12002595"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arveja",
+     "por_persona": 40,
+     "opciones": [
+      "12006459"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "zanahoria",
+     "por_persona": 40,
+     "opciones": [
+      "12002258"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 30,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 5,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Dora el pollo en trozos con aceite, ajo y sal en una olla. Retíralo.",
+      "Sofríe la cebolla y la zanahoria picadas, agrega el arroz y revuelve 2 minutos.",
+      "Agrega agua (el doble del arroz), el pollo y la arveja. Tapa a fuego bajo 20 minutos.",
+      "Termina con cilantro picado."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "olla_arrocera"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Pon en la olla arrocera el arroz, el doble de agua, sal, ajo, la cebolla y la zanahoria picadas, la arveja y el pollo en trozos pequeños con una cucharada de aceite.",
+      "Cierra y deja que la olla termine el ciclo. Reposa 5 minutos, revuelve y termina con cilantro picado."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "olla_arrocera"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Dora el pollo en trozos con aceite, ajo y sal en una sartén, y luego la cebolla y la zanahoria.",
+      "Pásalo todo a la olla arrocera con el arroz, la arveja y el doble de agua, y deja que termine el ciclo.",
+      "Reposa 5 minutos y termina con cilantro picado."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frijoles-arroz-platano",
+   "nombre": "Fríjoles con arroz y plátano maduro",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "fríjol",
+     "por_persona": 70,
+     "opciones": [
+      "12000041"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arroz",
+     "por_persona": 70,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "plátano",
+     "por_persona": 150,
+     "opciones": [
+      "12000110"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "zanahoria",
+     "por_persona": 30,
+     "opciones": [
+      "12002258"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 50,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aguacate",
+     "por_persona": 0.5,
+     "opciones": [
+      "12006122"
+     ],
+     "basico": false
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "olla_a_presion",
+      "estufa"
+     ],
+     "tiempo_min": 60,
+     "pasos": [
+      "Remoja los fríjoles desde la noche anterior.",
+      "Cocínalos en olla a presión con zanahoria 35 minutos después del pito.",
+      "Agrega el sofrito de tomate y cebolla y deja espesar 10 minutos.",
+      "Cocina el arroz en otra olla y fríe el plátano maduro en tajadas."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 150,
+     "pasos": [
+      "Remoja los fríjoles desde la noche anterior.",
+      "Cocínalos en olla normal a fuego medio unas 2 horas, agregando agua caliente si hace falta.",
+      "Agrega el sofrito y deja espesar. Cocina el arroz aparte y fríe el plátano."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "olla_a_presion",
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 70,
+     "pasos": [
+      "Remoja los fríjoles desde la noche anterior y cocínalos en olla a presión eléctrica 40 minutos con zanahoria y el sofrito.",
+      "Cocina el arroz en la misma olla en modo arroz después de los fríjoles, o en olla arrocera.",
+      "Pon el plátano en tajadas con una gota de aceite en la freidora de aire a 190 °C por 12 minutos."
+     ]
+    }
+   ],
+   "remojo": "los fríjoles"
+  },
+  {
+   "id": "lentejas-arroz",
+   "nombre": "Lentejas guisadas con arroz",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "lenteja",
+     "por_persona": 70,
+     "opciones": [
+      "12000042"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arroz",
+     "por_persona": 70,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 100,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "zanahoria",
+     "por_persona": 30,
+     "opciones": [
+      "12002258"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 50,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aguacate",
+     "por_persona": 0.5,
+     "opciones": [
+      "12006122"
+     ],
+     "basico": false
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Lava las lentejas (no necesitan remojo) y cocínalas con papa y zanahoria en cubos, 25 minutos.",
+      "Agrega el sofrito de tomate y cebolla y deja espesar 5 minutos.",
+      "Cocina el arroz aparte."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "olla_a_presion"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Pon lentejas, papa, zanahoria, el sofrito y agua en la olla a presión. 12 minutos después del pito.",
+      "Cocina el arroz en la misma olla después, o aparte."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Pon las lentejas lavadas con papa y zanahoria en cubos y el triple de agua en un recipiente grande, tapado con ventilación. 20 minutos a potencia alta, revolviendo cada 7.",
+      "Agrega el sofrito (tomate y cebolla picados, cocidos 3 minutos aparte con una gota de aceite) y 5 minutos más.",
+      "Arroz en el microondas: el doble de agua, 10 minutos a potencia alta y 8 a media."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "olla_arrocera"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Lava las lentejas y cocínalas en la estufa con papa y zanahoria en cubos, 25 minutos.",
+      "Agrega el sofrito de tomate y cebolla y deja espesar 5 minutos.",
+      "Mientras tanto, el arroz en la olla arrocera con el doble de agua y sal. Sirve con aguacate."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "garbanzos-guisados",
+   "nombre": "Garbanzos guisados con arroz",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "garbanzo",
+     "por_persona": 70,
+     "opciones": [
+      "12000044"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arroz",
+     "por_persona": 70,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "zanahoria",
+     "por_persona": 40,
+     "opciones": [
+      "12002258"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 50,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 5,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "olla_a_presion",
+      "estufa"
+     ],
+     "tiempo_min": 50,
+     "pasos": [
+      "Remoja los garbanzos desde la noche anterior.",
+      "Cocínalos en olla a presión 25 minutos con zanahoria.",
+      "Agrega sofrito con ajo y deja espesar. Sirve con arroz.",
+      "Termina con cilantro picado."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 120,
+     "pasos": [
+      "Remoja los garbanzos desde la noche anterior y cocínalos en olla normal unas 1,5 horas.",
+      "Agrega sofrito con ajo y deja espesar. Sirve con arroz.",
+      "Termina con cilantro picado."
+     ]
+    }
+   ],
+   "remojo": "los garbanzos"
+  },
+  {
+   "id": "pasta-bolonesa",
+   "nombre": "Spaghetti a la boloñesa",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "spaghetti",
+     "por_persona": 100,
+     "opciones": [
+      "12000286"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "carne molida",
+     "por_persona": 100,
+     "opciones": [
+      "12006573"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "salsa de tomate",
+     "por_persona": 50,
+     "opciones": [
+      "12000266"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 30,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 5,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 25,
+     "pasos": [
+      "Cocina el spaghetti en agua con sal según el paquete.",
+      "Dora la carne con cebolla, ajo y sal; agrega la salsa de tomate y un poco de agua y deja reducir 10 minutos.",
+      "Sirve la pasta con la salsa encima."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas"
+     ],
+     "tiempo_min": 25,
+     "pasos": [
+      "Cocina la pasta en un recipiente grande con agua y sal en el microondas, 10 a 12 minutos, revolviendo a mitad.",
+      "Cocina la carne con cebolla y ajo en otro recipiente tapado 5 minutos, desmenuza, agrega la salsa y 3 minutos más."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "muslos-papas",
+   "nombre": "Muslos de pollo con papas doradas",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "pollo (muslos)",
+     "por_persona": 200,
+     "opciones": [
+      "12001273"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 200,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 20,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Adoba los muslos con limón, ajo y sal.",
+      "Corta las papas en gajos con un poco de aceite y sal.",
+      "Cocina los muslos a 190 °C por 22 minutos, volteando a mitad. Luego las papas 18 minutos."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "horno"
+     ],
+     "tiempo_min": 55,
+     "pasos": [
+      "Adoba los muslos con limón, ajo y sal.",
+      "Ponlos en una bandeja con las papas en gajos, aceite y sal.",
+      "Hornea a 200 °C por 45 minutos, volteando a mitad."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Adoba los muslos con limón, ajo y sal y dóralos en sartén tapada a fuego medio 25 minutos, volteando.",
+      "Cocina las papas en agua con sal 15 minutos y dóralas en la misma sartén."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tilapia-ensalada",
+   "nombre": "Tilapia con papa y ensalada de tomate",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos",
+    "pescetariano"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "tilapia",
+     "por_persona": 130,
+     "opciones": [
+      "12001958"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 180,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 60,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 20,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 20,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Adoba la tilapia con limón y sal. Cocínala a 190 °C por 10 a 12 minutos.",
+      "Haz las papas en gajos en la freidora antes, 18 minutos.",
+      "Ensalada: tomate y cebolla en rodajas con limón y sal."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Cocina las papas en agua con sal 20 minutos.",
+      "Dora la tilapia adobada con limón y sal en sartén con aceite, 3 a 4 minutos por lado.",
+      "Ensalada de tomate y cebolla con limón."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "horno"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Hornea las papas en gajos a 200 °C por 25 minutos.",
+      "Agrega la tilapia adobada a la bandeja los últimos 12 minutos.",
+      "Ensalada de tomate y cebolla con limón."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sudado-pollo",
+   "nombre": "Sudado de pollo con papa y arroz",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "pollo (muslos)",
+     "por_persona": 180,
+     "opciones": [
+      "12001273"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 150,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arroz",
+     "por_persona": 70,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "zanahoria",
+     "por_persona": 30,
+     "opciones": [
+      "12002258"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 50,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 5,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 50,
+     "pasos": [
+      "Haz un sofrito de tomate, cebolla y ajo en una olla.",
+      "Agrega el pollo, la papa en trozos, la zanahoria, sal y un vaso de agua. Tapa a fuego bajo 35 minutos.",
+      "Cocina el arroz aparte.",
+      "Termina con cilantro picado."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "olla_a_presion"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Sofríe tomate, cebolla y ajo en la olla.",
+      "Agrega pollo, papa, zanahoria, sal y medio vaso de agua. 15 minutos después del pito.",
+      "Cocina el arroz en la misma olla después, o aparte.",
+      "Termina con cilantro picado."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "olla_arrocera"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Haz un sofrito de tomate, cebolla y ajo en una olla.",
+      "Agrega el pollo, la papa en trozos, la zanahoria, sal y un vaso de agua. Tapa a fuego bajo 35 minutos.",
+      "El arroz, en la olla arrocera mientras tanto. Termina con cilantro."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arroz-atun",
+   "nombre": "Arroz con atún y verduras",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos",
+    "pescetariano"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "arroz",
+     "por_persona": 80,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "atún",
+     "por_persona": 85,
+     "opciones": [
+      "12004370",
+      "12004360"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "verduras congeladas",
+     "por_persona": 60,
+     "opciones": [
+      "12002532"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 20,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Sofríe la cebolla, agrega el arroz y el doble de agua con sal. Tapa a fuego bajo 18 minutos.",
+      "Agrega las verduras y el atún escurrido, revuelve y deja 5 minutos más tapado."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "olla_arrocera"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Pon arroz, agua (el doble), sal, cebolla y verduras en la olla arrocera.",
+      "Al terminar el ciclo, mezcla el atún escurrido y deja reposar 5 minutos."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas"
+     ],
+     "tiempo_min": 25,
+     "pasos": [
+      "Pon el arroz con el doble de agua y sal en un recipiente grande, tapado con ventilación. 10 minutos a potencia alta y 8 a media.",
+      "Agrega las verduras y el atún y calienta 2 minutos más."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salchipapa-casera",
+   "nombre": "Salchipapa casera",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "salchicha",
+     "por_persona": 100,
+     "opciones": [
+      "12005816"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 200,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 15,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 2,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Corta las papas en bastones, mezcla con poco aceite y sal y cocina a 200 °C por 18 minutos, agitando.",
+      "Agrega las salchichas en rodajas los últimos 6 minutos."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Fríe las papas en bastones en aceite caliente hasta dorar.",
+      "Dora las salchichas en rodajas en sartén."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "horno"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Hornea las papas en bastones con aceite y sal a 220 °C por 30 minutos.",
+      "Agrega las salchichas los últimos 10 minutos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tortilla-papa",
+   "nombre": "Tortilla de papa con arroz y ensalada",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "huevo",
+     "por_persona": 2,
+     "opciones": [
+      "12000291",
+      "12003315"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 150,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 60,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 15,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 2,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "arroz",
+     "por_persona": 60,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Cocina la papa y la cebolla en láminas en sartén con aceite a fuego bajo 15 minutos.",
+      "Mezcla con los huevos batidos y sal y cuaja a fuego bajo; voltea con un plato.",
+      "Sirve con ensalada de tomate.",
+      "Acompaña con arroz cocido aparte (el doble de agua, 18 minutos tapado)."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "horno",
+      "estufa"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Cocina la papa en láminas en el horno a 200 °C con aceite 15 minutos.",
+      "Agrega cebolla y huevos batidos con sal en un molde y hornea 15 minutos más.",
+      "Sirve con ensalada de tomate.",
+      "Acompaña con arroz cocido aparte (el doble de agua, 18 minutos tapado)."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas"
+     ],
+     "tiempo_min": 20,
+     "pasos": [
+      "Cocina la papa en láminas tapada en el microondas 6 minutos.",
+      "Mezcla con cebolla y los huevos batidos en un molde, cocina 4 a 5 minutos hasta cuajar.",
+      "Sirve con ensalada de tomate.",
+      "Arroz en el microondas: el doble de agua, 10 minutos a potencia alta y 8 a media."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "milanesa-pure",
+   "nombre": "Milanesa de pollo con puré y ensalada",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "milanesa de pollo",
+     "por_persona": 160,
+     "opciones": [
+      "12006081"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 200,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "leche",
+     "por_persona": 50,
+     "opciones": [
+      "12000094"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 50,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 2,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 5,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "freidora_de_aire",
+      "estufa"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Cocina la milanesa en la freidora de aire a 190 °C por 12 minutos.",
+      "Cocina la papa en agua con sal y aplástala con la leche caliente.",
+      "Ensalada de tomate."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "horno",
+      "estufa"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Hornea la milanesa a 200 °C por 18 minutos, volteando a mitad.",
+      "Haz el puré con la papa cocida y la leche."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Dora la milanesa en sartén con poco aceite, 5 minutos por lado.",
+      "Haz el puré con la papa cocida y la leche."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas",
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Cocina la papa en cubos tapada en el microondas 8 minutos y aplástala con la leche.",
+      "Cocina la milanesa en la freidora de aire a 190 °C por 12 minutos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sopa-verduras-pan",
+   "nombre": "Sopa de verduras con pan y arepa",
+   "comidas": [
+    "cena"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "verduras congeladas",
+     "por_persona": 100,
+     "opciones": [
+      "12002532"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 120,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 30,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "pan tajado",
+     "por_persona": 30,
+     "opciones": [
+      "12000050"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "arepa",
+     "por_persona": 1,
+     "opciones": [
+      "12006920"
+     ],
+     "basico": false
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Hierve papa en cubos, cebolla y ajo en agua con sal 15 minutos.",
+      "Agrega las verduras congeladas y cocina 8 minutos más. Sirve con pan y arepa asada."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "licuadora"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Cocina papa, cebolla, ajo y verduras en agua con sal 20 minutos.",
+      "Licúa para hacer una crema. Sirve con pan tostado y arepa."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "olla_a_presion"
+     ],
+     "tiempo_min": 20,
+     "pasos": [
+      "Pon todo menos el pan en la olla a presión con agua y sal, 6 minutos después del pito. Sirve con pan y arepa asada."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas"
+     ],
+     "tiempo_min": 20,
+     "pasos": [
+      "Pon papa en cubos, cebolla, ajo, verduras congeladas, sal y agua en un recipiente grande tapado. 12 a 15 minutos a potencia alta, revolviendo a mitad.",
+      "Sirve con pan y arepa asada."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arepa-queso-avena",
+   "nombre": "Arepa con queso y avena",
+   "comidas": [
+    "desayuno"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "arepa",
+     "por_persona": 2,
+     "opciones": [
+      "12006920"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 50,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "avena lista",
+     "por_persona": 1,
+     "opciones": [
+      "12003212"
+     ],
+     "basico": false
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "sanduchera"
+     ],
+     "tiempo_min": 8,
+     "pasos": [
+      "Abre las arepas, rellénalas con queso y ponlas en la sanduchera 5 a 6 minutos.",
+      "Sirve con la avena fría."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 10,
+     "pasos": [
+      "Asa las arepas en sartén o budare, ábrelas y rellénalas con queso para que se derrita.",
+      "Sirve con la avena fría o tibia."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas"
+     ],
+     "tiempo_min": 5,
+     "pasos": [
+      "Calienta las arepas con el queso encima 40 a 60 segundos.",
+      "Sirve con la avena."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "caldo-papa-huevo",
+   "nombre": "Caldo de papa con huevo y pan",
+   "comidas": [
+    "desayuno"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "papa",
+     "por_persona": 150,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "huevo",
+     "por_persona": 1,
+     "opciones": [
+      "12000291",
+      "12003315"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 20,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 5,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "pan tajado",
+     "por_persona": 40,
+     "opciones": [
+      "12000050"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 2,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 25,
+     "pasos": [
+      "Hierve la papa en cubos con la cebolla y sal 15 minutos.",
+      "Rompe los huevos dentro del caldo y cocina 4 minutos sin revolver.",
+      "Termina con cilantro picado y sirve con pan."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas"
+     ],
+     "tiempo_min": 15,
+     "pasos": [
+      "Cocina la papa en cubos con cebolla, sal y agua en un recipiente tapado 8 a 10 minutos.",
+      "Agrega el huevo batido, revuelve y cocina 1 a 2 minutos más. Termina con cilantro."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arroz-huevo-tajadas",
+   "nombre": "Arroz con huevo frito y tajadas",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "arroz",
+     "por_persona": 80,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "huevo",
+     "por_persona": 2,
+     "opciones": [
+      "12000291",
+      "12003315"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "plátano",
+     "por_persona": 150,
+     "opciones": [
+      "12000110"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aguacate",
+     "por_persona": 0.5,
+     "opciones": [
+      "12006122"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 15,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 2,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Cocina el arroz con el doble de agua y sal, tapado a fuego bajo 18 minutos.",
+      "Fríe el plátano maduro en tajadas y luego los huevos.",
+      "Sirve con aguacate."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "olla_arrocera",
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Arroz en la olla arrocera con el doble de agua y sal.",
+      "Tajadas de plátano maduro en la freidora de aire a 190 °C por 12 minutos; luego los huevos en un molde pequeño, 6 a 8 minutos.",
+      "Sirve con aguacate."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Cocina el arroz y fríe los huevos en la estufa.",
+      "Tajadas de plátano en la freidora de aire a 190 °C por 12 minutos.",
+      "Sirve con aguacate."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pasta-atun",
+   "nombre": "Pasta con atún en salsa de tomate",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos",
+    "pescetariano"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "spaghetti",
+     "por_persona": 100,
+     "opciones": [
+      "12000286"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "atún",
+     "por_persona": 85,
+     "opciones": [
+      "12004370",
+      "12004360"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "salsa de tomate",
+     "por_persona": 40,
+     "opciones": [
+      "12000266"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 20,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 5,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 20,
+     "pasos": [
+      "Cocina la pasta en agua con sal según el paquete.",
+      "Sofríe la cebolla, agrega la salsa de tomate y el atún escurrido, y calienta 5 minutos.",
+      "Mezcla con la pasta."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "microondas"
+     ],
+     "tiempo_min": 20,
+     "pasos": [
+      "Cocina la pasta en un recipiente grande con agua y sal, 10 a 12 minutos, revolviendo a mitad.",
+      "Mezcla cebolla picada, salsa y atún y calienta 2 minutos. Mezcla con la pasta."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menús D1 · arma el menú de la semana con tu presupuesto</title>
+<meta name="description" content="Demo del MCP abierto de Isnos AI: menús colombianos por presupuesto y electrodomésticos con productos de D1. Proyecto no oficial.">
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#1d1f23; --muted:#6b6f78; --line:#e5e1d8; --accent:#0e5c63; --lime:#9ccc3a; --warn:#b4570b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--accent); color:#fff; padding:28px 20px 22px; }
+  header h1 { margin:0 0 6px; font-size:28px; }
+  header p { margin:0; opacity:.9; max-width:760px; }
+  main { max-width:1100px; margin:0 auto; padding:20px; display:grid; grid-template-columns: 340px 1fr; gap:20px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  label.t { display:block; font-weight:600; margin:14px 0 6px; font-size:14px; }
+  input[type=number] { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:9px; font-size:16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips label { border:1px solid var(--line); border-radius:999px; padding:5px 11px; font-size:14px; cursor:pointer; user-select:none; }
+  .chips input { display:none; }
+  .chips input:checked + span { color:#fff; }
+  .chips label:has(input:checked) { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  button.go { margin-top:18px; width:100%; padding:12px; border:0; border-radius:10px; background:var(--lime); color:#1d1f23; font-weight:700; font-size:16px; cursor:pointer; }
+  button.go:disabled { opacity:.5; cursor:wait; }
+  .stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:16px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .stat b { display:block; font-size:22px; }
+  .stat small { color:var(--muted); }
+  .ok { color:var(--accent); } .bad { color:var(--warn); }
+  table { width:100%; border-collapse:collapse; }
+  td, th { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-size:15px; }
+  th { font-size:13px; color:var(--muted); font-weight:600; }
+  .plato { color:var(--accent); cursor:pointer; text-decoration:underline dotted; }
+  .antes { color:var(--muted); font-size:13px; }
+  h2 { font-size:18px; margin:0 0 10px; }
+  .seccion { margin:14px 0 4px; font-weight:700; font-size:14px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+  .item { display:flex; gap:8px; align-items:baseline; padding:3px 0; }
+  .item span.p { margin-left:auto; color:var(--muted); white-space:nowrap; }
+  .avisos { font-size:14px; color:var(--muted); padding-left:18px; }
+  .acciones { display:flex; gap:8px; margin:10px 0 0; }
+  .acciones button { border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:9px; padding:8px 12px; cursor:pointer; font-weight:600; }
+  dialog { border:0; border-radius:14px; max-width:560px; width:92vw; padding:22px; }
+  dialog::backdrop { background:rgba(0,0,0,.35); }
+  footer { max-width:1100px; margin:0 auto; padding:10px 20px 40px; color:var(--muted); font-size:13px; }
+  #estado { color:var(--muted); font-size:14px; margin-top:10px; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍽️ Menús D1</h1>
+  <p>Dinos cuánta plata hay para la semana y qué hay en tu cocina. Te armamos el menú con productos de D1, la lista de compras en paquetes reales y cuánto sale cada plato. Corre en tu navegador con el mismo planeador del servidor MCP.</p>
+</header>
+<main>
+  <form class="card" id="f">
+    <div class="row">
+      <div><label class="t" for="presupuesto">Presupuesto (COP)</label><input type="number" id="presupuesto" value="150000" min="0" step="5000"></div>
+      <div><label class="t" for="dias">Días</label><input type="number" id="dias" value="7" min="1" max="14"></div>
+    </div>
+    <label class="t" for="personas">Personas</label><input type="number" id="personas" value="2" min="1" max="12">
+    <label class="t">Electrodomésticos</label>
+    <div class="chips" id="aparatos"></div>
+    <label class="t">Comidas</label>
+    <div class="chips" id="comidas"></div>
+    <label class="t">Ya tengo en casa</label>
+    <div class="chips" id="tengo"></div>
+    <label class="t">Dieta</label>
+    <div class="chips" id="dieta"></div>
+    <button class="go" id="go" type="submit" disabled>Cargando…</button>
+    <div id="estado">Cargando el planeador (unos segundos la primera vez)…</div>
+  </form>
+  <section id="res"><div class="card"><h2>¿Cómo funciona?</h2><p>El planeador elige cada plato por lo que agrega a la compra en paquetes enteros: si ya compraste 2,5 kg de papa, la tortilla del miércoles casi no cuesta papa. Con más presupuesto el menú varía más; con menos, repite los platos más baratos.</p><p>Para usarlo dentro de Claude u otro cliente MCP, mira <a href="https://github.com/isnosai/mcp-menus-d1">el repositorio</a>.</p></div></section>
+</main>
+<footer>
+  Proyecto abierto y <b>no oficial</b> de <a href="https://github.com/isnosai">Isnos AI</a>, sin relación con D1 S.A.S. D1 es una marca de su dueño y se nombra solo para describir de dónde vienen los precios. No es asesoría nutricional; revisa alergias e intolerancias. Los precios son una muestra de páginas públicas de d1.com.co, con su fecha, y pueden haber cambiado; verifica en la app de D1 antes de comprar. Código con licencia MIT.
+</footer>
+<dialog id="dlg"><div id="dlgc"></div><div class="acciones"><button onclick="document.getElementById('dlg').close()">Cerrar</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js" crossorigin="anonymous"></script>
+<script>
+const BASE = "../src/menus_d1/";
+const ARCHIVOS = ["__init__.py", "catalog.py", "planner.py", "data/__init__.py", "data/catalogo_d1.json", "data/recetas.json"];
+const APARATOS = [["estufa","Estufa",1],["horno","Horno",0],["freidora de aire","Freidora de aire",0],["olla arrocera","Olla arrocera",0],["olla a presion","Olla a presión",0],["microondas","Microondas",0],["licuadora","Licuadora",0],["sanduchera","Sanduchera",0]];
+const COMIDAS = [["desayuno","Desayuno",0],["almuerzo","Almuerzo",1],["cena","Cena",1]];
+const TENGO = [["sal","Sal",1],["aceite","Aceite",1],["ajo","Ajo",0],["arroz","Arroz",0],["panela","Panela",0]];
+const DIETA = [["vegetariano","Vegetariano",0],["pescetariano","Pescetariano",0],["sin_cerdo","Sin cerdo",0],["sin_lacteos","Sin lácteos",0]];
+const $ = id => document.getElementById(id);
+const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chips(id, items) {
+  document.getElementById(id).innerHTML = items.map(([v, t, on]) => `<label><input type="checkbox" value="${v}" ${on ? "checked" : ""}><span>${t}</span></label>`).join("");
+}
+const marcados = id => [...document.querySelectorAll(`#${id} input:checked`)].map(i => i.value);
+chips("aparatos", APARATOS); chips("comidas", COMIDAS); chips("tengo", TENGO); chips("dieta", DIETA);
+
+let py, armar, receta, ultimo, ultimosAparatos = ["estufa"], ultimasPersonas = 2;
+function fallo(msg) {
+  $("estado").innerHTML = esc(msg) + ' Puedes ver <a href="demo.gif">el video de la demo</a> o instalarlo desde <a href="https://github.com/isnosai/mcp-menus-d1">GitHub</a>.';
+  $("go").textContent = "No disponible";
+}
+// Mientras carga Pyodide (unos 10 MB), mostrar un resultado ya calculado con los valores por defecto.
+fetch("ejemplo.json").then(r => r.ok ? r.json() : null).then(m => { if (m && !armar) pintar(m, true); }).catch(() => {});
+async function iniciar() {
+  if (typeof loadPyodide !== "function") { fallo("No se pudo cargar el motor de Python desde el CDN (¿bloqueador o sin conexión?)."); return; }
+  py = await loadPyodide();
+  py.FS.mkdirTree("/home/pyodide/menus_d1/data");
+  for (const f of ARCHIVOS) {
+    const r = await fetch(BASE + f);
+    if (!r.ok) throw new Error("No pude cargar " + f);
+    py.FS.writeFile("/home/pyodide/menus_d1/" + f, await r.text());
+  }
+  py.runPython(await (await fetch("boot.py")).text());
+  armar = py.globals.get("armar"); receta = py.globals.get("receta");
+  document.getElementById("go").disabled = false;
+  document.getElementById("go").textContent = "Armar menú";
+  document.getElementById("estado").textContent = "";
+}
+iniciar().catch(e => fallo("No se pudo cargar el planeador: " + e.message + "."));
+
+function llamar(fn, ...args) {
+  try { return JSON.parse(fn(...args)); }
+  catch (e) { return { error: "Algo falló en el planeador: " + String(e.message || e).split("\n").slice(-2).join(" ") }; }
+}
+
+document.getElementById("f").addEventListener("submit", ev => {
+  ev.preventDefault();
+  ultimosAparatos = marcados("aparatos"); ultimasPersonas = +$("personas").value || 2;
+  const p = {
+    presupuesto_cop: $("presupuesto").value === "" ? null : +$("presupuesto").value, dias: +$("dias").value || 7, personas: ultimasPersonas,
+    electrodomesticos: ultimosAparatos, comidas: marcados("comidas"), tengo_en_casa: marcados("tengo"), dieta: marcados("dieta"),
+  };
+  const out = llamar(armar, JSON.stringify(p));
+  ultimo = out;
+  pintar(out);
+});
+
+function pintar(m, esEjemplo = false) {
+  const res = document.getElementById("res");
+  if (m.error) { res.innerHTML = `<div class="card"><h2>No se pudo armar</h2><p>${esc(m.error)}</p></div>`; return; }
+  const r = m.resumen;
+  const alcanza = r.presupuesto_cop == null ? "" : (r.alcanza ? `<small class="ok">Alcanza: sobran ${cop(r.diferencia_cop)}</small>` : `<small class="bad">Faltan ${cop(-r.diferencia_cop)}</small>`);
+  const filas = m.menu.map(d => `<tr><td><b>Día ${d.dia}</b></td><td>${d.comidas.map(c => `${c.comida[0].toUpperCase() + c.comida.slice(1)}: <span class="plato" data-id="${esc(c.receta_id)}">${esc(c.plato)}</span>`).join("<br>")}${(d.antes||[]).map(a => `<div class="antes">⏰ ${esc(a)}</div>`).join("")}</td></tr>`).join("");
+  let seccion = null, lista = "";
+  for (const f of m.lista_de_compras) {
+    const s = f.basico_de_despensa ? "Básicos de despensa" : f.seccion;
+    if (s !== seccion) { lista += `<div class="seccion">${esc(s)}</div>`; seccion = s; }
+    for (const c of f.compra) lista += `<label class="item"><input type="checkbox"> ${c.paquetes} × ${esc(c.producto)}<span class="p">${cop(c.precio_cop * c.paquetes)}</span></label>`;
+  }
+  res.innerHTML = (esEjemplo ? `<p class="antes">Ejemplo con los valores de la izquierda, calculado antes. Cuando cargue el planeador, cambia lo que quieras y oprime Armar menú.</p>` : "") + `
+    <div class="stats">
+      <div class="stat"><small>Compra en D1</small><b>${cop(r.total_cop)}</b>${alcanza}</div>
+      <div class="stat"><small>Por plato</small><b>${cop(r.por_plato_cop)}</b><small>en lo que se usa</small></div>
+      <div class="stat"><small>Platos distintos</small><b>${r.platos_distintos}</b><small>en ${r.dias} días para ${r.personas}</small></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Menú</h2><table>${filas}</table><p class="antes">Toca un plato para ver la receta con tus electrodomésticos.</p></div>
+      <div class="card"><h2>Lista de compras</h2>${lista}
+        <div class="acciones"><a id="wae" target="_blank" rel="noopener"><button type="button">Enviar por WhatsApp</button></a><button type="button" id="wa">Copiar texto</button></div>
+        <textarea id="watxt" readonly style="display:none;width:100%;height:160px;margin-top:8px"></textarea></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Avisos</h2><ul class="avisos">${m.avisos.map(a => `<li>${esc(a)}</li>`).join("")}</ul><p class="antes">Precios desde el ${esc(r.precios_desde)}.</p></div>`;
+  $("wae").href = "https://wa.me/?text=" + encodeURIComponent(m.texto);
+  $("wa").onclick = async () => {
+    try { await navigator.clipboard.writeText(m.texto); $("wa").textContent = "¡Copiado!"; }
+    catch { const t = $("watxt"); t.style.display = "block"; t.value = m.texto; t.select(); $("wa").textContent = "Selecciona y copia"; }
+  };
+  res.querySelectorAll(".plato").forEach(el => el.onclick = () => verReceta(el.dataset.id));
+}
+
+function verReceta(id) {
+  const r = receta ? llamar(receta, id, JSON.stringify(ultimosAparatos), ultimasPersonas) : { error: "El planeador todavía está cargando; intenta en unos segundos." };
+  const c = document.getElementById("dlgc");
+  c.innerHTML = r.error ? `<p>${esc(r.error)}</p>` : `<h2>${esc(r.nombre)}</h2>
+    <p class="antes">Para ${esc(r.para_personas)} · ${esc(r.tiempo_min)} min · con ${esc(r.con.map(x => x.replaceAll("_", " ")).join(" y "))}</p>
+    <b>Ingredientes</b><ul>${r.ingredientes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    <b>Pasos</b><ol>${r.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>`;
+  document.getElementById("dlg").showModal();
+}
+</script>
+</body>
+</html>

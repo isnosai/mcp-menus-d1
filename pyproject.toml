@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "isnos-mcp-menus-d1"
+version = "0.1.0"
+description = "MCP server that plans Colombian home meals by budget (COP) and kitchen appliances using D1 products. Unofficial, non-commercial."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Isnos AI" }]
+keywords = ["mcp", "model-context-protocol", "colombia", "meal-planning", "d1", "claude"]
+dependencies = ["mcp>=1.30,<3"]
+
+[project.urls]
+Repository = "https://github.com/isnosai/mcp-menus-d1"
+
+[project.scripts]
+menus-d1 = "menus_d1.server:main"
+isnos-mcp-menus-d1 = "menus_d1.server:main"
+menus-d1-demo = "menus_d1.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/menus_d1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
