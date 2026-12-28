@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menús D1 · arma el menú de la semana con tu presupuesto</title>
+<meta name="claude:search" content="Planeador de menús semanales para hogares colombianos con productos y precios de muestra de D1. Se escribe el presupuesto, los días, las personas y los electrodomésticos, y la página arma el menú por día, la lista de compras por sección con el total y el costo por plato. Se puede abrir cada receta y copiar el menú para WhatsApp.">
 <meta name="description" content="Demo del MCP abierto de Isnos AI: menús colombianos por presupuesto y electrodomésticos con productos de D1. Proyecto no oficial.">
 <style>
   :root { --bg:#f6f4ef; --card:#fff; --ink:#1d1f23; --muted:#6b6f78; --line:#e5e1d8; --accent:#0e5c63; --lime:#9ccc3a; --warn:#b4570b; }
@@ -81,7 +82,8 @@
 <dialog id="dlg"><div id="dlgc"></div><div class="acciones"><button onclick="document.getElementById('dlg').close()">Cerrar</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js" crossorigin="anonymous"></script>
 <script>
-const BASE = "../src/menus_d1/";
+// En GitHub Pages el paquete está en ../src; en una copia autocontenida, en ./src.
+const BASES = ["../src/menus_d1/", "src/menus_d1/"];
 const ARCHIVOS = ["__init__.py", "catalog.py", "planner.py", "data/__init__.py", "data/catalogo_d1.json", "data/recetas.json"];
 const APARATOS = [["estufa","Estufa",1],["horno","Horno",0],["freidora de aire","Freidora de aire",0],["olla arrocera","Olla arrocera",0],["olla a presion","Olla a presión",0],["microondas","Microondas",0],["licuadora","Licuadora",0],["sanduchera","Sanduchera",0]];
 const COMIDAS = [["desayuno","Desayuno",0],["almuerzo","Almuerzo",1],["cena","Cena",1]];
@@ -91,7 +93,7 @@ const $ = id => document.getElementById(id);
 const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function chips(id, items) {
-  document.getElementById(id).innerHTML = items.map(([v, t, on]) => `<label><input type="checkbox" value="${v}" ${on ? "checked" : ""}><span>${t}</span></label>`).join("");
+  document.getElementById(id).innerHTML = items.map(([v, t, on]) => `<label><input type="checkbox" id="${id}-${v.replace(/[^a-z_]/g, "-")}" value="${v}" ${on ? "checked" : ""}><span>${t}</span></label>`).join("");
 }
 const marcados = id => [...document.querySelectorAll(`#${id} input:checked`)].map(i => i.value);
 chips("aparatos", APARATOS); chips("comidas", COMIDAS); chips("tengo", TENGO); chips("dieta", DIETA);
@@ -107,8 +109,13 @@ async function iniciar() {
   if (typeof loadPyodide !== "function") { fallo("No se pudo cargar el motor de Python desde el CDN (¿bloqueador o sin conexión?)."); return; }
   py = await loadPyodide();
   py.FS.mkdirTree("/home/pyodide/menus_d1/data");
+  let base = null;
+  for (const b of BASES) {
+    try { if ((await fetch(b + "__init__.py")).ok) { base = b; break; } } catch {}
+  }
+  if (!base) throw new Error("no encontré los archivos del planeador");
   for (const f of ARCHIVOS) {
-    const r = await fetch(BASE + f);
+    const r = await fetch(base + f);
     if (!r.ok) throw new Error("No pude cargar " + f);
     py.FS.writeFile("/home/pyodide/menus_d1/" + f, await r.text());
   }
@@ -180,5 +187,6 @@ function verReceta(id) {
   document.getElementById("dlg").showModal();
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
