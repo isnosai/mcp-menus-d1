@@ -2,7 +2,7 @@
 
 ## Video vertical (Reels, TikTok, Shorts)
 
-Grabar la pantalla de Claude Desktop con el MCP instalado, o la [demo web](https://isnosai.github.io/mcp-menus-d1/demo/). Los números deben salir de una corrida real; no editarlos.
+Grabar la pantalla de Claude Desktop con el MCP instalado, o la [demo web](https://menus.isnosai.com). Los números deben salir de una corrida real; no editarlos.
 
 | Seg. | Pantalla | Voz o texto en pantalla |
 |---|---|---|
@@ -30,4 +30,4 @@ Consejos: grabar en 9:16, letra grande, sin música con derechos, y mostrar siem
 
 ## Texto corto para WhatsApp
 
-> Mira esto: le dices a Claude cuánta plata tienes para la semana y te arma el menú con lista de compras de D1 y el precio por plato. Es gratis: isnosai.github.io/mcp-menus-d1/demo
+> Mira esto: le dices a Claude cuánta plata tienes para la semana y te arma el menú con lista de compras de D1 y el precio por plato. Es gratis: menus.isnosai.com

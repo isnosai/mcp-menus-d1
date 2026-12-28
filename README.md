@@ -8,7 +8,7 @@
 
 > ⚠️ Proyecto abierto y **no oficial**, sin relación con D1 S.A.S. D1 es una marca de su dueño y se nombra solo para describir de dónde salen los precios; no se usan sus logos. Los precios son una muestra leída de páginas públicas de d1.com.co, con su fecha, y pueden estar desactualizados. No se vende ni se cobra. No es asesoría nutricional: revisa alergias e intolerancias.
 
-**[Pruébalo en el navegador](https://isnosai.github.io/mcp-menus-d1/demo/)** sin instalar nada · **[Ver una conversación de ejemplo](docs/conversacion-ejemplo.md)**
+**[Pruébalo en el navegador](https://menus.isnosai.com)** sin instalar nada · **[Ver una conversación de ejemplo](docs/conversacion-ejemplo.md)**
 
 ---
 
