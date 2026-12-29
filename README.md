@@ -1,6 +1,8 @@
-# 🍽️ Menús D1 · MCP
+# 🍽️ Menús D1
 
-**Dile a Claude cuánta plata tienes y qué hay en tu cocina. Te arma el menú de la semana con productos de D1, la lista de compras en paquetes reales y cuánto sale cada plato.**
+**¿Qué cocino esta semana con la plata que tengo?**
+
+Pensar todos los días qué hacer de comer cansa, y mercar sin un plan sale caro. Dinos cuánto tienes y cuántos son en casa: te decimos qué cocinar cada día, qué comprar en D1 y cuánto te cuesta.
 
 *Tell Claude your budget and what's in your kitchen. It plans the week's meals with D1 products (a Colombian discount grocer), a shopping list in real package sizes, and the cost per plate. English below.*
 
@@ -8,7 +10,11 @@
 
 > ⚠️ Proyecto abierto y **no oficial**, sin relación con D1 S.A.S. El nombre y el logo de D1 son de su dueño; se usan solo para identificar de dónde salen los productos y precios, y la licencia MIT de este proyecto no los cubre. Los precios son una muestra leída de páginas públicas de d1.com.co, con su fecha, y pueden estar desactualizados. No se vende ni se cobra. No es asesoría nutricional: revisa alergias e intolerancias.
 
-**[Pruébalo en el navegador](https://menus.isnosai.com)** sin instalar nada · **[Ver una conversación de ejemplo](docs/conversacion-ejemplo.md)**
+### 👉 [Arma tu menú en menus.isnosai.com](https://menus.isnosai.com)
+
+Gratis, sin registrarte y sin instalar nada. Para la mayoría de personas, con eso basta.
+
+**¿Usas Claude en tu computador?** También puedes conectarle Menús D1 y pedirle el menú conversando ([mira un ejemplo](docs/conversacion-ejemplo.md)). Esa conexión se llama *MCP*: es la forma de darle a un asistente como Claude una herramienta nueva, en este caso la de planear tu mercado. Abajo está [cómo instalarlo](#instalación).
 
 ---
 
@@ -110,7 +116,7 @@ Los términos de uso de la plataforma de D1 dicen que su uso autorizado es hacer
 
 ### Contribuir
 
-Se buscan recetas (sobre todo de otras regiones), productos de D1 con precio y fecha, y versiones para otras cadenas. Corre las pruebas con `pip install -e . pytest && pytest`. Cada ingrediente debe apuntar a productos que existan en el catálogo; las pruebas lo verifican. Probado con el SDK oficial de MCP para Python 1.30 y 2.3 (ver `.github/workflows/tests.yml`).
+Se buscan recetas (sobre todo de otras regiones), productos de D1 con precio y fecha, y versiones para otras cadenas. Corre las pruebas con `pip install -e . pytest && pytest`. Si cambias precios, recetas o el planeador, actualiza el ejemplo de la página con `python scripts/ejemplo_web.py`. Cada ingrediente debe apuntar a productos que existan en el catálogo; las pruebas lo verifican. Probado con el SDK oficial de MCP para Python 1.30 y 2.3 (ver `.github/workflows/tests.yml`).
 
 ---
 

@@ -664,5 +664,5 @@ def como_texto(menu: dict[str, Any]) -> str:
         for c in f["compra"]:
             lineas.append(f"☐ {c['paquetes']} × {c['producto']} ({formatear_cop(c['precio_cop'] * c['paquetes'])})")
     lineas.append("")
-    lineas.append(f"Precios de d1.com.co desde el {r['precios_desde']}; pueden cambiar. Hecho con el MCP abierto de Isnos AI, no oficial de D1.")
+    lineas.append(f"Precios de d1.com.co desde el {r['precios_desde']}; pueden cambiar. Hecho gratis en menus.isnosai.com, no oficial de D1.")
     return "\n".join(lineas)
