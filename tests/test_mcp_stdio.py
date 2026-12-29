@@ -54,6 +54,9 @@ async def _sesion():
             lista = _datos(await s.call_tool("calcular_lista_de_compras", {"recetas": [{"receta_id": "lentejas-arroz", "veces": 2}]}))
             assert lista["total_cop"] > 0
 
+            ara = _datos(await s.call_tool("armar_menu", {"dias": 3, "tienda": "ara"}))
+            assert ara["resumen"]["tienda"] == "Ara"
+
             malo = await s.call_tool("ver_producto", {"producto_id": "000"})
             assert _attr(malo, "isError", "is_error")
 

@@ -1,115 +1,195 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tienda="d1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menús D1 · arma el menú de la semana con tu presupuesto</title>
-<meta name="claude:search" content="Planeador de menús semanales para hogares colombianos con productos y precios de muestra de D1. Se escribe el presupuesto, los días, las personas y los electrodomésticos, y la página arma el menú por día, la lista de compras por sección con el total y el costo por plato. Se puede abrir cada receta y copiar el menú para WhatsApp.">
-<meta name="description" content="Demo del MCP abierto de Isnos AI: menús colombianos por presupuesto y electrodomésticos con productos de D1. Proyecto no oficial.">
+<title>Menús D1 y Ara · arma el menú de la semana con tu presupuesto</title>
+<meta name="claude:search" content="Planeador de menús semanales para hogares colombianos con productos y precios de muestra de D1 y Ara. Se elige la tienda y se escribe el presupuesto, los días, las personas y los electrodomésticos, y la página arma el menú por día, la lista de compras por sección con el total y el costo por plato. Se puede abrir cada receta, enviar el menú por WhatsApp o correo y buscar la tienda más cercana.">
+<meta name="description" content="Menús colombianos por presupuesto y electrodomésticos con productos de D1 o Ara. Proyecto abierto y no oficial de Isnos AI.">
 <style>
-  :root { --bg:#f6f4ef; --card:#fff; --ink:#1d1f23; --muted:#6b6f78; --line:#e5e1d8; --accent:#0e5c63; --lime:#9ccc3a; --warn:#b4570b; }
-  * { box-sizing: border-box; }
-  body { margin:0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
-  header { background:var(--accent); color:#fff; padding:28px 20px 22px; }
-  header h1 { margin:0 0 6px; font-size:28px; }
-  header h1 { display:flex; align-items:center; gap:12px; }
-  header h1 img { border-radius:8px; background:#fff; }
-  header p { margin:0; opacity:.9; max-width:760px; }
-  main { max-width:1100px; margin:0 auto; padding:20px; display:grid; grid-template-columns: 340px 1fr; gap:20px; }
-  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
-  label.t { display:block; font-weight:600; margin:14px 0 6px; font-size:14px; }
-  input[type=number], #presupuesto { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:9px; font-size:16px; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; }
-  .chips label { border:1px solid var(--line); border-radius:999px; padding:5px 11px; font-size:14px; cursor:pointer; user-select:none; }
-  .chips input { display:none; }
-  .chips input:checked + span { color:#fff; }
-  .chips label:has(input:checked) { background:var(--accent); border-color:var(--accent); color:#fff; }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  button.go { margin-top:18px; width:100%; padding:12px; border:0; border-radius:10px; background:var(--lime); color:#1d1f23; font-weight:700; font-size:16px; cursor:pointer; }
-  button.go:disabled { opacity:.5; cursor:wait; }
-  .stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:16px; }
-  .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
-  .stat b { display:block; font-size:22px; }
-  .stat small { color:var(--muted); }
-  .ok { color:var(--accent); } .bad { color:var(--warn); }
-  table { width:100%; border-collapse:collapse; }
-  td, th { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-size:15px; }
-  th { font-size:13px; color:var(--muted); font-weight:600; }
-  .plato { color:var(--accent); cursor:pointer; text-decoration:underline dotted; }
-  .tip { background:#f1f7e2; border-left:4px solid var(--lime); border-radius:8px; padding:10px 12px; }
-  .antes { color:var(--muted); font-size:13px; }
-  h2 { font-size:18px; margin:0 0 10px; }
-  .seccion { margin:14px 0 4px; font-weight:700; font-size:14px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
-  .item { display:flex; gap:8px; align-items:baseline; padding:3px 0; }
-  .item span.p { margin-left:auto; color:var(--muted); white-space:nowrap; }
-  .avisos { font-size:14px; color:var(--muted); padding-left:18px; }
-  .acciones { display:flex; gap:8px; margin:10px 0 0; }
-  .acciones button { border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:9px; padding:8px 12px; cursor:pointer; font-weight:600; }
-  .acciones { flex-wrap:wrap; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 16px; border:1px solid var(--accent); border-radius:10px; background:#fff; color:var(--accent); font:inherit; font-weight:600; text-decoration:none; cursor:pointer; }
-  .btn.wa { background:#128c4a; border-color:#128c4a; color:#fff; }
-  .btn.pri { background:var(--accent); color:#fff; }
-  .btn:disabled { opacity:.5; cursor:wait; }
-  .btn:focus-visible, input:focus-visible { outline:3px solid var(--lime); outline-offset:2px; }
-  .enviar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; }
-  .enviar h2 { margin:0 8px 0 0; }
-  header .btn { margin-top:14px; }
-  #tiendas { grid-column:1 / -1; scroll-margin-top:12px; }
-  .buscar { display:flex; flex-wrap:wrap; gap:8px; }
-  .buscar input { flex:1 1 220px; min-width:0; min-height:44px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; font-size:16px; }
-  dialog { border:0; border-radius:14px; max-width:560px; width:92vw; padding:22px; }
-  dialog::backdrop { background:rgba(0,0,0,.35); }
-  footer { max-width:1100px; margin:0 auto; padding:10px 20px 40px; color:var(--muted); font-size:13px; }
-  #estado { color:var(--muted); font-size:14px; margin-top:10px; }
-  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
-  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  :root { --bg:#f7f5f0; --card:#fff; --ink:#1c1d20; --muted:#62656d; --line:#e4dfd5; --ok:#1c7a45; --warn:#a84a08; --wa:#128c4a; --r:16px; }
+  [data-tienda=d1] { --marca:#c8102e; --suave:#fdeef0; }
+  [data-tienda=ara] { --marca:#b34700; --suave:#fff1e6; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  h1,h2,h3,p { margin:0; }
+  h1 { font-size:clamp(26px,4.4vw,40px); line-height:1.12; letter-spacing:-.02em; text-wrap:balance; }
+  h2 { font-size:19px; }
+  a { color:var(--marca); }
+  button,input { font:inherit; color:inherit; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .nota { color:var(--muted); font-size:14px; }
+  .ancho { max-width:1140px; margin:0 auto; padding:0 20px; }
+  :is(a,button,input,summary):focus-visible, label:has(input:focus-visible) { outline:3px solid var(--marca); outline-offset:2px; }
+
+  .hero { background:var(--card); border-bottom:1px solid var(--line); border-top:6px solid var(--marca); padding:28px 0 24px; transition:border-color .2s; }
+  .hero .ancho { display:grid; grid-template-columns:1fr minmax(320px,440px); gap:20px 40px; align-items:center; }
+  .hero p { margin-top:10px; color:var(--muted); max-width:56ch; }
+  .tiendas { border:0; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tiendas legend { font-weight:650; margin-bottom:8px; padding:0; }
+  .tienda { position:relative; display:flex; align-items:center; gap:12px; min-height:84px; padding:12px; border:2px solid var(--line); border-radius:var(--r); background:var(--card); cursor:pointer; transition:border-color .15s,background .15s; }
+  .tienda:hover { border-color:#bdb6a8; }
+  .tienda:has(:checked) { border-color:var(--marca); background:var(--suave); }
+  .tienda img { width:64px; height:56px; object-fit:contain; border-radius:10px; background:#fff; flex:none; }
+  .tienda b { display:block; font-size:18px; line-height:1.2; }
+  .tienda small { color:var(--muted); font-size:13px; line-height:1.3; display:block; }
+  .tienda:has(:checked)::after { content:"✓"; position:absolute; top:-9px; right:-7px; width:24px; height:24px; display:grid; place-items:center; border-radius:50%; background:var(--marca); color:#fff; font-size:14px; font-weight:700; }
+
+  .ir { display:inline-flex; align-items:center; min-height:44px; margin-top:4px; font-weight:600; }
+
+  main { display:grid; grid-template-columns:340px minmax(0,1fr); gap:20px; align-items:start; }
+  main.ancho { padding-top:24px; padding-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:20px; }
+  #f { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; }
+  .campo { margin-bottom:18px; }
+  .t { display:block; font-weight:600; font-size:15px; margin-bottom:6px; }
+  .t span { font-weight:400; color:var(--muted); }
+  .plata { display:flex; align-items:center; border:1.5px solid #cdc6b8; border-radius:12px; padding:0 14px; font-size:24px; font-weight:650; }
+  .plata:focus-within { border-color:var(--marca); }
+  .plata input { flex:1; min-width:0; height:54px; border:0; outline:0; background:none; padding:0 6px; font-variant-numeric:tabular-nums; }
+  .plata input::placeholder { color:#777a82; font-weight:400; font-size:17px; }
+  .atajos { display:flex; gap:6px; margin-top:8px; }
+  .atajos button { flex:1; min-height:38px; border:1px solid var(--line); border-radius:10px; background:var(--card); cursor:pointer; font-size:14px; }
+  .atajos button:hover { border-color:var(--marca); }
+  .dos { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .paso { display:grid; grid-template-columns:44px 1fr 44px; border:1.5px solid #cdc6b8; border-radius:12px; overflow:hidden; }
+  .paso button { height:44px; border:0; background:none; font-size:22px; cursor:pointer; color:var(--marca); }
+  .paso button:hover { background:var(--suave); }
+  .paso input { width:100%; border:0; text-align:center; font-weight:650; font-size:18px; background:none; -moz-appearance:textfield; appearance:textfield; }
+  .paso input::-webkit-inner-spin-button { display:none; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chips label { position:relative; border:1px solid #cdc6b8; border-radius:999px; padding:7px 13px; font-size:14.5px; cursor:pointer; user-select:none; }
+  .chips input { position:absolute; opacity:0; inset:0; cursor:pointer; }
+  .chips label:has(:checked) { background:var(--marca); border-color:var(--marca); color:#fff; }
+  details { border-top:1px solid var(--line); padding-top:14px; margin-bottom:16px; }
+  summary { cursor:pointer; font-weight:600; font-size:15px; }
+  details .campo { margin:14px 0 0; }
+  .go { width:100%; min-height:52px; border:0; border-radius:12px; background:var(--marca); color:#fff; font-weight:700; font-size:17px; cursor:pointer; }
+  .go:hover { filter:brightness(.92); }
+  .go:disabled { background:#e9e5dc; color:#595c63; cursor:wait; }
+  #estado:not(:empty) { color:var(--muted); font-size:14px; margin-top:10px; }
+
+  #res { scroll-margin-top:12px; min-width:0; }
+  .vacio { padding:44px 28px; text-align:center; border-style:dashed; background:none; }
+  .vacio .em { font-size:44px; line-height:1; }
+  .vacio h2 { margin:12px 0 6px; font-size:22px; }
+  .vacio p { color:var(--muted); max-width:48ch; margin:0 auto; }
+  .total { display:flex; flex-wrap:wrap; gap:16px 32px; align-items:flex-end; }
+  .total .g b { display:block; font-size:38px; line-height:1.1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .total .c b { display:block; font-size:20px; font-variant-numeric:tabular-nums; }
+  .barra { height:10px; border-radius:99px; background:#ece7dc; overflow:hidden; margin:16px 0 6px; }
+  .barra i { display:block; height:100%; background:var(--ok); }
+  .barra.no i { background:var(--warn); }
+  .ok { color:var(--ok); font-weight:600; } .bad { color:var(--warn); font-weight:600; }
+  .aprox { margin-top:14px; padding:10px 14px; border-radius:10px; background:#fff6d8; font-size:14.5px; }
+  .enviar { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; padding-top:18px; border-top:1px solid var(--line); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 16px; border:1.5px solid #cdc6b8; border-radius:12px; background:var(--card); color:var(--ink); font-weight:600; text-decoration:none; cursor:pointer; }
+  .btn:hover { border-color:var(--marca); }
+  .btn.wa { background:var(--wa); border-color:var(--wa); color:#fff; }
+  .btn.pri { background:var(--marca); border-color:var(--marca); color:#fff; }
+  .vistas { display:none; }
+  .cols { display:grid; grid-template-columns:1.1fr 1fr; gap:16px; margin-top:16px; align-items:start; }
+  .dia { padding:14px 0; border-bottom:1px solid var(--line); }
+  .dia:last-of-type { border-bottom:0; }
+  .dia h3 { font-size:14px; color:var(--marca); margin-bottom:4px; }
+  .plato { display:grid; grid-template-columns:1fr auto; gap:2px 10px; width:100%; padding:8px 10px; margin:0 -10px; width:calc(100% + 20px); border:0; border-radius:10px; background:none; text-align:left; cursor:pointer; }
+  .plato:hover { background:var(--suave); }
+  .plato small { color:var(--muted); font-size:13px; grid-column:1; }
+  .plato b { font-weight:600; line-height:1.3; }
+  .plato i { grid-row:1 / 3; grid-column:2; align-self:center; font-style:normal; color:var(--marca); font-size:20px; }
+  .remojo { margin-top:6px; padding:8px 10px; border-radius:10px; background:#fff6d8; font-size:14px; }
+  .cab { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .seccion { margin:16px 0 4px; font-size:14px; color:var(--muted); font-weight:650; }
+  .item { display:grid; grid-template-columns:22px 1fr auto; gap:10px; align-items:start; padding:8px 0; cursor:pointer; }
+  .item input { width:20px; height:20px; margin:2px 0 0; accent-color:var(--marca); }
+  .item span:last-child { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .item:has(:checked) { color:var(--muted); text-decoration:line-through; }
+  .avisos { margin:16px 0 0; padding:0 0 0 18px; color:var(--muted); font-size:14px; }
+  .avisos li { margin-bottom:4px; }
+
+  .cerca { grid-column:1 / -1; scroll-margin-top:12px; }
+  .buscar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 10px; }
+  .buscar input { flex:1 1 240px; min-width:0; min-height:44px; padding:8px 14px; border:1.5px solid #cdc6b8; border-radius:12px; }
+  dialog { border:0; border-radius:20px; max-width:600px; width:calc(100vw - 24px); max-height:88vh; padding:0; color:inherit; }
+  dialog::backdrop { background:rgba(20,18,14,.5); }
+  .rc { padding:24px 24px 8px; } .rc h2 { font-size:23px; line-height:1.2; padding-right:44px; }
+  .rc h3 { font-size:16px; margin:18px 0 6px; }
+  .rc ul { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:4px 16px; font-size:15px; }
+  .rc ol { margin:0; padding-left:22px; } .rc li { margin-bottom:6px; }
+  .rc .salsa { margin-top:18px; padding:2px 16px 10px; border-radius:14px; background:var(--suave); }
+  .tip { margin:16px 0; padding:12px 16px; border-radius:14px; background:#fff6d8; }
+  .x { position:sticky; float:right; top:12px; margin:12px 12px 0 0; width:44px; height:44px; border:0; border-radius:50%; background:#efebe2; font-size:20px; cursor:pointer; z-index:1; }
+  footer { color:var(--muted); font-size:13px; padding-bottom:40px !important; }
+
+  @media (max-width:900px) {
+    .hero { padding:20px 0; } .hero .ancho, main { grid-template-columns:minmax(0,1fr); }
+    #f { position:static; max-height:none; }
+    .cols { grid-template-columns:minmax(0,1fr); }
+    .vistas { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:16px; padding:4px; border-radius:14px; background:#e9e5dc; position:sticky; top:8px; z-index:2; }
+    .vistas button { min-height:44px; border:0; border-radius:10px; background:none; font-weight:600; cursor:pointer; }
+    .vistas [aria-pressed=true] { background:var(--card); color:var(--marca); }
+    [data-vista=menu] .lista, [data-vista=lista] .menu { display:none; }
+    .enviar .btn { flex:1 1 40%; } .enviar .btn.wa { flex-basis:100%; }
+  }
+  @media (max-width:420px) { .ancho { padding-left:14px; padding-right:14px; } .tienda { flex-direction:column; align-items:flex-start; gap:8px; } .rc ul { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
 <body>
-<header>
-  <h1><img src="logo-d1.png" alt="D1" width="56" height="56"> Menús D1</h1>
-  <p>Dinos cuánta plata hay para la semana y qué hay en tu cocina. Te armamos el menú con productos de D1, la lista de compras en paquetes reales y cuánto sale cada plato. Corre en tu navegador con el mismo planeador del servidor MCP. <b>Proyecto no oficial, sin relación con D1.</b></p>
-  <a class="btn" href="#tiendas">📍 Buscar el D1 más cercano</a>
-</header>
-<main>
+<header class="hero"><div class="ancho">
+  <div>
+    <h1>El menú de la semana con lo que tienes para mercar</h1>
+    <p>Elige la tienda, dinos cuánta plata hay y con qué cocinas. Te damos los platos, las recetas y la lista de compras.</p>
+  </div>
+  <fieldset class="tiendas" id="tienda">
+    <legend>¿Dónde vas a mercar?</legend>
+    <label class="tienda"><input class="sr" type="radio" name="tienda" id="tienda-d1" value="d1" checked><img src="logo-d1.png" alt=""><span><b>D1</b><small>Precios leídos de su página</small></span></label>
+    <label class="tienda"><input class="sr" type="radio" name="tienda" id="tienda-ara" value="ara"><img src="logo-ara.svg" alt=""><span><b>Ara</b><small>Muchos precios aproximados</small></span></label>
+    <a class="ir" href="#tiendas">📍 Buscar un&nbsp;<span class="nt">D1</span>&nbsp;cerca</a>
+  </fieldset>
+</div></header>
+<main class="ancho">
   <form class="card" id="f">
-    <div class="row">
-      <div><label class="t" for="presupuesto">Presupuesto (COP)</label><input type="text" id="presupuesto" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="Opcional"></div>
-      <div><label class="t" for="dias">Días</label><input type="number" id="dias" value="7" min="1" max="14"></div>
+    <div class="campo">
+      <label class="t" for="presupuesto">Presupuesto <span>(opcional)</span></label>
+      <div class="plata"><span aria-hidden="true">$</span><input type="text" id="presupuesto" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="¿Cuánto hay?"></div>
+      <div class="atajos" id="atajos"><button type="button" data-v="100.000">100 mil</button><button type="button" data-v="150.000">150 mil</button><button type="button" data-v="200.000">200 mil</button></div>
     </div>
-    <label class="t" for="personas">Personas</label><input type="number" id="personas" value="2" min="1" max="12">
-    <label class="t">Electrodomésticos</label>
-    <div class="chips" id="aparatos"></div>
-    <label class="t">Comidas</label>
-    <div class="chips" id="comidas"></div>
-    <label class="t">Ya tengo en casa</label>
-    <div class="chips" id="tengo"></div>
-    <label class="t">Dieta</label>
-    <div class="chips" id="dieta"></div>
-    <button class="go" id="go" type="submit" disabled>Cargando…</button>
-    <div id="estado">Cargando el planeador (unos segundos la primera vez)…</div>
+    <div class="dos">
+      <div class="campo"><label class="t" for="dias">Días</label><div class="paso"><button type="button" data-de="dias" data-d="-1" aria-label="Un día menos">−</button><input type="number" id="dias" value="7" min="1" max="14"><button type="button" data-de="dias" data-d="1" aria-label="Un día más">+</button></div></div>
+      <div class="campo"><label class="t" for="personas">Personas</label><div class="paso"><button type="button" data-de="personas" data-d="-1" aria-label="Una persona menos">−</button><input type="number" id="personas" value="2" min="1" max="12"><button type="button" data-de="personas" data-d="1" aria-label="Una persona más">+</button></div></div>
+    </div>
+    <div class="campo"><div class="t" id="l-ap">¿Con qué cocinas?</div><div class="chips" id="aparatos" role="group" aria-labelledby="l-ap"></div></div>
+    <div class="campo"><div class="t" id="l-co">Comidas</div><div class="chips" id="comidas" role="group" aria-labelledby="l-co"></div></div>
+    <details><summary>Lo que ya tienes y dieta</summary>
+      <div class="campo"><div class="t" id="l-te">Ya hay en casa</div><div class="chips" id="tengo" role="group" aria-labelledby="l-te"></div></div>
+      <div class="campo"><div class="t" id="l-di">Dieta</div><div class="chips" id="dieta" role="group" aria-labelledby="l-di"></div></div>
+    </details>
+    <button class="go" id="go" type="submit" disabled>Preparando la cocina…</button>
+    <div id="estado" role="status">La primera vez tarda unos segundos.</div>
   </form>
-  <section id="res"><div class="card"><h2>¿Cómo funciona?</h2><p>El planeador elige cada plato por lo que agrega a la compra en paquetes enteros: si ya compraste 2,5 kg de papa, la tortilla del miércoles casi no cuesta papa. Con más presupuesto el menú varía más; con menos, repite los platos más baratos.</p><p>Para usarlo dentro de Claude u otro cliente MCP, mira <a href="https://github.com/isnosai/mcp-menus-d1">el repositorio</a>.</p></div></section>
-  <section class="card" id="tiendas">
-    <h2>📍 Encuentra tu D1 más cercano</h2>
+  <section id="res" aria-live="polite" data-vista="menu"><div class="card vacio"><div class="em" aria-hidden="true">🍲</div><h2>Aquí va tu menú</h2><p>Llena lo que sepas y oprime «Armar menú». Si no pones presupuesto, buscamos variedad sin gastar de más.</p></div></section>
+  <section class="card cerca" id="tiendas">
+    <h2>Encuentra tu <span class="nt">D1</span> más cercano</h2>
     <form class="buscar" id="ft">
-      <a class="btn pri" id="cerca" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=tiendas%20D1%20cerca%20de%20m%C3%AD">Cerca de mi ubicación</a>
+      <a class="btn pri" id="cerca" target="_blank" rel="noopener">📍 Cerca de mí</a>
       <input id="direccion" type="text" autocomplete="street-address" aria-label="Dirección, barrio o ciudad" placeholder="O escribe: Calle 72 # 10-34, Bogotá">
       <button type="submit" class="btn">Buscar</button>
     </form>
-    <p class="antes">Se abre en Google Maps, con las tiendas, sus horarios y cómo llegar. Este sitio no ve ni guarda tu ubicación ni tu dirección.</p>
+    <p class="nota">Se abre en Google Maps. Este sitio no ve ni guarda tu ubicación.</p>
   </section>
 </main>
-<footer>
-  Hecho por <a href="https://isnosai.com">Isnos AI</a>. Proyecto abierto y <b>no oficial</b>, sin relación con D1 S.A.S. El nombre y el logo de D1 son de su dueño y se muestran solo para identificar de dónde vienen los productos y precios. No es asesoría nutricional; revisa alergias e intolerancias. Los precios son una muestra de páginas públicas de d1.com.co, con su fecha, y pueden haber cambiado; verifica en la app de D1 antes de comprar. Código y recetas con <a href="https://github.com/isnosai/mcp-menus-d1/blob/main/LICENSE">licencia MIT</a>, que no cubre el nombre ni el logo de D1.
+<footer class="ancho">
+  Hecho por <a href="https://isnosai.com">Isnos AI</a>. Proyecto abierto y <b>no oficial</b>, sin relación con D1 S.A.S. ni con Ara (Jerónimo Martins Colombia S.A.S.). Los nombres y logos son de sus dueños y se muestran solo para identificar cada tienda. Los precios son una muestra con fecha, algunos aproximados (≈), y pueden haber cambiado: verifica en la tienda antes de comprar. No es asesoría nutricional; revisa alergias e intolerancias. Código y recetas con <a href="https://github.com/isnosai/mcp-menus-d1/blob/main/LICENSE">licencia MIT</a>, que no cubre los nombres ni los logos. También se puede usar <a href="https://github.com/isnosai/mcp-menus-d1">dentro de Claude</a>.
 </footer>
-<dialog id="dlg"><div id="dlgc"></div><div class="acciones"><button onclick="document.getElementById('dlg').close()">Cerrar</button></div></dialog>
+<dialog id="dlg" aria-labelledby="rt"><button class="x" id="cerrar" aria-label="Cerrar receta">✕</button><div class="rc" id="dlgc"></div></dialog>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js" crossorigin="anonymous"></script>
 <script>
 // En GitHub Pages el paquete está en ../src; en una copia autocontenida, en ./src.
 const BASES = ["../src/menus_d1/", "src/menus_d1/"];
-const ARCHIVOS = ["__init__.py", "catalog.py", "planner.py", "data/__init__.py", "data/catalogo_d1.json", "data/recetas.json"];
+const ARCHIVOS = ["__init__.py", "catalog.py", "planner.py", "data/__init__.py", "data/catalogo_d1.json", "data/catalogo_ara.json", "data/recetas.json"];
+const TIENDAS = { d1: "D1", ara: "Ara" };
 const APARATOS = [["estufa","Estufa",1],["horno","Horno",0],["freidora de aire","Freidora de aire",0],["olla arrocera","Olla arrocera",0],["olla a presion","Olla a presión",0],["microondas","Microondas",0],["licuadora","Licuadora",0],["sanduchera","Sanduchera",0]];
 const COMIDAS = [["desayuno","Desayuno",0],["almuerzo","Almuerzo",1],["cena","Cena",1]];
 const TENGO = [["sal","Sal",1],["aceite","Aceite",1],["ajo","Ajo",0],["arroz","Arroz",0],["panela","Panela",0]];
@@ -117,36 +197,59 @@ const DIETA = [["vegetariano","Vegetariano",0],["pescetariano","Pescetariano",0]
 const $ = id => document.getElementById(id);
 const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function chips(id, items) {
-  document.getElementById(id).innerHTML = items.map(([v, t, on]) => `<label><input type="checkbox" id="${id}-${v.replace(/[^a-z_]/g, "-")}" value="${v}" ${on ? "checked" : ""}><span>${t}</span></label>`).join("");
-}
+const mayus = s => s[0].toUpperCase() + s.slice(1);
+const chips = (id, items) => $(id).innerHTML = items.map(([v, t, on]) => `<label><input type="checkbox" id="${id}-${v.replace(/[^a-z_]/g, "-")}" value="${v}" ${on ? "checked" : ""}><span>${t}</span></label>`).join("");
 const marcados = id => [...document.querySelectorAll(`#${id} input:checked`)].map(i => i.value);
 chips("aparatos", APARATOS); chips("comidas", COMIDAS); chips("tengo", TENGO); chips("dieta", DIETA);
 
-let py, armar, receta, ultimo, ultimosAparatos = ["estufa"], ultimasPersonas = 2;
+let armar, receta, ultimo = null; // ultimo: parámetros del menú que se está viendo
+const tienda = () => document.querySelector("[name=tienda]:checked").value;
+
+// --- Tienda: cambia colores, textos y, si ya hay un menú, lo vuelve a armar con la otra tienda. ---
+const mapaDe = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+function usarTienda() {
+  const t = tienda();
+  document.documentElement.dataset.tienda = t;
+  document.querySelectorAll(".nt").forEach(e => e.textContent = TIENDAS[t]);
+  $("cerca").href = mapaDe(`tiendas ${TIENDAS[t]} cerca de mí`);
+  try { localStorage.setItem("tienda", t); } catch {}
+  if (ultimo && armar) { ultimo.tienda = t; pintar(llamar(armar, JSON.stringify(ultimo))); }
+}
+{
+  let t = new URLSearchParams(location.search).get("tienda");
+  try { t ??= localStorage.getItem("tienda"); } catch {}
+  if (t && Object.hasOwn(TIENDAS, t)) $("tienda-" + t).checked = true;
+  usarTienda();
+}
+$("tienda").addEventListener("change", usarTienda);
+$("ft").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const dir = $("direccion").value.trim();
+  if (!dir) { $("direccion").focus(); return; }
+  window.open(mapaDe(`tiendas ${TIENDAS[tienda()]} cerca de ${dir}, Colombia`), "_blank", "noopener");
+});
+
 function fallo(msg) {
-  $("estado").innerHTML = esc(msg) + ' Puedes ver <a href="demo.gif">el video de la demo</a> o instalarlo desde <a href="https://github.com/isnosai/mcp-menus-d1">GitHub</a>.';
+  $("estado").innerHTML = esc(msg) + ' Recarga la página o míralo en <a href="https://github.com/isnosai/mcp-menus-d1">GitHub</a>.';
   $("go").textContent = "No disponible";
 }
 async function iniciar() {
-  if (typeof loadPyodide !== "function") { fallo("No se pudo cargar el motor de Python desde el CDN (¿bloqueador o sin conexión?)."); return; }
-  py = await loadPyodide();
+  if (typeof loadPyodide !== "function") { fallo("No se pudo cargar el planeador (¿bloqueador o sin conexión?)."); return; }
+  const py = await loadPyodide();
   py.FS.mkdirTree("/home/pyodide/menus_d1/data");
   let base = null;
   for (const b of BASES) {
     try { if ((await fetch(b + "__init__.py")).ok) { base = b; break; } } catch {}
   }
   if (!base) throw new Error("no encontré los archivos del planeador");
-  for (const f of ARCHIVOS) {
+  await Promise.all(ARCHIVOS.map(async f => {
     const r = await fetch(base + f);
     if (!r.ok) throw new Error("No pude cargar " + f);
     py.FS.writeFile("/home/pyodide/menus_d1/" + f, await r.text());
-  }
+  }));
   py.runPython(await (await fetch("boot.py")).text());
   armar = py.globals.get("armar"); receta = py.globals.get("receta");
-  document.getElementById("go").disabled = false;
-  document.getElementById("go").textContent = "Armar menú";
-  document.getElementById("estado").textContent = "";
+  $("go").disabled = false; $("go").textContent = "Armar menú"; $("estado").textContent = "";
 }
 iniciar().catch(e => fallo("No se pudo cargar el planeador: " + e.message + "."));
 
@@ -166,52 +269,74 @@ $("presupuesto").addEventListener("input", ev => {
   for (let n = 0; n < antes && pos < texto.length; pos++) if (texto[pos] !== ".") n++;
   if (document.activeElement === e) e.setSelectionRange(pos, pos);
 });
-
-document.getElementById("f").addEventListener("submit", ev => {
-  ev.preventDefault();
-  ultimosAparatos = marcados("aparatos"); ultimasPersonas = +$("personas").value || 2;
-  const p = {
-    presupuesto_cop: soloDigitos($("presupuesto").value) === "" ? null : +soloDigitos($("presupuesto").value), dias: +$("dias").value || 7, personas: ultimasPersonas,
-    electrodomesticos: ultimosAparatos, comidas: marcados("comidas"), tengo_en_casa: marcados("tengo"), dieta: marcados("dieta"),
-  };
-  const out = llamar(armar, JSON.stringify(p));
-  ultimo = out;
-  pintar(out);
+const poner = (e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); };
+$("atajos").onclick = ev => { if (ev.target.dataset.v) poner($("presupuesto"), ev.target.dataset.v); };
+document.querySelectorAll(".paso button").forEach(b => b.onclick = () => {
+  const e = $(b.dataset.de);
+  poner(e, Math.min(+e.max, Math.max(+e.min, (+e.value || +e.min) + +b.dataset.d)));
 });
 
+$("f").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (!armar) return;
+  const plata = soloDigitos($("presupuesto").value);
+  ultimo = {
+    tienda: tienda(), presupuesto_cop: plata === "" ? null : +plata, dias: +$("dias").value || 7, personas: +$("personas").value || 2,
+    electrodomesticos: marcados("aparatos"), comidas: marcados("comidas"), tengo_en_casa: marcados("tengo"), dieta: marcados("dieta"),
+  };
+  $("res").dataset.vista = "menu";
+  pintar(llamar(armar, JSON.stringify(ultimo)));
+  if (matchMedia("(max-width:900px)").matches) $("res").scrollIntoView();
+});
+
+// Avisos escritos para quien usa las herramientas; en la página ya se explican de otra forma.
+const TECNICOS = ["total_cop", "El total incluye", "Precios de una muestra"];
 function pintar(m) {
-  const res = document.getElementById("res");
+  const res = $("res");
   if (m.error) { res.innerHTML = `<div class="card"><h2>No se pudo armar</h2><p>${esc(m.error)}</p></div>`; return; }
-  const r = m.resumen;
-  const alcanza = r.presupuesto_cop == null ? "" : (r.alcanza ? `<small class="ok">Alcanza: sobran ${cop(r.diferencia_cop)}</small>` : `<small class="bad">Faltan ${cop(-r.diferencia_cop)}</small>`);
-  const filas = m.menu.map(d => `<tr><td><b>Día ${d.dia}</b></td><td>${d.comidas.map(c => `${c.comida[0].toUpperCase() + c.comida.slice(1)}: <span class="plato" data-id="${esc(c.receta_id)}">${esc(c.plato)}</span>${c.salsa ? ` <span title="Con salsa: ${esc(c.salsa)}">🥣</span>` : ""}`).join("<br>")}${(d.antes||[]).map(a => `<div class="antes">⏰ ${esc(a)}</div>`).join("")}</td></tr>`).join("");
-  let seccion = null, lista = "";
+  const r = m.resumen, nAprox = r.productos_con_precio_aproximado, ap = nAprox ? "≈ " : "";
+  let plata = "";
+  if (r.presupuesto_cop != null) {
+    const pct = r.presupuesto_cop ? Math.min(100, r.total_cop / r.presupuesto_cop * 100) : 100;
+    plata = `<div class="barra ${r.alcanza ? "" : "no"}"><i style="width:${pct}%"></i></div>` + (r.alcanza
+      ? `<p class="ok">Te alcanza y sobran ${cop(r.diferencia_cop)} de ${cop(r.presupuesto_cop)}</p>`
+      : `<p class="bad">Faltan ${cop(-r.diferencia_cop)} para completar</p>`);
+  }
+  const dias = m.menu.map(d => `<div class="dia"><h3>Día ${d.dia}</h3>${d.comidas.map(c => `<button type="button" class="plato" data-id="${esc(c.receta_id)}"><b>${esc(c.plato)}</b><small>${esc(mayus(c.comida))} · ${m.recetas[c.receta_id].tiempo_min} min${c.salsa ? " · con salsa casera" : ""}</small><i aria-hidden="true">›</i></button>`).join("")}${(d.antes || []).map(a => `<p class="remojo">⏰ ${esc(a)}</p>`).join("")}</div>`).join("");
+  let seccion = null, lista = "", n = 0;
   for (const f of m.lista_de_compras) {
     const s = f.basico_de_despensa ? "Básicos de despensa" : f.seccion;
-    if (s !== seccion) { lista += `<div class="seccion">${esc(s)}</div>`; seccion = s; }
-    for (const c of f.compra) lista += `<label class="item"><input type="checkbox"> ${c.paquetes} × ${esc(c.producto)}<span class="p">${cop(c.precio_cop * c.paquetes)}</span></label>`;
+    if (s !== seccion) { lista += `<h3 class="seccion">${esc(s)}</h3>`; seccion = s; }
+    for (const c of f.compra) { n++; lista += `<label class="item"><input type="checkbox"><span>${c.paquetes} × ${esc(c.producto).replace(/ (g|ml)$/, "&nbsp;$1")}</span><span>${c.aproximado ? "≈ " : ""}${cop(c.precio_cop * c.paquetes)}</span></label>`; }
   }
+  const avisos = m.avisos.filter(a => !TECNICOS.some(t => a.startsWith(t)) && !a.includes("tienen precio aproximado"));
   res.innerHTML = `
-    <div class="stats">
-      <div class="stat"><small>Compra en D1</small><b>${cop(r.total_cop)}</b>${alcanza}</div>
-      <div class="stat"><small>Por plato</small><b>${cop(r.por_plato_cop)}</b><small>en lo que se usa</small></div>
-      <div class="stat"><small>Platos distintos</small><b>${r.platos_distintos}</b><small>en ${r.dias} días para ${r.personas}</small></div>
+    <div class="card">
+      <div class="total">
+        <div class="g"><span class="nota">Tu compra en ${esc(r.tienda)}</span><b>${ap}${cop(r.total_cop)}</b></div>
+        <div class="c"><b>${ap}${cop(r.por_plato_cop)}</b><span class="nota">por plato</span></div>
+        <div class="c"><b>${r.platos_distintos}</b><span class="nota">platos distintos</span></div>
+      </div>
+      ${plata}
+      ${nAprox ? `<p class="aprox"><b>≈ Precio aproximado.</b> ${nAprox} de ${n} productos no tienen precio reciente publicado por ${esc(r.tienda)}: usamos folletos viejos o el precio de algo parecido en D1. Lleva un poco más por si acaso.</p>` : ""}
+      <div class="enviar">
+        <a class="btn wa" id="wae" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <a class="btn" id="correo">Correo</a>
+        <a class="btn" id="gmail" target="_blank" rel="noopener">Gmail</a>
+        <button type="button" class="btn" id="compartir" hidden>Compartir</button>
+        <button type="button" class="btn" id="wa">Copiar</button>
+        <textarea id="watxt" readonly aria-label="Texto del menú" style="display:none;width:100%;height:160px"></textarea>
+      </div>
     </div>
-    <div class="card enviar"><h2>Enviar menú y lista</h2>
-      <a class="btn wa" id="wae" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn" id="correo">Correo</a>
-      <a class="btn" id="gmail" target="_blank" rel="noopener">Gmail</a>
-      <button type="button" class="btn" id="compartir" hidden>Más opciones</button>
-      <button type="button" class="btn" id="wa">Copiar</button>
-      <textarea id="watxt" readonly aria-label="Texto del menú" style="display:none;width:100%;height:160px"></textarea>
+    <div class="vistas"><button type="button" data-v="menu">Menú</button><button type="button" data-v="lista">Lista (${n})</button></div>
+    <div class="cols">
+      <div class="card menu"><h2>Menú</h2><p class="nota">Toca un plato para ver la receta.</p>${dias}</div>
+      <div class="card lista"><div class="cab"><h2>Lista de compras</h2><span class="nota" id="van">${n} productos</span></div>${lista}
+        <p class="nota" style="margin-top:12px">Precios desde el ${esc(r.precios_desde.split("-").reverse().join("/"))}. Lo que sobra de cada paquete sirve para la otra semana.</p></div>
     </div>
-    <div class="grid2">
-      <div class="card"><h2>Menú</h2><table>${filas}</table><p class="antes">Toca un plato para ver la receta y su tip. 🥣 = trae salsa casera.</p></div>
-      <div class="card"><h2>Lista de compras</h2>${lista}</div>
-    </div>
-    <div class="card" style="margin-top:16px"><h2>Avisos</h2><ul class="avisos">${m.avisos.map(a => `<li>${esc(a)}</li>`).join("")}</ul><p class="antes">Precios desde el ${esc(r.precios_desde)}.</p></div>`;
+    ${avisos.length ? `<ul class="avisos">${avisos.map(a => `<li>${esc(a.replace("marcar en tengo_en_casa", "marcar en «Lo que ya tienes»"))}</li>`).join("")}</ul>` : ""}`;
   $("wae").href = "https://wa.me/?text=" + encodeURIComponent(m.texto);
-  const asunto = `Menú de ${r.dias} días y lista de compras`;
+  const asunto = `Menú de ${r.dias} días y lista de compras en ${r.tienda}`;
   const correo = "subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(m.texto.replace(/\n/g, "\r\n"));
   $("correo").href = "mailto:?" + correo;
   $("gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&su=" + correo.slice("subject=".length);
@@ -220,31 +345,33 @@ function pintar(m) {
     $("compartir").onclick = () => navigator.share({ title: asunto, text: m.texto }).catch(() => {});
   }
   $("wa").onclick = async () => {
-    try { await navigator.clipboard.writeText(m.texto); $("wa").textContent = "¡Copiado!"; }
+    try { await navigator.clipboard.writeText(m.texto); $("wa").textContent = "¡Copiado!"; setTimeout(() => { if ($("wa")) $("wa").textContent = "Copiar"; }, 2000); }
     catch { const t = $("watxt"); t.style.display = "block"; t.value = m.texto; t.select(); $("wa").textContent = "Selecciona y copia"; }
+  };
+  const vistas = res.querySelectorAll(".vistas button");
+  const marcar = () => vistas.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === res.dataset.vista));
+  vistas.forEach(b => b.onclick = () => { res.dataset.vista = b.dataset.v; marcar(); });
+  marcar();
+  res.querySelector(".lista").onchange = () => {
+    const van = res.querySelectorAll(".item :checked").length;
+    $("van").textContent = van ? `${van} de ${n} en el carrito` : `${n} productos`;
   };
   res.querySelectorAll(".plato").forEach(el => el.onclick = () => verReceta(el.dataset.id));
 }
 
 function verReceta(id) {
-  const r = receta ? llamar(receta, id, JSON.stringify(ultimosAparatos), ultimasPersonas) : { error: "El planeador todavía está cargando; intenta en unos segundos." };
-  const c = document.getElementById("dlgc");
-  c.innerHTML = r.error ? `<p>${esc(r.error)}</p>` : `<h2>${esc(r.nombre)}</h2>
-    <p class="antes">Para ${esc(r.para_personas)} · ${esc(r.tiempo_min)} min · con ${esc(r.con.map(x => x.replaceAll("_", " ")).join(" y "))}</p>
-    <b>Ingredientes</b><ul>${r.ingredientes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-    <b>Pasos</b><ol>${r.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
-    ${r.salsa ? `<b>La salsa: ${esc(r.salsa.nombre)}</b><ol>${r.salsa.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>` : ""}
-    ${r.tip ? `<p class="tip"><b>💡 El tip:</b> ${esc(r.tip)}</p>` : ""}`;
-  document.getElementById("dlg").showModal();
+  const r = llamar(receta, id, JSON.stringify(ultimo.electrodomesticos), ultimo.personas, ultimo.tienda);
+  const ol = p => `<ol>${p.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
+  $("dlgc").innerHTML = r.error ? `<h2 id="rt">No se pudo abrir</h2><p>${esc(r.error)}</p>` : `<h2 id="rt">${esc(r.nombre)}</h2>
+    <p class="nota">Para ${esc(r.para_personas)} · ${esc(r.tiempo_min)} min · con ${esc(r.con.map(x => x.replaceAll("_", " ")).join(" y "))}</p>
+    ${r.tip ? `<p class="tip"><b>💡 El tip:</b> ${esc(r.tip)}</p>` : ""}
+    <h3>Ingredientes</h3><ul>${r.ingredientes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    <h3>Pasos</h3>${ol(r.pasos)}
+    ${r.salsa ? `<div class="salsa"><h3>🥣 La salsa: ${esc(r.salsa.nombre)}</h3>${ol(r.salsa.pasos)}</div>` : ""}<p>&nbsp;</p>`;
+  $("dlg").showModal(); $("dlg").scrollTop = 0;
 }
-
-// --- D1 más cercano: abre Google Maps, que ubica bien las direcciones colombianas y tiene las tiendas al día. ---
-$("ft").addEventListener("submit", ev => {
-  ev.preventDefault();
-  const dir = $("direccion").value.trim();
-  if (!dir) { $("direccion").focus(); return; }
-  window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`tiendas D1 cerca de ${dir}, Colombia`), "_blank", "noopener");
-});
+$("cerrar").onclick = () => $("dlg").close();
+$("dlg").onclick = ev => { if (ev.target === $("dlg")) $("dlg").close(); };
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

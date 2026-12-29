@@ -1,6 +1,6 @@
-"""Servidor MCP: menús por presupuesto y electrodomésticos con productos de D1 (Colombia).
+"""Servidor MCP: menús por presupuesto y electrodomésticos con productos de D1 o Ara (Colombia).
 
-Proyecto abierto y no comercial de Isnos AI. No está afiliado a D1 S.A.S.
+Proyecto abierto y no comercial de Isnos AI. No está afiliado a D1 S.A.S. ni a Jerónimo Martins Colombia (Ara).
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from .catalog import Catalogo
 from .planner import DIETAS, ELECTRODOMESTICOS, Planeador, como_texto, normalizar_dietas, normalizar_electrodomesticos
 
 INSTRUCCIONES = """\
-Arma menús para hogares en Colombia con productos y precios de D1 (pesos colombianos, COP),
+Arma menús para hogares en Colombia con productos y precios de D1 o Ara (pesos colombianos, COP),
 según presupuesto, número de personas y los electrodomésticos que hay en casa.
 
 Antes de llamar a armar_menu, si no lo sabes, pregunta en una sola pregunta: días, personas,
@@ -36,7 +36,9 @@ Si no dicen electrodomésticos, armar_menu supone solo estufa; dilo.
 - Si la persona cambia algo (ya tiene arroz, no le gusta el atún), vuelve a llamar a armar_menu
   con tengo_en_casa o evitar en vez de editar el menú a mano.
 - formato="whatsapp" devuelve un texto listo para pegar en un chat.
-Aclara siempre que los precios tienen fecha y que el proyecto no es oficial de D1.
+- tienda="d1" (por defecto) o "ara", según dónde mercan. Muchos precios de Ara son aproximados
+  (aproximado=true): dilo al dar el total, y no afirmes que una tienda es más barata que la otra.
+Aclara siempre que los precios tienen fecha y que el proyecto no es oficial de D1 ni de Ara.
 """
 
 servidor = _Servidor("menus-d1", instructions=INSTRUCCIONES)
@@ -45,46 +47,53 @@ SOLO_LECTURA = ToolAnnotations(readOnlyHint=True, idempotentHint=True, openWorld
 
 Comida = Literal["desayuno", "almuerzo", "cena"]
 Dieta = Literal["vegetariano", "pescetariano", "sin_cerdo", "sin_lacteos"]
+Tienda = Literal["d1", "ara"]
+TIENDA_DESC = "Dónde se hace la compra: 'd1' o 'ara'."
 Categoria = Literal[
     "frutas-y-verduras", "pollo-carne-y-pescado", "carnes-frias", "lacteos-y-huevos", "congelados", "panaderia", "despensa"
 ]
 APARATOS_DESC = "Electrodomésticos de la casa. Claves: " + ", ".join(ELECTRODOMESTICOS) + " (acepta sinónimos como 'air fryer' o 'arrocera')."
 
-_estado: dict[str, Any] = {"ultimos_ids": []}
+_estado: dict[Any, Any] = {"ultimos_ids": []}
 
 
-def _catalogo() -> Catalogo:
-    if "cat" not in _estado:
-        cache = d1_live.leer_cache() if d1_live.activado() else {}
-        _estado["cat"] = Catalogo.cargar(cache_precios=cache)
-        _estado["plan"] = Planeador(_estado["cat"])
-    return _estado["cat"]
+def _catalogo(tienda: str = "d1") -> Catalogo:
+    if ("cat", tienda) not in _estado:
+        cache = d1_live.leer_cache() if tienda == "d1" and d1_live.activado() else {}
+        cat = Catalogo.cargar(cache_precios=cache, tienda=tienda)
+        _estado["plan", tienda] = Planeador(cat)
+        _estado["cat", tienda] = cat
+    return _estado["cat", tienda]
 
 
-def _planeador() -> Planeador:
-    _catalogo()
-    return _estado["plan"]
+def _planeador(tienda: str = "d1") -> Planeador:
+    _catalogo(tienda)
+    return _estado["plan", tienda]
 
 
 def _recordar_ids(resultado: dict) -> None:
     _estado["ultimos_ids"] = [c["id"] for f in resultado.get("lista_de_compras", []) for c in f["compra"]]
 
 
-@servidor.tool(title="Buscar productos de D1", annotations=SOLO_LECTURA)
+@servidor.tool(title="Buscar productos", annotations=SOLO_LECTURA)
 def buscar_productos(
     consulta: Annotated[str, Field(description="Qué buscar, p. ej. 'arroz', 'pollo', 'huevo'. Vacío lista todo.")] = "",
-    categoria: Annotated[Categoria | None, Field(description="Filtra por categoría de D1.")] = None,
+    categoria: Annotated[Categoria | None, Field(description="Filtra por categoría.")] = None,
     limite: Annotated[int, Field(ge=1, le=50, description="Máximo de resultados.")] = 10,
+    tienda: Annotated[Tienda, Field(description=TIENDA_DESC)] = "d1",
 ) -> dict[str, Any]:
-    """Busca productos de D1 en el catálogo local, del más barato por gramo o unidad al más caro."""
-    res = _catalogo().buscar(consulta, categoria, limite)
+    """Busca productos de D1 o Ara en el catálogo local, del más barato por gramo o unidad al más caro."""
+    res = _catalogo(tienda).buscar(consulta, categoria, limite)
     return {"resultados": [p.como_dict() for p in res]}
 
 
-@servidor.tool(title="Ver un producto de D1", annotations=SOLO_LECTURA)
-def ver_producto(producto_id: Annotated[str, Field(description="ID de D1, p. ej. '12000291'.")]) -> dict[str, Any]:
-    """Detalle y precio de un producto de D1, con la fecha del precio y su página."""
-    p = _catalogo().obtener(producto_id)
+@servidor.tool(title="Ver un producto", annotations=SOLO_LECTURA)
+def ver_producto(
+    producto_id: Annotated[str, Field(description="ID del producto, p. ej. '12000291' en D1.")],
+    tienda: Annotated[Tienda, Field(description=TIENDA_DESC)] = "d1",
+) -> dict[str, Any]:
+    """Detalle y precio de un producto, con la fecha del precio y su página."""
+    p = _catalogo(tienda).obtener(producto_id)
     if not p:
         raise ToolError(f"No encontré el producto {producto_id}. Usa buscar_productos para ver los IDs.")
     d = p.como_dict()
@@ -97,9 +106,10 @@ def listar_recetas(
     electrodomesticos: Annotated[list[str] | None, Field(description=APARATOS_DESC + " Vacío muestra todas.")] = None,
     comida: Annotated[Comida | None, Field(description="Filtra por comida.")] = None,
     dieta: Annotated[list[Dieta] | None, Field(description="Restricciones que deben cumplir.")] = None,
+    tienda: Annotated[Tienda, Field(description=TIENDA_DESC)] = "d1",
 ) -> dict[str, Any]:
     """Lista las recetas del recetario colombiano y con qué electrodomésticos se puede hacer cada una."""
-    pl = _planeador()
+    pl = _planeador(tienda)
     aparatos, desconocidos = normalizar_electrodomesticos(electrodomesticos or [])
     dietas, _ = normalizar_dietas(dieta or [])
     salida = []
@@ -122,10 +132,11 @@ def ver_receta(
     receta_id: Annotated[str, Field(description="ID de la receta, p. ej. 'lentejas-arroz' (sale en armar_menu o listar_recetas).")],
     electrodomesticos: Annotated[list[str] | None, Field(description=APARATOS_DESC)] = None,
     personas: Annotated[int, Field(ge=1, le=12, description="Para cuántas personas.")] = 2,
+    tienda: Annotated[Tienda, Field(description=TIENDA_DESC)] = "d1",
 ) -> dict[str, Any]:
     """Ingredientes, pasos, salsa y tip de una receta, adaptados a los electrodomésticos que hay."""
     try:
-        return _planeador().receta(receta_id, electrodomesticos, personas)
+        return _planeador(tienda).receta(receta_id, electrodomesticos, personas)
     except ValueError as e:
         raise ToolError(str(e)) from e
 
@@ -143,13 +154,14 @@ def armar_menu(
     incluir_fruta: Annotated[bool, Field(description="Agregar un banano por persona al día.")] = True,
     incluir_pasos: Annotated[bool, Field(description="Incluir ingredientes y pasos de cada receta (más largo). Si no, usa ver_receta.")] = False,
     formato: Annotated[Literal["datos", "whatsapp"], Field(description="'whatsapp' agrega un texto listo para pegar en un chat.")] = "datos",
+    tienda: Annotated[Tienda, Field(description=TIENDA_DESC)] = "d1",
 ) -> dict[str, Any]:
     """Arma un menú de varios días dentro de un presupuesto en COP, con recetas que se pueden hacer con
     los electrodomésticos de la casa. Devuelve el menú por día, la lista de compras en paquetes reales de
-    D1 con total y sobrantes, y avisos. Con más presupuesto el menú es más variado; con menos repite
+    la tienda con total y sobrantes, y avisos. Con más presupuesto el menú es más variado; con menos repite
     los platos más baratos. Elige cada plato por lo que cuesta sumado a lo que ya se compró."""
     try:
-        res = _planeador().armar_menu(
+        res = _planeador(tienda).armar_menu(
             dias=dias, personas=personas, presupuesto_cop=presupuesto_cop, electrodomesticos=electrodomesticos,
             comidas=comidas, dieta=dieta, evitar=evitar, tengo_en_casa=tengo_en_casa,
             incluir_fruta=incluir_fruta, incluir_pasos=incluir_pasos,
@@ -172,22 +184,23 @@ def calcular_lista_de_compras(
     recetas: Annotated[list[RecetaPedida], Field(min_length=1, max_length=42, description="Recetas escogidas a mano.")],
     personas: Annotated[int, Field(ge=1, le=12, description="Personas que comen.")] = 2,
     tengo_en_casa: Annotated[list[str] | None, Field(description="Ingredientes que ya tienen.")] = None,
+    tienda: Annotated[Tienda, Field(description=TIENDA_DESC)] = "d1",
 ) -> dict[str, Any]:
-    """Lista de compras en paquetes de D1 y su total para unas recetas escogidas a mano."""
+    """Lista de compras en paquetes de la tienda y su total para unas recetas escogidas a mano."""
     try:
-        res = _planeador().lista_para([r.model_dump() for r in recetas], personas, tengo_en_casa)
+        res = _planeador(tienda).lista_para([r.model_dump() for r in recetas], personas, tengo_en_casa)
     except ValueError as e:
         raise ToolError(str(e)) from e
     _recordar_ids(res)
     return res
 
 
-@servidor.prompt(title="Planear la semana con D1")
-def planear_semana(presupuesto: str = "150000", personas: str = "2", electrodomesticos: str = "estufa") -> str:
+@servidor.prompt(title="Planear la semana")
+def planear_semana(presupuesto: str = "150000", personas: str = "2", electrodomesticos: str = "estufa", tienda: str = "D1") -> str:
     """Pide un menú semanal con presupuesto, personas y electrodomésticos."""
     return (
         f"Arma el menú de almuerzo y cena de esta semana para {personas} personas con {presupuesto} pesos, "
-        f"comprando en D1. En casa tenemos: {electrodomesticos}. Muéstrame el menú por día, la lista de compras "
+        f"comprando en {tienda}. En casa tenemos: {electrodomesticos}. Muéstrame el menú por día, la lista de compras "
         "con el total y cuánto sale cada plato."
     )
 
