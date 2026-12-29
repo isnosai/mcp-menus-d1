@@ -37,7 +37,7 @@ Si no dicen electrodomésticos, armar_menu supone solo estufa; dilo.
   con tengo_en_casa o evitar en vez de editar el menú a mano.
 - formato="whatsapp" devuelve un texto listo para pegar en un chat.
 - tienda="d1" (por defecto) o "ara", según dónde mercan. Muchos precios de Ara son aproximados
-  (aproximado=true): dilo al dar el total, y no afirmes que una tienda es más barata que la otra.
+  (aproximado=true): da el rango total_minimo_cop a total_maximo_cop, avisa si alcanza_seguro es false, y no afirmes que una tienda es más barata que la otra.
 Aclara siempre que los precios tienen fecha y que el proyecto no es oficial de D1 ni de Ara.
 """
 

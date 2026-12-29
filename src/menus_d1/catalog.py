@@ -34,6 +34,7 @@ class Producto:
     fecha_precio: str
     fuente_precio: str = "muestra"  # "muestra", "folleto", "en_vivo"...
     aproximado: bool = False  # el precio es una estimación, no una lectura de la tienda
+    margen: float = 0.0  # cuánto puede fallar el precio: 0.2 es 20% por encima o por debajo
 
     @property
     def precio_por_unidad(self) -> float:
@@ -50,6 +51,7 @@ class Producto:
             "fecha_precio": self.fecha_precio,
             "fuente_precio": self.fuente_precio,
             "aproximado": self.aproximado,
+            "margen": self.margen,
             "url": self.url,
         }
 

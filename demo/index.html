@@ -83,6 +83,7 @@
   .barra i { display:block; height:100%; background:var(--ok); }
   .barra.no i { background:var(--warn); }
   .ok { color:var(--ok); font-weight:600; } .bad { color:var(--warn); font-weight:600; }
+  .justo { color:#8a5a00; font-weight:600; }
   .aprox { margin-top:14px; padding:10px 14px; border-radius:10px; background:#fff6d8; font-size:14.5px; }
   .enviar { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; padding-top:18px; border-top:1px solid var(--line); }
   .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 16px; border:1.5px solid #cdc6b8; border-radius:12px; background:var(--card); color:var(--ink); font-weight:600; text-decoration:none; cursor:pointer; }
@@ -146,7 +147,7 @@
   <fieldset class="tiendas" id="tienda">
     <legend>¿Dónde vas a mercar?</legend>
     <label class="tienda"><input class="sr" type="radio" name="tienda" id="tienda-d1" value="d1" checked><img src="logo-d1.png" alt=""><span><b>D1</b><small>Precios leídos de su página</small></span></label>
-    <label class="tienda"><input class="sr" type="radio" name="tienda" id="tienda-ara" value="ara"><img src="logo-ara.svg" alt=""><span><b>Ara</b><small>Muchos precios aproximados</small></span></label>
+    <label class="tienda"><input class="sr" type="radio" name="tienda" id="tienda-ara" value="ara"><img src="logo-ara.svg" alt=""><span><b>Ara</b><small>Precios aproximados</small></span></label>
     <a class="ir" href="#tiendas">📍 Buscar un&nbsp;<span class="nt">D1</span>&nbsp;cerca</a>
   </fieldset>
 </div></header>
@@ -191,6 +192,8 @@
 <script>
 // En GitHub Pages el paquete está en ../src; en una copia autocontenida, en ./src.
 const BASES = ["../src/menus_d1/", "src/menus_d1/"];
+// Pregunta siempre si hay versión nueva: mezclar archivos guardados de dos versiones daña el planeador.
+const FRESCO = { cache: "no-cache" };
 const ARCHIVOS = ["__init__.py", "catalog.py", "planner.py", "data/__init__.py", "data/catalogo_d1.json", "data/catalogo_ara.json", "data/recetas.json"];
 const TIENDAS = { d1: "D1", ara: "Ara" };
 const APARATOS = [["estufa","Estufa",1],["horno","Horno",0],["freidora de aire","Freidora de aire",0],["olla arrocera","Olla arrocera",0],["olla a presion","Olla a presión",0],["microondas","Microondas",0],["licuadora","Licuadora",0],["sanduchera","Sanduchera",0]];
@@ -242,15 +245,15 @@ async function iniciar() {
   py.FS.mkdirTree("/home/pyodide/menus_d1/data");
   let base = null;
   for (const b of BASES) {
-    try { if ((await fetch(b + "__init__.py")).ok) { base = b; break; } } catch {}
+    try { if ((await fetch(b + "__init__.py", FRESCO)).ok) { base = b; break; } } catch {}
   }
   if (!base) throw new Error("no encontré los archivos del planeador");
   await Promise.all(ARCHIVOS.map(async f => {
-    const r = await fetch(base + f);
+    const r = await fetch(base + f, FRESCO);
     if (!r.ok) throw new Error("No pude cargar " + f);
     py.FS.writeFile("/home/pyodide/menus_d1/" + f, await r.text());
   }));
-  py.runPython(await (await fetch("boot.py")).text());
+  py.runPython(await (await fetch("boot.py", FRESCO)).text());
   armar = py.globals.get("armar"); receta = py.globals.get("receta");
   $("go").disabled = false; $("go").textContent = "Armar menú"; $("estado").textContent = "";
 }
@@ -258,7 +261,7 @@ iniciar().catch(e => fallo("No se pudo cargar el planeador: " + e.message + ".")
 
 function llamar(fn, ...args) {
   try { return JSON.parse(fn(...args)); }
-  catch (e) { return { error: "Algo falló en el planeador: " + String(e.message || e).split("\n").slice(-2).join(" ") }; }
+  catch (e) { console.error(e); return { error: "Algo falló de nuestro lado. Recarga la página e inténtalo de nuevo." }; }
 }
 
 // Presupuesto con puntos de miles mientras se escribe, sin mover el cursor de su lugar.
@@ -302,7 +305,8 @@ function pintar(m) {
   if (r.presupuesto_cop != null) {
     const pct = r.presupuesto_cop ? Math.min(100, r.total_cop / r.presupuesto_cop * 100) : 100;
     plata = `<div class="barra ${r.alcanza ? "" : "no"}"><i style="width:${pct}%"></i></div>` + (r.alcanza
-      ? `<p class="ok">Te alcanza y sobran ${cop(r.diferencia_cop)} de ${cop(r.presupuesto_cop)}</p>`
+      ? r.alcanza_seguro === false ? `<p class="justo">Puede quedar justo: si los precios suben, llegaría a ${cop(r.total_maximo_cop)}</p>`
+      : `<p class="ok">Te alcanza y sobran ${cop(r.diferencia_cop)} de ${cop(r.presupuesto_cop)}</p>`
       : `<p class="bad">Faltan ${cop(-r.diferencia_cop)} para completar</p>`);
   }
   const dias = m.menu.map(d => `<div class="dia"><h3>Día ${d.dia}</h3>${d.comidas.map(c => `<button type="button" class="plato" data-id="${esc(c.receta_id)}"><b>${esc(c.plato)}</b><small>${esc(mayus(c.comida))} · ${m.recetas[c.receta_id].tiempo_min} min${c.salsa ? " · con salsa casera" : ""}</small><i aria-hidden="true">›</i></button>`).join("")}${(d.antes || []).map(a => `<p class="remojo">⏰ ${esc(a)}</p>`).join("")}</div>`).join("");
@@ -321,7 +325,7 @@ function pintar(m) {
         <div class="c"><b>${r.platos_distintos}</b><span class="nota">platos distintos</span></div>
       </div>
       ${plata}
-      ${nAprox ? `<p class="aprox"><b>≈ Precio aproximado.</b> ${nAprox} de ${n} productos no tienen precio reciente publicado por ${esc(r.tienda)}: usamos folletos viejos o el precio de algo parecido en D1. Lleva un poco más por si acaso.</p>` : ""}
+      ${nAprox ? `<p class="aprox"><b>Lleva entre ${cop(r.total_minimo_cop)} y ${cop(r.total_maximo_cop)}.</b> ${esc(r.tienda)} no publica todos sus precios: los ${nAprox} marcados con ≈ son calculados.</p>` : ""}
       <div class="enviar">
         <a class="btn wa" id="wae" target="_blank" rel="noopener">Enviar por WhatsApp</a>
         <a class="btn" id="correo">Correo</a>

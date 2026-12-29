@@ -250,15 +250,15 @@ def test_ara_cubre_el_recetario_con_las_mismas_unidades():
         for ing in r.ingredientes:
             ids = ARA.equivalencias[ing["ingrediente"]]
             assert {ARA.productos[i].unidad for i in ids} == {CAT.productos[ing["opciones"][0]].unidad}, ing["ingrediente"]
+    assert ARA.equivalencias["fruta (banano)"]
     grupos = [set(g) for g in ARA.equivalencias.values()]
     assert sum(map(len, grupos)) == len(set().union(*grupos)) == len(ARA.productos)
 
 
-def test_ara_marca_los_precios_que_no_leyo_en_un_folleto_reciente():
+def test_ara_marca_los_precios_que_no_vio_hace_poco():
     for p in ARA.productos.values():
-        assert p.aproximado == (p.fuente_precio == "estimado" or p.fecha_precio < "2026-06-01"), p.id
-        assert p.url.startswith("https://aratiendas.com/") == (p.fuente_precio == "folleto"), p.id
-    assert not any(p.aproximado for p in CAT.productos.values())
+        assert p.aproximado == (p.fuente_precio in {"ajustado", "estimado"}) == (p.margen > 0), p.id
+    assert not any(p.aproximado or p.margen for p in CAT.productos.values())
 
 
 def test_menu_de_ara_usa_solo_productos_de_ara_y_avisa():
@@ -267,7 +267,11 @@ def test_menu_de_ara_usa_solo_productos_de_ara_y_avisa():
     assert compra and all(c["id"].startswith("ara-") for c in compra)
     assert m["resumen"]["tienda"] == "Ara" and m["resumen"]["alcanza"]
     assert m["resumen"]["productos_con_precio_aproximado"] == sum(c["aproximado"] for c in compra) > 0
+    r = m["resumen"]
+    assert r["total_minimo_cop"] < r["total_cop"] < r["total_maximo_cop"]
+    assert r["alcanza_seguro"] == (r["total_maximo_cop"] <= 180000)
     texto = como_texto(m)
+    assert "Lleva entre" in texto
     assert "Compra en Ara: ≈" in texto and "no oficial de Ara" in texto and "D1" not in texto
     assert not any("D1" in a for a in m["avisos"])
 

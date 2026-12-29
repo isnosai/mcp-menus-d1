@@ -1,0 +1,37 @@
+# Relee los precios de D1 cada semana, recalcula Ara y abre un pull request para revisarlo.
+# Necesita: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: precios
+on:
+  schedule:
+    - cron: "17 11 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - run: node scripts/leer_d1.js > "$RUNNER_TEMP/precios.json"
+      - run: |
+          python scripts/precios.py agregar-d1 "$RUNNER_TEMP/precios.json" | tee "$RUNNER_TEMP/cambios.md"
+          python scripts/precios.py construir | tee -a "$RUNNER_TEMP/cambios.md"
+      - run: pip install -e . pytest anyio && pytest -q
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- datos src && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rama="precios/$(date +%F)-$GITHUB_RUN_ID"
+          git checkout -b "$rama"
+          git add datos src/menus_d1/data
+          git commit -m "Actualiza precios"
+          git push origin "$rama"
+          gh pr create --title "Actualiza precios" --body-file "$RUNNER_TEMP/cambios.md" --base main --head "$rama"
