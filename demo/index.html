@@ -188,6 +188,8 @@
 <script>
 // En GitHub Pages el paquete está en ../src; en una copia autocontenida, en ./src.
 const BASES = ["../src/menus_d1/", "src/menus_d1/"];
+// Pregunta siempre si hay versión nueva: mezclar archivos guardados de dos versiones daña el planeador.
+const FRESCO = { cache: "no-cache" };
 const ARCHIVOS = ["__init__.py", "catalog.py", "planner.py", "data/__init__.py", "data/catalogo_d1.json", "data/catalogo_ara.json", "data/recetas.json"];
 const TIENDAS = { d1: "D1", ara: "Ara" };
 const APARATOS = [["estufa","Estufa",1],["horno","Horno",0],["freidora de aire","Freidora de aire",0],["olla arrocera","Olla arrocera",0],["olla a presion","Olla a presión",0],["microondas","Microondas",0],["licuadora","Licuadora",0],["sanduchera","Sanduchera",0]];
@@ -239,15 +241,15 @@ async function iniciar() {
   py.FS.mkdirTree("/home/pyodide/menus_d1/data");
   let base = null;
   for (const b of BASES) {
-    try { if ((await fetch(b + "__init__.py")).ok) { base = b; break; } } catch {}
+    try { if ((await fetch(b + "__init__.py", FRESCO)).ok) { base = b; break; } } catch {}
   }
   if (!base) throw new Error("no encontré los archivos del planeador");
   await Promise.all(ARCHIVOS.map(async f => {
-    const r = await fetch(base + f);
+    const r = await fetch(base + f, FRESCO);
     if (!r.ok) throw new Error("No pude cargar " + f);
     py.FS.writeFile("/home/pyodide/menus_d1/" + f, await r.text());
   }));
-  py.runPython(await (await fetch("boot.py")).text());
+  py.runPython(await (await fetch("boot.py", FRESCO)).text());
   armar = py.globals.get("armar"); receta = py.globals.get("receta");
   $("go").disabled = false; $("go").textContent = "Armar menú"; $("estado").textContent = "";
 }
@@ -255,7 +257,7 @@ iniciar().catch(e => fallo("No se pudo cargar el planeador: " + e.message + ".")
 
 function llamar(fn, ...args) {
   try { return JSON.parse(fn(...args)); }
-  catch (e) { return { error: "Algo falló en el planeador: " + String(e.message || e).split("\n").slice(-2).join(" ") }; }
+  catch (e) { console.error(e); return { error: "Algo falló de nuestro lado. Recarga la página e inténtalo de nuevo." }; }
 }
 
 // Presupuesto con puntos de miles mientras se escribe, sin mover el cursor de su lugar.
