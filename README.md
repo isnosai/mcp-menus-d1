@@ -6,7 +6,7 @@
 
 ![Demo](demo/demo.gif)
 
-> ⚠️ Proyecto abierto y **no oficial**, sin relación con D1 S.A.S. D1 es una marca de su dueño y se nombra solo para describir de dónde salen los precios; no se usan sus logos. Los precios son una muestra leída de páginas públicas de d1.com.co, con su fecha, y pueden estar desactualizados. No se vende ni se cobra. No es asesoría nutricional: revisa alergias e intolerancias.
+> ⚠️ Proyecto abierto y **no oficial**, sin relación con D1 S.A.S. El nombre y el logo de D1 son de su dueño; se usan solo para identificar de dónde salen los productos y precios, y la licencia MIT de este proyecto no los cubre. Los precios son una muestra leída de páginas públicas de d1.com.co, con su fecha, y pueden estar desactualizados. No se vende ni se cobra. No es asesoría nutricional: revisa alergias e intolerancias.
 
 **[Pruébalo en el navegador](https://menus.isnosai.com)** sin instalar nada · **[Ver una conversación de ejemplo](docs/conversacion-ejemplo.md)**
 
@@ -31,7 +31,7 @@ Claude: Te alcanza: la compra en D1 sale en $109.630 y cada plato
 - **Presupuesto real:** suma paquetes enteros, como en la caja. Si compras 2,5 kg de papa el lunes, la tortilla del miércoles casi no cuesta papa: el planeador elige cada plato por lo que agrega a la compra.
 - **Electrodomésticos:** cada receta tiene versiones para estufa, horno, freidora de aire, olla arrocera, olla a presión, microondas, licuadora o sanduchera. Si solo tienes microondas, solo salen recetas de microondas.
 - **Variedad según la plata:** con más presupuesto el menú varía más; con menos, repite los platos más baratos y te dice cuánto falta si no alcanza.
-- **Cocina colombiana:** 20 recetas caseras (fríjoles con maduro, sudado, pericos con arepa, caldo de papa, lentejas…), fruta diaria y limonada de panela si hay licuadora.
+- **Cocina colombiana:** 38 recetas caseras, todas con un tip de cocina y 23 con su salsa (muslos en BBQ de panela y café, patacón con pollo en hogao, arepa-burger, arroz atollado, fríjoles con maduro…), fruta diaria y limonada de panela si hay licuadora.
 - **Detalles de casa:** recordatorio para remojar los granos, una sola olla cuando un plato se repite seguido, lo que sobra de cada paquete y un texto listo para pegar en WhatsApp.
 
 ### Herramientas
@@ -39,7 +39,7 @@ Claude: Te alcanza: la compra en D1 sale en $109.630 y cada plato
 | Herramienta | Para qué |
 |---|---|
 | `armar_menu` | Menú de 1 a 14 días por presupuesto (COP), personas, electrodomésticos, comidas, dieta, lo que no quieren y lo que ya tienen. `formato="whatsapp"` devuelve texto para compartir. |
-| `ver_receta` | Ingredientes y pasos de una receta, adaptados a tus electrodomésticos. |
+| `ver_receta` | Ingredientes, pasos, salsa y tip de una receta, adaptados a tus electrodomésticos. |
 | `calcular_lista_de_compras` | Lista y total para recetas escogidas a mano. |
 | `buscar_productos` / `ver_producto` | Productos de D1 con precio, fecha y página. |
 | `listar_recetas` | El recetario y con qué se puede hacer cada plato. |
@@ -118,7 +118,7 @@ Se buscan recetas (sobre todo de otras regiones), productos de D1 con precio y f
 
 **Menús D1** is an open-source [Model Context Protocol](https://modelcontextprotocol.io) server that plans home meals for Colombian households. Give it a budget in Colombian pesos, the number of people and the appliances in the kitchen (stove, oven, air fryer, rice cooker, pressure cooker, microwave, blender, sandwich maker), and it returns:
 
-- a day-by-day menu of Colombian home cooking (20 recipes, each with appliance-specific steps),
+- a day-by-day menu of Colombian home cooking (38 recipes, each with appliance-specific steps and a cooking tip, 23 with a homemade sauce),
 - a shopping list in real D1 package sizes, with the register total and what's left over,
 - the cost per plate, soaking reminders, and a WhatsApp-ready text.
 
@@ -128,6 +128,6 @@ The planner picks each meal by its **marginal cost on a basket bought in whole p
 
 **Data:** a dated sample of 49 products read from public d1.com.co product pages. Prices change by store and week. The optional live refresh (`MENUS_D1_EN_VIVO=1`) reads at most 5 product pages per call, honours robots.txt, waits 3 s between requests, caches for 24 h and stops on the first error.
 
-**Disclaimer:** unofficial and non-commercial, not affiliated with D1 S.A.S.; D1 is its owner's trademark, used only to describe the data source. Not nutrition advice. D1's platform terms say its authorized use is placing orders, so this project does not sell its prices, reads only public product pages, and keeps live reading off by default.
+**Disclaimer:** unofficial and non-commercial, not affiliated with D1 S.A.S.; the D1 name and logo belong to their owner, are used only to identify the data source, and are not covered by this project's MIT license. Not nutrition advice. D1's platform terms say its authorized use is placing orders, so this project does not sell its prices, reads only public product pages, and keeps live reading off by default.
 
 Built by [Isnos AI](https://isnosai.com) · MIT License
