@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menús D1 · ¿Qué cocino esta semana con la plata que tengo?</title>
-<meta name="claude:search" content="Planeador de menús semanales para hogares colombianos con productos y precios de muestra de D1. Se responde cuánta plata hay, cuántos son y qué hay en la cocina, y la página dice qué cocinar cada día, qué comprar y cuánto cuesta. La lista de compras se puede ir marcando en la tienda, cada receta se abre con un toque y todo se envía por WhatsApp.">
-<meta name="description" content="Dinos cuánta plata tienes y cuántos son en casa. Te decimos qué cocinar cada día, qué comprar en D1 y cuánto te cuesta. Gratis y sin registrarte. Proyecto no oficial.">
+<title>Menús D1 y Ara · ¿Qué cocino esta semana con la plata que tengo?</title>
+<meta name="claude:search" content="Planeador de menús semanales para hogares colombianos con productos y precios de muestra de D1 y Ara. Se responde dónde se merca, cuánta plata hay, cuántos son y qué hay en la cocina, y la página dice qué cocinar cada día, qué comprar y cuánto cuesta. La lista de compras se puede ir marcando en la tienda, cada receta se abre con un toque y todo se envía por WhatsApp.">
+<meta name="description" content="Dinos cuánta plata tienes y cuántos son en casa. Te decimos qué cocinar cada día, qué comprar en D1 o Ara y cuánto te cuesta. Gratis y sin registrarte. Proyecto no oficial.">
 <meta name="theme-color" content="#ffc62e">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:url" content="https://menus.isnosai.com/demo/">
 <meta property="og:title" content="¿Qué cocino esta semana con la plata que tengo?">
-<meta property="og:description" content="Te decimos qué cocinar cada día, qué comprar en D1 y cuánto te cuesta. Gratis y sin registrarte.">
+<meta property="og:description" content="Te decimos qué cocinar cada día, qué comprar en D1 o Ara y cuánto te cuesta. Gratis y sin registrarte.">
 <meta property="og:image" content="https://menus.isnosai.com/demo/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,7 +47,7 @@ button { cursor:pointer; }
 .portada { background:var(--maiz); padding-block:0; }
 nav { display:flex; align-items:center; gap:22px; padding:16px 0; }
 .marca { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:800; color:var(--tinta); text-decoration:none; margin-right:auto; }
-.marca img { width:38px; height:38px; border-radius:6px; background:#fff; }
+.marca img { width:38px; height:38px; border-radius:9px; }
 nav a:not(.marca) { color:var(--tinta); font-weight:600; text-decoration:none; padding:10px 0; }
 nav a:not(.marca):hover { text-decoration:underline; }
 .dos { display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, .95fr); gap:clamp(24px, 5vw, 64px); }
@@ -72,6 +72,13 @@ legend, .pregunta { display:block; padding:0; font-weight:700; font-size:18px; m
 .ficha:has(input:checked)::before { content:""; width:6px; height:11px; margin:-3px 9px 0 2px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
 .ficha:has(:focus-visible) { outline:3px solid var(--tomate); outline-offset:2px; }
 .par { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
+.tienda { position:relative; display:flex; align-items:center; gap:12px; min-height:64px; padding:8px 12px; border:2px solid #aab6ab; border-radius:12px; font:700 20px Gabarito, sans-serif; cursor:pointer; }
+.tienda:hover { border-color:var(--hoja); }
+.tienda input { width:22px; height:22px; margin:0 0 0 auto; flex:none; accent-color:var(--hoja); }
+.tienda img { width:44px; height:44px; object-fit:contain; }
+.tienda:has(:checked) { border-color:var(--hoja); background:var(--claro); }
+.dos-tiendas { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.tienda-nota { font-size:15px; color:var(--gris); margin-top:8px; }
 .contador { display:flex; align-items:center; border:1.5px solid #aab6ab; border-radius:12px; }
 .contador button { flex:none; width:46px; height:46px; border:0; border-radius:12px; background:none; font-size:26px; font-weight:600; line-height:1; color:var(--hoja); }
 .contador button:hover { background:var(--claro); }
@@ -124,6 +131,8 @@ form details fieldset { margin-bottom:16px; }
 .item:has(:checked) { color:var(--gris); }
 .item:has(:checked) span { text-decoration:line-through; }
 .total { display:flex; justify-content:space-between; font:800 24px Gabarito, sans-serif; padding-top:16px; }
+.aprox { background:#fff2cc; border-radius:12px; padding:12px 16px; margin-top:18px; max-width:46em; font-size:16px; }
+.vistas { display:none; }
 .notas { margin:32px 0 0; padding:0; list-style:none; font-size:15px; color:var(--gris); max-width:60em; }
 .notas li { margin-top:6px; }
 
@@ -177,12 +186,17 @@ dialog::backdrop { background:rgba(16, 30, 20, .6); }
   .dibujo { width:min(100%, 330px); margin:0 auto; padding-top:14px; }
   form.preguntas { margin-top:0; margin-bottom:28px; }
   .quejas { grid-template-columns:minmax(0, 1fr); }
+  .vistas { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:20px; }
+  .vistas .ficha { justify-content:center; font-weight:700; min-height:48px; }
+  #res[data-vista=menu] .lista, #res[data-vista=lista] .cocinar { display:none; }
 }
 @media (max-width:560px) {
   nav a:not(.marca):not(.fija) { display:none; }
   .par { gap:10px; }
   .cifras div { padding:12px 10px; }
   .cifras small { font-size:14px; }
+  .cifra { font-size:clamp(18px, 5.4vw, 30px); white-space:nowrap; }
+  .cifras { grid-template-columns:1.25fr 1.1fr .8fr; }
   .dia { grid-template-columns:minmax(0, 1fr); }
   .dia > b { padding-top:0; }
   .antes { grid-column:1; }
@@ -195,7 +209,7 @@ dialog::backdrop { background:rgba(16, 30, 20, .6); }
 <body>
 <header class="banda portada">
   <nav aria-label="Principal">
-    <a class="marca" href="#inicio"><img src="logo-d1.png" alt="">Menús D1</a>
+    <a class="marca" href="#inicio"><img src="icono.svg" alt="">Menús D1 y Ara</a>
     <a href="#ayuda">Cómo te ayuda</a>
     <a class="fija" href="#tiendas">Tiendas cerca</a>
     <a href="#dudas">Preguntas</a>
@@ -203,7 +217,7 @@ dialog::backdrop { background:rgba(16, 30, 20, .6); }
   <div class="dos" id="inicio">
     <div class="promesa">
       <h1>¿Qué cocino esta semana con la plata que tengo?</h1>
-      <p>Pensar todos los días qué hacer de comer cansa, y mercar sin un plan sale caro. Cuéntanos cuánto tienes y cuántos son: te decimos qué cocinar cada día, qué comprar en D1 y cuánto te va a costar.</p>
+      <p>Pensar todos los días qué hacer de comer cansa, y mercar sin un plan sale caro. Cuéntanos cuánto tienes y cuántos son: te decimos qué cocinar cada día, qué comprar en D1 o Ara y cuánto te va a costar.</p>
       <p class="gratis">Gratis, sin registrarte y sin instalar nada.</p>
       <svg class="dibujo" viewBox="0 0 560 270" aria-hidden="true">
         <ellipse cx="285" cy="262" rx="262" ry="8" fill="#e0a500"/>
@@ -229,6 +243,14 @@ dialog::backdrop { background:rgba(16, 30, 20, .6); }
     </div>
 
     <form class="preguntas" id="f" novalidate>
+      <fieldset id="tienda">
+        <legend>¿Dónde vas a mercar?</legend>
+        <div class="dos-tiendas">
+          <label class="tienda"><img src="logo-d1.png" alt="">D1<input type="radio" name="tienda" id="tienda-d1" value="d1" checked></label>
+          <label class="tienda"><img src="logo-ara.svg" alt="">Ara<input type="radio" name="tienda" id="tienda-ara" value="ara"></label>
+        </div>
+        <p class="tienda-nota" id="tienda-nota" hidden>Ara no publica todos sus precios, así que varios son aproximados.</p>
+      </fieldset>
       <fieldset>
         <label class="pregunta" for="presupuesto">¿Cuánta plata tienes para el mercado?</label>
         <div class="plata"><span aria-hidden="true">$</span><input type="text" id="presupuesto" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="150.000"></div>
@@ -256,13 +278,13 @@ dialog::backdrop { background:rgba(16, 30, 20, .6); }
 </header>
 
 <main>
-  <section class="banda" id="res" tabindex="-1" aria-label="Tu menú"><p>Cargando un menú de ejemplo…</p></section>
+  <section class="banda" id="res" data-vista="menu" tabindex="-1" aria-label="Tu menú"><p>Cargando un menú de ejemplo…</p></section>
 
   <section class="banda problema" id="ayuda">
     <h2>Lo que te quitamos de encima</h2>
     <div class="quejas">
       <div><h3>“¿Y hoy qué hago de comer?”</h3><p>Ya queda decidido para toda la semana: sudado, lentejas, arroz con pollo, patacón con hogao. Comida de la casa, con la receta paso a paso.</p></div>
-      <div><h3>“La plata no me alcanzó”</h3><p>Sabes cuánto vas a pagar antes de salir. Si no alcanza, te decimos cuánto falta y te ayudamos a ajustar el menú.</p></div>
+      <div><h3>“La plata no me alcanzó”</h3><p>Sabes más o menos cuánto vas a pagar antes de salir. Si no alcanza, te decimos cuánto falta y te ayudamos a ajustar el menú.</p></div>
       <div><h3>“Compré y se me dañó”</h3><p>La lista trae los paquetes que necesitas para esos platos. Así compras con un plan, no a ojo.</p></div>
     </div>
   </section>
@@ -284,10 +306,10 @@ dialog::backdrop { background:rgba(16, 30, 20, .6); }
   </section>
 
   <section class="banda tiendas" id="tiendas">
-    <h2>¿Dónde te queda el D1 más cercano?</h2>
+    <h2>¿Dónde te queda el <span class="nt">D1</span> más cercano?</h2>
     <p>Te abrimos Google Maps con las tiendas, sus horarios y cómo llegar. Aquí no vemos ni guardamos tu ubicación.</p>
     <form class="buscar" id="ft">
-      <a class="boton lleno" id="cerca" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=tiendas%20D1%20cerca%20de%20m%C3%AD">Buscar cerca de mí</a>
+      <a class="boton lleno" id="cerca" target="_blank" rel="noopener">Buscar cerca de mí</a>
       <input id="direccion" type="text" autocomplete="street-address" aria-label="Dirección, barrio o ciudad" placeholder="O escribe tu barrio o dirección">
       <button type="submit" class="boton">Buscar ahí</button>
     </form>
@@ -296,8 +318,9 @@ dialog::backdrop { background:rgba(16, 30, 20, .6); }
   <section class="banda dudas" id="dudas">
     <h2>Preguntas que nos harías</h2>
     <div>
-      <details open><summary>¿Esto es de D1?</summary><p>No. Es un proyecto independiente y no oficial. Usamos los productos de D1 para que la lista sea real, pero no tenemos relación con ellos ni vendemos nada.</p></details>
-      <details><summary>¿Los precios son los de hoy?</summary><p>No siempre. Son una muestra tomada de la página pública de D1, con su fecha. Pueden cambiar según la tienda y la semana, así que lleva un poquito más y confirma en la app de D1.</p></details>
+      <details open><summary>¿Esto es de D1 o de Ara?</summary><p>No. Es un proyecto independiente y no oficial. Usamos sus productos para que la lista sea real, pero no tenemos relación con ninguna de las dos ni vendemos nada.</p></details>
+      <details><summary>¿Los precios son los de hoy?</summary><p>No siempre. Los de D1 son una muestra tomada de su página pública. Los de Ara salen de sus folletos y, cuando no hay uno reciente, los calculamos con algo parecido en D1: esos llevan el signo ≈. Todos pueden cambiar según la tienda y la semana, así que lleva un poquito más.</p></details>
+      <details><summary>¿Cuál me sale más barata, D1 o Ara?</summary><p>Con estos datos no te lo podemos decir. Muchos precios de Ara son aproximados, y compararlos sería engañoso. Escoge la que te quede cerca o donde ya mercas.</p></details>
       <details><summary>¿Guardan mis datos?</summary><p>No. El menú se arma en tu celular o computador, y ahí mismo queda guardado para que lo abras en la tienda. No nos llega cuánta plata tienes ni qué comes.</p></details>
       <details><summary>¿Sirve si alguien tiene una alergia?</summary><p>Ten cuidado. Puedes quitar ingredientes, pero un producto empacado puede traer otros. Lee siempre la etiqueta. Esto no reemplaza a un nutricionista.</p></details>
       <details><summary>¿Tiene algún costo?</summary><p>Ninguno. Es gratis y abierto: cualquiera puede ver cómo funciona y ayudar a mejorarlo.</p></details>
@@ -307,7 +330,7 @@ dialog::backdrop { background:rgba(16, 30, 20, .6); }
   <section class="banda claude" id="claude">
     <div class="dos">
       <div><h2>¿Ya conversas con Claude? Pídeselo a él</h2>
-        <p>Claude es un asistente de inteligencia artificial al que le escribes como a cualquier persona. Si lo usas en tu computador, puedes conectarle Menús D1 y pedirle cambios con tus palabras.</p>
+        <p>Claude es un asistente de inteligencia artificial al que le escribes como a cualquier persona. Si lo usas en tu computador, puedes conectarle Menús D1 y Ara y pedirle cambios con tus palabras.</p>
         <a class="boton" href="https://github.com/isnosai/mcp-menus-d1#instalación">Ver cómo conectarlo</a>
         <p class="tecnico">Hay que copiar una configuración, así que ayuda saber un poco de computadores. Si eres desarrollador: es un servidor MCP de código abierto.</p></div>
       <div class="chat" role="img" aria-label="Ejemplo de conversación con Claude">
@@ -321,16 +344,17 @@ dialog::backdrop { background:rgba(16, 30, 20, .6); }
 </main>
 
 <footer class="banda">
-  <p>Hecho en Colombia por <a href="https://isnosai.com">Isnos AI</a>. Proyecto abierto y <b>no oficial</b>, sin relación con D1 S.A.S. El nombre y el logo de D1 son de su dueño y se muestran solo para identificar de dónde vienen los productos y precios.</p>
-  <p>No es asesoría nutricional; revisa alergias e intolerancias. Los precios son una muestra de páginas públicas de d1.com.co y pueden haber cambiado. <a href="https://github.com/isnosai/mcp-menus-d1">Código y recetas</a> con <a href="https://github.com/isnosai/mcp-menus-d1/blob/main/LICENSE">licencia MIT</a>, que no cubre el nombre ni el logo de D1.</p>
+  <p>Hecho en Colombia por <a href="https://isnosai.com">Isnos AI</a>. Proyecto abierto y <b>no oficial</b>, sin relación con D1 S.A.S. ni con Ara (Jerónimo Martins Colombia S.A.S.). Los nombres y logos son de sus dueños y se muestran solo para identificar cada tienda.</p>
+  <p>No es asesoría nutricional; revisa alergias e intolerancias. Los precios son una muestra con fecha, algunos aproximados (≈), y pueden haber cambiado: verifica en la tienda antes de comprar. <a href="https://github.com/isnosai/mcp-menus-d1">Código y recetas</a> con <a href="https://github.com/isnosai/mcp-menus-d1/blob/main/LICENSE">licencia MIT</a>, que no cubre los nombres ni los logos.</p>
 </footer>
 <dialog id="dlg" aria-labelledby="dlgt"><div class="rec" id="dlgc"></div><div class="cerrar"><button type="button" class="boton lleno" id="cerrar">Listo</button></div></dialog>
 
 <script>
 // En GitHub Pages el paquete está en ../src; en una copia autocontenida, en ./src.
 const BASES = ["../src/menus_d1/", "src/menus_d1/"];
-const ARCHIVOS = ["__init__.py", "catalog.py", "planner.py", "data/__init__.py", "data/catalogo_d1.json", "data/recetas.json"];
+const ARCHIVOS = ["__init__.py", "catalog.py", "planner.py", "data/__init__.py", "data/catalogo_d1.json", "data/catalogo_ara.json", "data/recetas.json"];
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
+const TIENDAS = { d1: "D1", ara: "Ara" };
 const APARATOS = [["estufa","Estufa",1],["horno","Horno",0],["freidora de aire","Freidora de aire",0],["olla arrocera","Olla arrocera",0],["olla a presion","Olla a presión",0],["microondas","Microondas",0],["licuadora","Licuadora",0],["sanduchera","Sanduchera",0]];
 const COMIDAS = [["desayuno","Desayuno",0],["almuerzo","Almuerzo",1],["cena","Comida o cena",1]];
 const TENGO = [["sal","Sal",1],["aceite","Aceite",1],["ajo","Ajo",0],["arroz","Arroz",0],["panela","Panela",0],["café","Café",0],["salsa de tomate","Salsa de tomate",0]];
@@ -426,10 +450,11 @@ function pedirMotor() {
 }
 const respiro = () => new Promise(r => setTimeout(r, 60)); // deja pintar el estado antes de calcular
 
+const tienda = () => document.querySelector("[name=tienda]:checked").value;
 function leerParams() {
   const plata = soloDigitos($("presupuesto").value), no = marcados("nocomemos").map(k => NO_COMEMOS.find(x => x[0] === k)[2]);
   return {
-    presupuesto_cop: +plata || null, dias: entre("dias", +$("dias").value), personas: entre("personas", +$("personas").value),
+    tienda: tienda(), presupuesto_cop: +plata || null, dias: entre("dias", +$("dias").value), personas: entre("personas", +$("personas").value),
     electrodomesticos: marcados("aparatos"), comidas: marcados("comidas"), tengo_en_casa: marcados("tengo"),
     dieta: [...marcados("dieta"), ...no.filter(x => typeof x === "string")], evitar: no.filter(Array.isArray).flat(),
     incluir_fruta: marcados("fruta").length > 0,
@@ -446,6 +471,42 @@ function restaurarForm(s) {
 
 let ocupado = false;
 // buscarDias: baja los días hasta encontrar un menú que quepa en el presupuesto.
+const calcular = async p => { const armar = await pedirMotor(); await respiro(); return JSON.parse(armar(JSON.stringify(p))); };
+
+// --- Tienda: cambia los textos y, si ya hay un menú, lo rehace con las mismas respuestas en la otra tienda ---
+const mapaDe = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+let ejemplos = null, tiendaPendiente = false;
+function pintarTienda() {
+  const t = tienda();
+  document.querySelectorAll(".nt").forEach(e => { e.textContent = TIENDAS[t]; });
+  $("tienda-nota").hidden = t !== "ara";
+  $("cerca").href = mapaDe(`tiendas ${TIENDAS[t]} cerca de mí`);
+}
+async function cambiarTienda() {
+  const t = tienda();
+  pintarTienda();
+  try { localStorage.setItem("tienda", t); } catch {}
+  if (!guardado.menu) { if (ejemplos) pintarEjemplo(); return; }
+  if (ocupado) { tiendaPendiente = true; return; }
+  if (guardado.params.tienda === t) return;
+  ocupado = true; decir(`Rehaciendo tu menú con productos de ${TIENDAS[t]}…`);
+  const rotulo = document.querySelector("#res .rotulo");
+  if (rotulo) rotulo.textContent = `Rehaciendo tu menú en ${TIENDAS[t]}…`;
+  try {
+    const p = { ...guardado.params, tienda: t }, m = await calcular(p);
+    if (m.error) throw new Error(m.error);
+    guardar({ menu: m, params: p });
+    pintar(m, "Tu menú en " + m.resumen.tienda);
+    decir(`Listo: tu menú ahora es para ${m.resumen.tienda}.`);
+  } catch (e) {
+    console.error(e);
+    pintar(guardado.menu, "Tu menú en " + guardado.menu.resumen.tienda);
+    decir(`No pudimos pasar tu menú a ${TIENDAS[t]}. Revisa tu internet y toca “Armar mi menú”.`, true);
+  } finally { ocupado = false; retomarTienda(); }
+}
+function retomarTienda() { if (tiendaPendiente) { tiendaPendiente = false; cambiarTienda(); } }
+$("tienda").addEventListener("change", cambiarTienda);
+
 async function armarMenu(buscarDias, boton) {
   if (ocupado) return;
   const p = leerParams();
@@ -457,21 +518,19 @@ async function armarMenu(buscarDias, boton) {
   const textoBoton = boton && boton.textContent;
   if (boton) { boton.textContent = "Buscando…"; boton.setAttribute("aria-busy", "true"); }
   try {
-    const armar = await pedirMotor();
-    await respiro();
-    let m = JSON.parse(armar(JSON.stringify(p)));
+    let m = await calcular(p);
     if (buscarDias) {
       const pedidos = p.dias;
       while (!m.error && !m.resumen.alcanza && p.dias > 1) {
         p.dias = Math.max(1, Math.min(p.dias - 1, Math.ceil(p.dias * p.presupuesto_cop / m.resumen.total_cop)));
-        await respiro();
-        m = JSON.parse(armar(JSON.stringify(p)));
+        m = await calcular(p);
       }
       if (p.dias !== pedidos) $("dias").value = p.dias;
     }
     if (m.error) { console.warn(m.error); decir("Con esa combinación no tenemos recetas. Prueba marcando otra forma de cocinar o quitando alguna restricción.", true); return; }
-    guardar({ form: estadoForm(), menu: m, llevo: [] });
-    pintar(m, "Tu menú");
+    guardar({ form: estadoForm(), params: p, menu: m, llevo: [] });
+    $("res").dataset.vista = "menu";
+    pintar(m, "Tu menú en " + m.resumen.tienda);
     decir("Tu menú está listo, más abajo.");
     $("res").focus({ preventScroll:true }); $("res").scrollIntoView();
   } catch (e) {
@@ -480,28 +539,32 @@ async function armarMenu(buscarDias, boton) {
   } finally {
     if (boton && boton.isConnected) { boton.textContent = textoBoton; boton.removeAttribute("aria-busy"); }
     ocupado = false; $("go").removeAttribute("aria-busy"); $("go").textContent = "Armar mi menú";
+    retomarTienda();
   }
 }
 $("f").addEventListener("submit", ev => { ev.preventDefault(); armarMenu(); });
 
 // Los avisos del planeador están escritos para Claude; aquí van solo los que le sirven a la persona.
-const avisoUtil = a => !/_cop|tengo_en_casa|^Precios de una muestra/.test(a);
+const avisoUtil = a => !/_cop|tengo_en_casa|^Precios de una muestra|tienen precio aproximado/.test(a);
 
 function pintar(m, rotulo, ejemplo) {
   const r = m.resumen, hayPlata = r.presupuesto_cop != null, falta = hayPlata && !r.alcanza;
+  // Con precios aproximados no prometemos que alcanza: lo decimos con cuidado y con ≈.
+  const nAprox = r.productos_con_precio_aproximado, ap = nAprox ? "≈ " : "";
   const titulo = !hayPlata ? `Necesitas unos ${cop(r.total_cop)} para el mercado`
-    : falta ? `Te faltan ${cop(-r.diferencia_cop)}`
+    : falta ? (nAprox ? `Te faltarían unos ${cop(-r.diferencia_cop)}` : `Te faltan ${cop(-r.diferencia_cop)}`)
+    : nAprox ? (r.diferencia_cop > 0 ? `Parece que alcanza, y sobrarían unos ${cop(r.diferencia_cop)}` : "Parece que alcanza, pero justo")
     : r.diferencia_cop > 0 ? `Sí alcanza, y sobran ${cop(r.diferencia_cop)}` : "Sí alcanza, justo";
   const quien = `${varios(r.dias, "día", "días")} para ${varios(r.personas, "persona", "personas")}`;
-  const detalle = falta ? `Lo más barato que encontramos (${quien}) cuesta ${cop(r.total_cop)}. Puedes ajustar así:`
+  const detalle = falta ? `Lo más barato que encontramos (${quien}) cuesta ${ap}${cop(r.total_cop)}. Puedes ajustar así:`
     : hayPlata ? `Menú de ${quien} con ${cop(r.presupuesto_cop)}.` : `Menú de ${quien}.`;
   const conFruta = m.menu.some(d => d.fruta);
-  const dias = m.menu.map(d => `<div class="dia"><b>Día ${d.dia}</b><div>${d.comidas.map(c => `<button type="button" class="plato" data-id="${esc(c.receta_id)}"><span><small>${esc(mayus(c.comida))} · ${tiempo(m.recetas[c.receta_id].tiempo_min)}</small>${esc(c.plato)}</span><i aria-hidden="true"></i></button>`).join("")}</div>${(d.antes || []).map(a => `<p class="antes"><b>Para adelantar:</b> ${esc(a)}</p>`).join("")}</div>`).join("");
+  const dias = m.menu.map(d => `<div class="dia"><b>Día ${d.dia}</b><div>${d.comidas.map(c => `<button type="button" class="plato" data-id="${esc(c.receta_id)}"><span><small>${esc(mayus(c.comida))} · ${tiempo(m.recetas[c.receta_id].tiempo_min)}${c.salsa ? " · con salsa casera" : ""}</small>${esc(c.plato)}</span><i aria-hidden="true"></i></button>`).join("")}</div>${(d.antes || []).map(a => `<p class="antes"><b>Para adelantar:</b> ${esc(a)}</p>`).join("")}</div>`).join("");
   let seccion = null, lista = "", n = 0;
   for (const f of m.lista_de_compras) {
     const s = f.basico_de_despensa ? "Básicos de la alacena" : f.seccion;
     if (s !== seccion) { lista += `<h4 class="seccion">${esc(s === "Fruver" ? "Frutas y verduras" : s)}</h4>`; seccion = s; }
-    for (const c of f.compra) { lista += `<label class="item"><input type="checkbox" id="llevo-${n++}" data-precio="${c.precio_cop * c.paquetes}" data-id="${esc(c.id)}"><span><b>${c.paquetes}</b> × ${esc(c.producto)}</span><em>${cop(c.precio_cop * c.paquetes)}</em></label>`; }
+    for (const c of f.compra) { lista += `<label class="item"><input type="checkbox" id="llevo-${n++}" data-precio="${c.precio_cop * c.paquetes}" data-id="${esc(c.id)}"><span><b>${c.paquetes}</b> × ${esc(c.producto)}</span><em>${c.aproximado ? "≈ " : ""}${cop(c.precio_cop * c.paquetes)}</em></label>`; }
   }
   const notas = [
     ...m.avisos.filter(avisoUtil).map(a => a.replaceAll("_", " ")),
@@ -515,9 +578,10 @@ function pintar(m, rotulo, ejemplo) {
     <h2 class="veredicto${falta ? " falta" : ""}">${titulo}</h2>
     <p class="detalle">${detalle}</p>
     ${falta ? `<div class="salidas">${r.dias > 1 ? '<button type="button" class="boton lleno" id="menosdias">Ver para cuántos días me alcanza</button>' : ""}${conFruta ? '<button type="button" class="boton" id="sinfruta">Quitar la fruta diaria</button>' : ""}<button type="button" class="boton" id="contotal">Armarlo con ${cop(r.total_cop)}</button></div>` : ""}
+    ${nAprox ? `<p class="aprox"><b>≈ quiere decir precio aproximado.</b> ${esc(r.tienda)} no tiene un precio reciente publicado para ${nAprox} de estos ${n} productos. Lleva un poco más por si acaso.</p>` : ""}
     <div class="cifras">
-      <div><span class="cifra">${cop(r.total_cop)}</span><small>pagas en la caja</small></div>
-      <div><span class="cifra">${cop(r.por_plato_cop)}</span><small>vale cada plato servido</small></div>
+      <div><span class="cifra">${ap}${cop(r.total_cop)}</span><small>${nAprox ? "pagarías en" : "pagas en"} ${esc(r.tienda)}</small></div>
+      <div><span class="cifra">${ap}${cop(r.por_plato_cop)}</span><small>vale cada plato servido</small></div>
       <div><span class="cifra">${r.platos_distintos}</span><small>${r.platos_distintos === 1 ? "receta" : "recetas distintas"}</small></div>
     </div>
     <div class="enviar">
@@ -528,25 +592,31 @@ function pintar(m, rotulo, ejemplo) {
       <button type="button" class="boton" id="compartir" hidden>Compartir</button>
       <textarea id="watxt" readonly aria-label="Texto del menú" hidden></textarea>
     </div>
+    <div class="vistas"><button type="button" class="ficha" id="ver-menu" data-v="menu">Qué cocinar</button><button type="button" class="ficha" id="ver-lista" data-v="lista">Qué comprar (${n})</button></div>
     <div class="menu-lista">
-      <div><h3>Qué cocinar</h3><p class="ayuda">Toca un plato para ver la receta.</p>${dias}</div>
-      <div class="lista"><h3>Qué comprar</h3><div class="avance"><div id="barra"></div></div><p id="llevas" aria-live="polite"></p>${lista}<div class="total"><span>Total</span><span>${cop(r.total_cop)}</span></div></div>
+      <div class="cocinar"><h3>Qué cocinar</h3><p class="ayuda">Toca un plato para ver la receta.</p>${dias}</div>
+      <div class="lista"><h3>Qué comprar</h3><div class="avance"><div id="barra"></div></div><p id="llevas" aria-live="polite"></p>${lista}<div class="total"><span>Total</span><span>${ap}${cop(r.total_cop)}</span></div></div>
     </div>
     <ul class="notas">${notas.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`;
+
+  const vistas = [...res.querySelectorAll(".vistas button")];
+  const marcarVista = () => vistas.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === res.dataset.vista));
+  vistas.forEach(b => b.onclick = () => { res.dataset.vista = b.dataset.v; marcarVista(); });
+  marcarVista();
 
   // Lista para usar en la tienda: marca lo que ya va en el carrito.
   const cajas = [...res.querySelectorAll(".item input")];
   const contar = () => {
     const si = cajas.filter(c => c.checked);
     $("barra").style.width = (100 * si.length / (cajas.length || 1)) + "%";
-    $("llevas").textContent = si.length === 0 ? "Márcala mientras haces mercado." : si.length === cajas.length ? "¡Listo el mercado!" : `Llevas ${si.length} de ${cajas.length}: ${cop(si.reduce((s, c) => s + +c.dataset.precio, 0))} en el carrito.`;
+    $("llevas").textContent = si.length === 0 ? "Márcala mientras haces mercado." : si.length === cajas.length ? "¡Listo el mercado!" : `Llevas ${si.length} de ${cajas.length}: ${ap}${cop(si.reduce((s, c) => s + +c.dataset.precio, 0))} en el carrito.`;
   };
   if (!ejemplo) { const llevo = guardado.llevo || []; cajas.forEach(c => { c.checked = llevo.includes(c.dataset.id); }); }
-  cajas.forEach(c => c.onchange = () => { contar(); if (!ejemplo) guardar({ llevo: cajas.filter(x => x.checked).map(x => x.dataset.id) }); });
+  cajas.forEach(c => c.onchange = () => { contar(); if (!ejemplo) guardar({ llevo: [...(guardado.llevo || []).filter(id => !cajas.some(x => x.dataset.id === id)), ...cajas.filter(x => x.checked).map(x => x.dataset.id)] }); });
   contar();
 
   $("wae").href = "https://wa.me/?text=" + encodeURIComponent(m.texto);
-  const asunto = `Menú de ${varios(r.dias, "día", "días")} y lista de compras`;
+  const asunto = `Menú de ${varios(r.dias, "día", "días")} y lista de compras en ${r.tienda}`;
   const correo = encodeURIComponent(asunto) + "&body=" + encodeURIComponent(m.texto.replace(/\n/g, "\r\n"));
   $("correo").href = "mailto:?subject=" + correo;
   $("gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&su=" + correo;
@@ -581,22 +651,35 @@ function verReceta(r) {
 $("cerrar").onclick = () => $("dlg").close();
 $("dlg").onclick = ev => { if (ev.target === $("dlg")) $("dlg").close(); };
 
-// --- D1 más cercano: abre Google Maps, que ubica bien las direcciones colombianas y tiene las tiendas al día. ---
+// --- Tienda más cercana: abre Google Maps, que ubica bien las direcciones colombianas y tiene las tiendas al día. ---
 $("ft").addEventListener("submit", ev => {
   ev.preventDefault();
   const dir = $("direccion").value.trim();
   if (!dir) { $("direccion").focus(); return; }
-  window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`tiendas D1 cerca de ${dir}, Colombia`), "_blank", "noopener");
+  window.open(mapaDe(`tiendas ${TIENDAS[tienda()]} cerca de ${dir}, Colombia`), "_blank", "noopener");
 });
 
 // --- Arranque: el último menú de esta persona o, si es su primera vez, un ejemplo real ya calculado ---
+function pintarEjemplo() { pintar(ejemplos[tienda()], `Ejemplo: así se ve un menú en ${TIENDAS[tienda()]}`, true); }
 (async () => {
+  // La tienda sale del enlace (?tienda=ara), del último menú o de la última escogida.
+  const pedida = new URLSearchParams(location.search).get("tienda");
+  let t = pedida;
+  try { t ??= guardado.params?.tienda ?? localStorage.getItem("tienda"); } catch {}
+  if (t && Object.hasOwn(TIENDAS, t)) $("tienda-" + t).checked = true;
+  pintarTienda();
   try {
-    if (guardado.menu && guardado.form) { restaurarForm(guardado.form); pintar(guardado.menu, "Tu último menú"); return; }
-  } catch (e) { console.error(e); guardado = {}; }
+    if (guardado.menu && guardado.form && guardado.params) {
+      restaurarForm(guardado.form);
+      pintar(guardado.menu, "Tu último menú en " + guardado.menu.resumen.tienda);
+      if (pedida) cambiarTienda();
+      return;
+    }
+  } catch (e) { console.error(e); }
+  guardado = {};
   try {
-    const m = await (await fetch("ejemplo.json")).json();
-    if (!guardado.menu) pintar(m, "Ejemplo: así se ve un menú", true);
+    ejemplos = await (await fetch("ejemplo.json")).json();
+    if (!guardado.menu) pintarEjemplo();
   } catch { if (!guardado.menu) $("res").replaceChildren(); }
 })();
 // El motor pesa varios megas: se descarga cuando la persona empieza a responder, no antes.

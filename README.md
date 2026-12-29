@@ -1,20 +1,20 @@
-# 🍽️ Menús D1
+# 🍽️ Menús D1 y Ara
 
 **¿Qué cocino esta semana con la plata que tengo?**
 
-Pensar todos los días qué hacer de comer cansa, y mercar sin un plan sale caro. Dinos cuánto tienes y cuántos son en casa: te decimos qué cocinar cada día, qué comprar en D1 y cuánto te cuesta.
+Pensar todos los días qué hacer de comer cansa, y mercar sin un plan sale caro. Dinos dónde mercas, cuánto tienes y cuántos son en casa: te decimos qué cocinar cada día, qué comprar en D1 o Ara y cuánto te cuesta.
 
-*Tell Claude your budget and what's in your kitchen. It plans the week's meals with D1 products (a Colombian discount grocer), a shopping list in real package sizes, and the cost per plate. English below.*
+*Tell Claude your budget and what's in your kitchen. It plans the week's meals with products from D1 or Ara (Colombian discount grocers), a shopping list in real package sizes, and the cost per plate. English below.*
 
 ![Demo](demo/demo.gif)
 
-> ⚠️ Proyecto abierto y **no oficial**, sin relación con D1 S.A.S. El nombre y el logo de D1 son de su dueño; se usan solo para identificar de dónde salen los productos y precios, y la licencia MIT de este proyecto no los cubre. Los precios son una muestra leída de páginas públicas de d1.com.co, con su fecha, y pueden estar desactualizados. No se vende ni se cobra. No es asesoría nutricional: revisa alergias e intolerancias.
+> ⚠️ Proyecto abierto y **no oficial**, sin relación con D1 S.A.S. ni con Ara (Jerónimo Martins Colombia S.A.S.). Los nombres y logos de D1 y Ara son de sus dueños; se usan solo para identificar de dónde salen los productos y precios, y la licencia MIT de este proyecto no los cubre. Los precios de D1 son una muestra leída de páginas públicas de d1.com.co; los de Ara salen de sus folletos públicos y **la mayoría son aproximados**. Todos llevan fecha y pueden estar desactualizados. No se vende ni se cobra. No es asesoría nutricional: revisa alergias e intolerancias.
 
 ### 👉 [Arma tu menú en menus.isnosai.com](https://menus.isnosai.com)
 
 Gratis, sin registrarte y sin instalar nada. Para la mayoría de personas, con eso basta.
 
-**¿Usas Claude en tu computador?** También puedes conectarle Menús D1 y pedirle el menú conversando ([mira un ejemplo](docs/conversacion-ejemplo.md)). Esa conexión se llama *MCP*: es la forma de darle a un asistente como Claude una herramienta nueva, en este caso la de planear tu mercado. Abajo está [cómo instalarlo](#instalación).
+**¿Usas Claude en tu computador?** También puedes conectarle Menús D1 y Ara y pedirle el menú conversando ([mira un ejemplo](docs/conversacion-ejemplo.md)). Esa conexión se llama *MCP*: es la forma de darle a un asistente como Claude una herramienta nueva, en este caso la de planear tu mercado. Abajo está [cómo instalarlo](#instalación).
 
 ---
 
@@ -51,6 +51,18 @@ Claude: Te alcanza: la compra en D1 sale en $109.630 y cada plato
 | `listar_recetas` | El recetario y con qué se puede hacer cada plato. |
 
 También trae el prompt `planear_semana` (aparece como comando en Claude Desktop) y los recursos `menus-d1://recetas` y `menus-d1://catalogo`.
+
+Todas aceptan `tienda="d1"` (por defecto) o `tienda="ara"`.
+
+### Precios de Ara
+
+Ara no publica precios de todo su surtido. El catálogo (`src/menus_d1/data/catalogo_ara.json`) tiene 42 productos:
+
+- **14 con precio leído** en los folletos de aratiendas.com de junio y octubre de 2026 (pueden ser de promoción).
+- **4 de un folleto de febrero de 2026**, marcados como aproximados por viejos.
+- **24 estimados** con el precio por unidad de un producto equivalente de D1, sobre todo fruver. También van marcados.
+
+Lo aproximado se muestra con ≈ y trae `aproximado: true`. Por eso estos datos **no sirven para decir cuál tienda es más barata**.
 
 ### Instalación
 
@@ -105,7 +117,7 @@ Los términos de uso de la plataforma de D1 dicen que su uso autorizado es hacer
 
 ### Cómo funciona por dentro
 
-1. **Catálogo** (`src/menus_d1/data/catalogo_d1.json`): 49 productos con presentación, precio, fecha y página.
+1. **Catálogo** (`src/menus_d1/data/catalogo_d1.json`): 49 productos de D1 con presentación, precio, fecha y página. El de Ara (`catalogo_ara.json`) agrega `equivalencias`: qué producto de Ara cubre cada ingrediente del recetario.
 2. **Recetario** (`src/menus_d1/data/recetas.json`): ingredientes por persona, cada uno ligado a productos de D1, y variantes por electrodoméstico.
 3. **Planeador** (`src/menus_d1/planner.py`):
    - Para cada comida prueba cada receta posible y calcula cuánto sube la compra en paquetes enteros (costo marginal). Lo que ya está en la canasta sale gratis.
@@ -132,8 +144,10 @@ The planner picks each meal by its **marginal cost on a basket bought in whole p
 
 **Install in Claude Desktop** with the JSON config above (`uvx --from git+https://github.com/isnosai/mcp-menus-d1 isnos-mcp-menus-d1`). Python 3.10+. Tested with the official MCP Python SDK 1.30 and 2.3.
 
-**Data:** a dated sample of 49 products read from public d1.com.co product pages. Prices change by store and week. The optional live refresh (`MENUS_D1_EN_VIVO=1`) reads at most 5 product pages per call, honours robots.txt, waits 3 s between requests, caches for 24 h and stops on the first error.
+**Stores:** every tool takes `tienda="d1"` (default) or `"ara"`. Of the 42 Ara products, 14 prices were read from June and October 2026 flyers; the other 28 are approximate (an old flyer, or estimated from the D1 equivalent) and flagged `aproximado: true`, so do not use them to compare stores.
 
-**Disclaimer:** unofficial and non-commercial, not affiliated with D1 S.A.S.; the D1 name and logo belong to their owner, are used only to identify the data source, and are not covered by this project's MIT license. Not nutrition advice. D1's platform terms say its authorized use is placing orders, so this project does not sell its prices, reads only public product pages, and keeps live reading off by default.
+**D1 data:** a dated sample of 49 products read from public d1.com.co product pages. Prices change by store and week. The optional live refresh (`MENUS_D1_EN_VIVO=1`) reads at most 5 product pages per call, honours robots.txt, waits 3 s between requests, caches for 24 h and stops on the first error.
+
+**Disclaimer:** unofficial and non-commercial, not affiliated with D1 S.A.S. or Ara (Jerónimo Martins Colombia S.A.S.); their names and logos belong to their owners, are used only to identify each store, and are not covered by this project's MIT license. Not nutrition advice. D1's platform terms say its authorized use is placing orders, so this project does not sell its prices, reads only public product pages, and keeps live reading off by default.
 
 Built by [Isnos AI](https://isnosai.com) · MIT License

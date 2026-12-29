@@ -3,7 +3,7 @@
 La idea central: el costo real de una receta depende de lo que ya compraste. Si el lunes
 compras una bolsa de 2,5 kg de papa, la tortilla del miércoles casi no cuesta papa. Por eso
 el planeador elige cada comida por su costo marginal sobre la lista de compras (en paquetes
-enteros de D1) y usa el presupuesto para decidir cuánta variedad cabe.
+enteros de la tienda) y usa el presupuesto para decidir cuánta variedad cabe.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ import json
 import math
 import re
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from importlib import resources
 from itertools import product as cartesian
@@ -160,6 +160,24 @@ def cargar_recetas() -> list[Receta]:
     ]
 
 
+def adaptar_ingrediente(ing: dict[str, Any], cat: Catalogo) -> dict[str, Any] | None:
+    """El mismo ingrediente con los productos de la tienda, o None si allí no se consigue."""
+    if not cat.equivalencias:
+        return ing
+    opciones = cat.equivalencias.get(ing["ingrediente"])
+    return {**ing, "opciones": opciones} if opciones else None
+
+
+def recetas_para(cat: Catalogo, recetas: list[Receta]) -> list[Receta]:
+    """Las recetas que se pueden comprar completas en la tienda del catálogo."""
+    salida = []
+    for r in recetas:
+        ings = [adaptar_ingrediente(i, cat) for i in r.ingredientes]
+        if all(ings):
+            salida.append(replace(r, ingredientes=ings))
+    return salida
+
+
 # Extras que acompañan el menú (no son recetas para elegir).
 FRUTA = {"ingrediente": "fruta (banano)", "por_persona": 1, "opciones": ["12005468"], "basico": False}
 LIMONADA = [
@@ -273,7 +291,8 @@ class Canasta:
                 "basico_de_despensa": self.es_basico(g),
                 "necesitas": _cantidad(necesidad, p0.unidad),
                 "compra": [
-                    {"id": pid, "producto": self.cat.productos[pid].nombre, "paquetes": n, "precio_cop": self.cat.productos[pid].precio_cop}
+                    {"id": pid, "producto": self.cat.productos[pid].nombre, "paquetes": n, "precio_cop": self.cat.productos[pid].precio_cop,
+                     "aproximado": self.cat.productos[pid].aproximado}
                     for pid, n in sorted(paquetes.items())
                 ],
                 "subtotal_cop": costo,
@@ -294,7 +313,9 @@ GUSTOS = (0, 4000)  # con 0 siempre queda el plan más barato entre las opciones
 class Planeador:
     def __init__(self, cat: Catalogo, recetas: list[Receta] | None = None):
         self.cat = cat
-        self.recetas = recetas if recetas is not None else cargar_recetas()
+        self.recetas = recetas_para(cat, recetas if recetas is not None else cargar_recetas())
+        self.fruta = adaptar_ingrediente(FRUTA, cat)
+        self.limonada = [i for i in (adaptar_ingrediente(x, cat) for x in LIMONADA) if i]
         self.por_id = {r.id: r for r in self.recetas}
 
     # -- selección ---------------------------------------------------------
@@ -312,9 +333,9 @@ class Planeador:
     def _canasta_base(self, dias, personas, comidas, extras, excluir) -> Canasta:
         c = Canasta(self.cat, list(excluir))
         if extras["fruta"]:
-            c.agregar_ingrediente(FRUTA, FRUTA["por_persona"] * personas * dias)
+            c.agregar_ingrediente(self.fruta, self.fruta["por_persona"] * personas * dias)
         if extras["limonada"] and "almuerzo" in comidas:
-            for ing in LIMONADA:
+            for ing in self.limonada:
                 c.agregar_ingrediente(ing, ing["por_persona"] * personas * dias)
         return c
 
@@ -384,7 +405,7 @@ class Planeador:
         comidas_ok = comidas_ok or ["almuerzo", "cena"]
         evitar = [e for e in (evitar or []) if str(e).strip()]
         excluir = [e for e in (tengo_en_casa or []) if str(e).strip()]
-        extras = {"fruta": incluir_fruta, "limonada": "licuadora" in aparatos}
+        extras = {"fruta": incluir_fruta and self.fruta is not None, "limonada": "licuadora" in aparatos and len(self.limonada) == len(LIMONADA)}
 
         candidatas = {}
         for c in comidas_ok:
@@ -563,7 +584,10 @@ class Planeador:
         platos = sum(1 for _ in plan) * personas
         extras_consumido = self._canasta_base(dias, personas, comidas, extras, canasta.excluir).consumido()
         consumido = canasta.consumido()
+        aproximados = sum(c["aproximado"] for f in filas for c in f["compra"])
         resumen = {
+            "tienda": self.cat.nombre_tienda,
+            "productos_con_precio_aproximado": aproximados,
             "dias": dias,
             "personas": personas,
             "comidas": comidas,
@@ -590,7 +614,10 @@ class Planeador:
             "total_cop es lo que pagas en caja. valor_de_lo_que_se_come_cop y por_plato_cop prorratean los paquetes "
             "por lo que se usa; lo que sobra (aceite, sal, arroz...) queda para la semana siguiente."
         )
-        avisos.append("Precios de una muestra de d1.com.co con fecha; cambian por tienda y semana. Proyecto no oficial, sin relación con D1.")
+        nombre = self.cat.nombre_tienda
+        if aproximados:
+            avisos.append(f"{aproximados} productos de esta lista tienen precio aproximado: el total en {nombre} puede variar.")
+        avisos.append(f"Precios de una muestra de {self.cat.sitio} con fecha; cambian por tienda y semana. Proyecto no oficial, sin relación con {nombre}.")
         return {
             "resumen": resumen,
             "menu": [menu[d] for d in sorted(menu) if d >= 1],
@@ -640,9 +667,10 @@ def _cantidad(valor: float, unidad: str) -> str:
 def como_texto(menu: dict[str, Any]) -> str:
     """Versión en texto plano para pegar en WhatsApp."""
     r = menu["resumen"]
+    tienda, aprox = r["tienda"], r["productos_con_precio_aproximado"]
     lineas = [
-        f"🍽️ Menú de {r['dias']} días para {r['personas']} con D1",
-        f"Compra en D1: {formatear_cop(r['total_cop'])}",
+        f"🍽️ Menú de {r['dias']} días para {r['personas']} con {tienda}",
+        f"Compra en {tienda}: {'≈ ' if aprox else ''}{formatear_cop(r['total_cop'])}",
         f"Cada plato sale a {formatear_cop(r['por_plato_cop'])} en lo que se usa (lo demás queda en la alacena)",
     ]
     if "presupuesto_cop" in r:
@@ -662,7 +690,7 @@ def como_texto(menu: dict[str, Any]) -> str:
             lineas.append(f"— {s}")
             seccion = s
         for c in f["compra"]:
-            lineas.append(f"☐ {c['paquetes']} × {c['producto']} ({formatear_cop(c['precio_cop'] * c['paquetes'])})")
+            lineas.append(f"☐ {c['paquetes']} × {c['producto']} ({'≈ ' if c['aproximado'] else ''}{formatear_cop(c['precio_cop'] * c['paquetes'])})")
     lineas.append("")
-    lineas.append(f"Precios de d1.com.co desde el {r['precios_desde']}; pueden cambiar. Hecho gratis en menus.isnosai.com, no oficial de D1.")
+    lineas.append(f"Precios de {tienda} desde el {r['precios_desde']}; pueden cambiar.{' ≈ es un precio aproximado.' if aprox else ''} Hecho gratis en menus.isnosai.com, no oficial de {tienda}.")
     return "\n".join(lineas)

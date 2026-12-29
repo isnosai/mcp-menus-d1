@@ -1,4 +1,4 @@
-"""Genera demo/ejemplo.json: el menú de ejemplo que la página muestra mientras la persona arma el suyo.
+"""Genera demo/ejemplo.json: el menú de ejemplo de cada tienda que la página muestra mientras la persona arma el suyo.
 
 Sale del planeador real. Vuelve a correrlo cuando cambien los precios, las recetas o el planeador:
     python scripts/ejemplo_web.py
@@ -23,7 +23,8 @@ PARAMS = {
 
 
 def generar() -> dict:
-    return json.loads(runpy.run_path(str(DEMO / "boot.py"))["armar"](json.dumps(PARAMS)))
+    armar = runpy.run_path(str(DEMO / "boot.py"))["armar"]
+    return {t: json.loads(armar(json.dumps({**PARAMS, "tienda": t}))) for t in ("d1", "ara")}
 
 
 if __name__ == "__main__":

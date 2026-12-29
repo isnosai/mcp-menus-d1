@@ -12,11 +12,13 @@ def test_el_ejemplo_de_la_portada_esta_al_dia():
 
 
 def test_el_ejemplo_trae_las_recetas_completas():
-    menu = json.loads((RAIZ / "demo/ejemplo.json").read_text("utf-8"))
-    assert menu["resumen"]["alcanza"]
-    for dia in menu["menu"]:
-        for c in dia["comidas"]:
-            assert menu["recetas"][c["receta_id"]]["pasos"]
+    ejemplos = json.loads((RAIZ / "demo/ejemplo.json").read_text("utf-8"))
+    assert {t: m["resumen"]["tienda"] for t, m in ejemplos.items()} == {"d1": "D1", "ara": "Ara"}
+    for menu in ejemplos.values():
+        assert menu["resumen"]["alcanza"]
+        for dia in menu["menu"]:
+            for c in dia["comidas"]:
+                assert menu["recetas"][c["receta_id"]]["pasos"]
 
 
 def test_filtros_de_la_pagina_excluyen_lo_que_prometen():
