@@ -130,4 +130,4 @@ The planner picks each meal by its **marginal cost on a basket bought in whole p
 
 **Disclaimer:** unofficial and non-commercial, not affiliated with D1 S.A.S.; D1 is its owner's trademark, used only to describe the data source. Not nutrition advice. D1's platform terms say its authorized use is placing orders, so this project does not sell its prices, reads only public product pages, and keeps live reading off by default.
 
-Built by [Isnos AI](https://github.com/isnosai) · MIT License
+Built by [Isnos AI](https://isnosai.com) · MIT License
