@@ -692,5 +692,5 @@ def como_texto(menu: dict[str, Any]) -> str:
         for c in f["compra"]:
             lineas.append(f"☐ {c['paquetes']} × {c['producto']} ({'≈ ' if c['aproximado'] else ''}{formatear_cop(c['precio_cop'] * c['paquetes'])})")
     lineas.append("")
-    lineas.append(f"Precios de {tienda} desde el {r['precios_desde']}; pueden cambiar.{' ≈ es un precio aproximado.' if aprox else ''} Hecho con el MCP abierto de Isnos AI, no oficial de {tienda}.")
+    lineas.append(f"Precios de {tienda} desde el {r['precios_desde']}; pueden cambiar.{' ≈ es un precio aproximado.' if aprox else ''} Hecho gratis en menus.isnosai.com, no oficial de {tienda}.")
     return "\n".join(lineas)
