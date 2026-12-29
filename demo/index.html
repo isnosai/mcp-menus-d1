@@ -38,7 +38,8 @@
 
   .ir { display:inline-flex; align-items:center; min-height:44px; margin-top:4px; font-weight:600; }
 
-  main { display:grid; grid-template-columns:340px minmax(0,1fr); gap:20px; align-items:start; }
+  /* El formulario fijo solo se mueve dentro de .armar, así no tapa la sección de tiendas. */
+  .armar { display:grid; grid-template-columns:340px minmax(0,1fr); gap:20px; align-items:start; margin-bottom:20px; }
   main.ancho { padding-top:24px; padding-bottom:24px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:20px; }
   #f { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; }
@@ -124,7 +125,7 @@
   footer { color:var(--muted); font-size:13px; padding-bottom:40px !important; }
 
   @media (max-width:900px) {
-    .hero { padding:20px 0; } .hero .ancho, main { grid-template-columns:minmax(0,1fr); }
+    .hero { padding:20px 0; } .hero .ancho, .armar { grid-template-columns:minmax(0,1fr); }
     #f { position:static; max-height:none; }
     .cols { grid-template-columns:minmax(0,1fr); }
     .vistas { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:16px; padding:4px; border-radius:14px; background:#e9e5dc; position:sticky; top:8px; z-index:2; }
@@ -151,6 +152,7 @@
   </fieldset>
 </div></header>
 <main class="ancho">
+  <div class="armar">
   <form class="card" id="f">
     <div class="campo">
       <label class="t" for="presupuesto">Presupuesto <span>(opcional)</span></label>
@@ -171,6 +173,7 @@
     <div id="estado" role="status">La primera vez tarda unos segundos.</div>
   </form>
   <section id="res" aria-live="polite" data-vista="menu"><div class="card vacio"><div class="em" aria-hidden="true">🍲</div><h2>Aquí va tu menú</h2><p>Llena lo que sepas y oprime «Armar menú». Si no pones presupuesto, buscamos variedad sin gastar de más.</p></div></section>
+  </div>
   <section class="card cerca" id="tiendas">
     <h2>Encuentra tu <span class="nt">D1</span> más cercano</h2>
     <form class="buscar" id="ft">
