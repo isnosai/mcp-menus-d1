@@ -222,3 +222,17 @@ def test_por_plato_no_incluye_fruta():
     con = PL.armar_menu(dias=5, personas=2, electrodomesticos=["estufa"])
     sin = PL.armar_menu(dias=5, personas=2, electrodomesticos=["estufa"], incluir_fruta=False)
     assert abs(con["resumen"]["por_plato_cop"] - sin["resumen"]["por_plato_cop"]) < 600
+
+
+def test_recetas_traen_tip_y_salsa_completa():
+    recetas = cargar_recetas()
+    assert all(r.tip for r in recetas)
+    assert all(r.salsa["nombre"] and r.salsa["pasos"] for r in recetas if r.salsa)
+    r = PL.receta("muslos-bbq-panela-cafe", ["estufa"], 2)
+    assert "BBQ" in r["salsa"]["nombre"] and r["tip"]
+
+
+def test_menu_incluye_platos_con_salsa_si_hay_presupuesto():
+    m = PL.armar_menu(dias=7, personas=2, presupuesto_cop=180000, electrodomesticos=["estufa"])
+    assert m["resumen"]["alcanza"]
+    assert sum("salsa" in c for d in m["menu"] for c in d["comidas"]) >= 5

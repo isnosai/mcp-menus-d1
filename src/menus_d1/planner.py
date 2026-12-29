@@ -134,6 +134,8 @@ class Receta:
     ingredientes: list[dict[str, Any]]
     variantes: list[dict[str, Any]]
     remojo: str | None = None
+    salsa: dict[str, Any] | None = None  # {"nombre", "pasos"}
+    tip: str | None = None
 
     def variante_para(self, disponibles: set[str]) -> dict[str, Any] | None:
         """Entre las variantes posibles, la que más aprovecha los aparatos elegidos; luego la más rápida."""
@@ -153,7 +155,7 @@ class Receta:
 def cargar_recetas() -> list[Receta]:
     texto = resources.files("menus_d1.data").joinpath("recetas.json").read_text("utf-8")
     return [
-        Receta(r["id"], r["nombre"], r["comidas"], set(r["dieta"]), r["ingredientes"], r["variantes"], r.get("remojo"))
+        Receta(r["id"], r["nombre"], r["comidas"], set(r["dieta"]), r["ingredientes"], r["variantes"], r.get("remojo"), r.get("salsa"), r.get("tip"))
         for r in json.loads(texto)["recetas"]
     ]
 
@@ -286,6 +288,7 @@ class Canasta:
 # Planeador
 
 LAMBDAS = (0, 250, 500, 1000, 1500, 2000, 3000, 4000, 6000, 8000, 12000, 16000, 24000, 32000, 48000)
+GUSTOS = (0, 4000)  # con 0 siempre queda el plan más barato entre las opciones
 
 
 class Planeador:
@@ -315,10 +318,11 @@ class Planeador:
                 c.agregar_ingrediente(ing, ing["por_persona"] * personas * dias)
         return c
 
-    def _greedy(self, slots, candidatas, personas, lam, base: Canasta, tope):
+    def _greedy(self, slots, candidatas, personas, lam, base: Canasta, tope, gusto=0):
         """Cada comida por costo marginal + lam por cada vez que el plato ya salió.
 
         lam alto = más variedad (y más gasto); lam = 0 = lo más barato.
+        gusto = cuántos pesos más se aceptan por un plato con salsa.
         """
         canasta = base.copia()
         usos: Counter = Counter()
@@ -334,7 +338,7 @@ class Planeador:
                 prueba = canasta.copia()
                 prueba.agregar(r, personas)
                 marginal = prueba.costo() - costo_base
-                penal = lam * usos[r.id] + (lam * 0.5 + 300 if r.id == anterior else 0)
+                penal = lam * usos[r.id] + (lam * 0.5 + 300 if r.id == anterior else 0) - (gusto if r.salsa else 0)
                 clave = (marginal + penal, r.id)
                 if mejor is None or clave < mejor[0]:
                     mejor = (clave, r, v)
@@ -415,8 +419,8 @@ class Planeador:
             # Se eligen los platos como si hubiera que comprarlo todo (lo que ya tienes no es
             # ilimitado ni gratis para siempre) y al final se descuenta lo que ya hay en casa.
             salida = []
-            for lam in LAMBDAS:
-                plan, _ = self._greedy(slots, candidatas, personas, lam * personas / 2, base_elegir, tope_)
+            for lam, gusto in cartesian(LAMBDAS, GUSTOS):
+                plan, _ = self._greedy(slots, candidatas, personas, lam * personas / 2, base_elegir, tope_, gusto * personas / 2)
                 canasta = base.copia()
                 for _, _, r, _ in plan:
                     canasta.agregar(r, personas)
@@ -439,7 +443,8 @@ class Planeador:
                 if caben:
                     avisos.append("Para que alcanzara el presupuesto, repetí más de lo normal los platos más baratos.")
         if caben:
-            elegido = max(caben, key=lambda t: (t[2], -t[3], -t[1]))
+            # Variedad más platos con salsa; a igualdad, menos repetición y menor costo.
+            elegido = max(caben, key=lambda t: (t[2] + len({r.id for _, _, r, _ in t[0][0] if r.salsa}), t[2], -t[3], -t[1]))
         else:
             # Ninguno cabe: devolver el más barato que exista, aunque repita más.
             elegido = piso_plan if piso < barato[1] else barato
@@ -481,6 +486,8 @@ class Planeador:
             "tiempo_min": v["tiempo_min"],
             "ingredientes": self._ingredientes(r, personas),
             "pasos": ([f"La noche anterior, remoja {r.remojo} en agua."] if r.remojo else []) + v["pasos"],
+            "salsa": r.salsa,
+            "tip": r.tip,
             "otras_formas": [x["electrodomesticos"] for x in r.variantes if x is not v],
         }
 
@@ -519,13 +526,14 @@ class Planeador:
         recetas: dict[str, dict] = {}
         for dia, comida, r, v in plan:
             menu.setdefault(dia, {"dia": dia, "comidas": []})["comidas"].append(
-                {"comida": comida, "receta_id": r.id, "plato": r.nombre}
+                {"comida": comida, "receta_id": r.id, "plato": r.nombre, **({"salsa": r.salsa["nombre"]} if r.salsa else {})}
             )
             if r.id not in recetas:
                 info = {"nombre": r.nombre, "con": v["electrodomesticos"], "tiempo_min": v["tiempo_min"]}
                 if incluir_pasos:
                     info["ingredientes"] = self._ingredientes(r, personas)
                     info["pasos"] = v["pasos"]
+                    info["salsa"], info["tip"] = r.salsa, r.tip
                 recetas[r.id] = info
         # Granos que se remojan: un recordatorio por tanda de días seguidos, y una sola olla por tanda.
         por_grano: dict[str, list[int]] = {}

@@ -123,7 +123,7 @@ def ver_receta(
     electrodomesticos: Annotated[list[str] | None, Field(description=APARATOS_DESC)] = None,
     personas: Annotated[int, Field(ge=1, le=12, description="Para cuántas personas.")] = 2,
 ) -> dict[str, Any]:
-    """Ingredientes y pasos de una receta, adaptados a los electrodomésticos que hay."""
+    """Ingredientes, pasos, salsa y tip de una receta, adaptados a los electrodomésticos que hay."""
     try:
         return _planeador().receta(receta_id, electrodomesticos, personas)
     except ValueError as e:
@@ -197,7 +197,7 @@ def recurso_recetas() -> str:
     """Recetario completo con ingredientes por persona y variantes por electrodoméstico."""
     pl = _planeador()
     return json.dumps(
-        [{"id": r.id, "nombre": r.nombre, "comidas": r.comidas, "dieta": sorted(r.dieta), "ingredientes": r.ingredientes, "variantes": r.variantes} for r in pl.recetas],
+        [{"id": r.id, "nombre": r.nombre, "comidas": r.comidas, "dieta": sorted(r.dieta), "ingredientes": r.ingredientes, "variantes": r.variantes, "salsa": r.salsa, "tip": r.tip} for r in pl.recetas],
         ensure_ascii=False,
     )
 

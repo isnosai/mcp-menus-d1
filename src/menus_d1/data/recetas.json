@@ -97,7 +97,8 @@
       "Calienta las arepas envueltas en una servilleta húmeda, 40 segundos."
      ]
     }
-   ]
+   ],
+   "tip": "Apaga cuando los huevos aún se vean húmedos: terminan de cuajar con el calor de la sartén y quedan cremosos."
   },
   {
    "id": "chocolate-pan-queso",
@@ -164,7 +165,8 @@
       "Sirve con el pan y el queso."
      ]
     }
-   ]
+   ],
+   "tip": "Una pizquita de sal en el chocolate resalta el sabor. Pon el queso en el fondo del pocillo y sácalo derretido con cuchara."
   },
   {
    "id": "arepa-queso-cafe",
@@ -240,7 +242,8 @@
       "Calienta agua y leche en el microondas y prepara el café con panela."
      ]
     }
-   ]
+   ],
+   "tip": "Ralla un poco de queso y tuéstalo directo en la superficie caliente: se vuelve una costra crocante para ponerle a la arepa."
   },
   {
    "id": "arroz-con-pollo",
@@ -364,7 +367,8 @@
       "Reposa 5 minutos y termina con cilantro picado."
      ]
     }
-   ]
+   ],
+   "tip": "Tuesta el arroz 2 minutos en la grasita del pollo antes de echar el agua: queda suelto y con más sabor."
   },
   {
    "id": "frijoles-arroz-platano",
@@ -491,7 +495,8 @@
      ]
     }
    ],
-   "remojo": "los fríjoles"
+   "remojo": "los fríjoles",
+   "tip": "Licúa o aplasta un cucharón de fríjoles y devuélvelo a la olla: espesa sin harina. La sal, al final."
   },
   {
    "id": "lentejas-arroz",
@@ -625,7 +630,8 @@
       "Mientras tanto, el arroz en la olla arrocera con el doble de agua y sal. Sirve con aguacate."
      ]
     }
-   ]
+   ],
+   "tip": "Agrega unas gotas de vinagre o limón al apagar, si tienes: levanta el sabor de todo el plato."
   },
   {
    "id": "garbanzos-guisados",
@@ -740,7 +746,8 @@
      ]
     }
    ],
-   "remojo": "los garbanzos"
+   "remojo": "los garbanzos",
+   "tip": "Aplasta unos cuantos garbanzos contra la olla para que el guiso quede cremoso."
   },
   {
    "id": "pasta-bolonesa",
@@ -833,11 +840,12 @@
       "Cocina la carne con cebolla y ajo en otro recipiente tapado 5 minutos, desmenuza, agrega la salsa y 3 minutos más."
      ]
     }
-   ]
+   ],
+   "tip": "Deja dorar la carne sin moverla hasta que haga costra y termina la salsa con un chorrito del agua de la pasta."
   },
   {
    "id": "muslos-papas",
-   "nombre": "Muslos de pollo con papas doradas",
+   "nombre": "Muslos de pollo con papas doradas y ají de cilantro",
    "comidas": [
     "almuerzo",
     "cena"
@@ -865,7 +873,7 @@
     },
     {
      "ingrediente": "limón",
-     "por_persona": 20,
+     "por_persona": 25,
      "opciones": [
       "12005541"
      ],
@@ -894,6 +902,30 @@
       "12002874"
      ],
      "basico": true
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 30,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 20,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 10,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
     }
    ],
    "variantes": [
@@ -929,11 +961,19 @@
       "Cocina las papas en agua con sal 15 minutos y dóralas en la misma sartén."
      ]
     }
-   ]
+   ],
+   "tip": "Seca muy bien la piel con papel antes de adobar: es lo que la deja crocante.",
+   "salsa": {
+    "nombre": "Ají de cilantro sin picante",
+    "pasos": [
+     "Pica muy fino el cilantro, la cebolla y el tomate.",
+     "Mezcla con limón, sal, una cucharada de agua y una de aceite, y deja reposar 10 minutos. Si te gusta el picante, ponle ají."
+    ]
+   }
   },
   {
    "id": "tilapia-ensalada",
-   "nombre": "Tilapia con papa y ensalada de tomate",
+   "nombre": "Tilapia con papa, tomate y cebolla encurtida",
    "comidas": [
     "almuerzo",
     "cena"
@@ -1035,7 +1075,15 @@
       "Ensalada de tomate y cebolla con limón."
      ]
     }
-   ]
+   ],
+   "tip": "Deja la cebolla 10 minutos en limón y sal: se pone rosada, pierde lo fuerte y sirve de salsa.",
+   "salsa": {
+    "nombre": "Cebolla encurtida al limón",
+    "pasos": [
+     "Corta la cebolla en plumas bien delgadas.",
+     "Mézclala con el jugo de limón y sal y déjala 10 minutos. Ponla con su jugo sobre el pescado."
+    ]
+   }
   },
   {
    "id": "sudado-pollo",
@@ -1168,7 +1216,8 @@
       "El arroz, en la olla arrocera mientras tanto. Termina con cilantro."
      ]
     }
-   ]
+   ],
+   "tip": "Agrega una papa cortada muy pequeña: se deshace y espesa el caldo sola."
   },
   {
    "id": "arroz-atun",
@@ -1265,11 +1314,12 @@
       "Agrega las verduras y el atún y calienta 2 minutos más."
      ]
     }
-   ]
+   ],
+   "tip": "Agrega el atún al final y no revuelvas demasiado para que queden trozos. Con unas gotas de limón mejora mucho."
   },
   {
    "id": "salchipapa-casera",
-   "nombre": "Salchipapa casera",
+   "nombre": "Salchipapa casera con BBQ de panela y café",
    "comidas": [
     "almuerzo",
     "cena"
@@ -1309,6 +1359,46 @@
       "12002874"
      ],
      "basico": true
+    },
+    {
+     "ingrediente": "salsa de tomate",
+     "por_persona": 35,
+     "opciones": [
+      "12000266"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "panela",
+     "por_persona": 12,
+     "opciones": [
+      "12002415"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "café",
+     "por_persona": 3,
+     "opciones": [
+      "12002417"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 5,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
     }
    ],
    "variantes": [
@@ -1319,7 +1409,8 @@
      "tiempo_min": 30,
      "pasos": [
       "Corta las papas en bastones, mezcla con poco aceite y sal y cocina a 200 °C por 18 minutos, agitando.",
-      "Agrega las salchichas en rodajas los últimos 6 minutos."
+      "Agrega las salchichas en rodajas los últimos 6 minutos.",
+      "Sin estufa, haz la salsa en un molde refractario dentro de la freidora de aire o el horno a 180 °C, 12 a 15 minutos, revolviendo dos veces."
      ]
     },
     {
@@ -1339,10 +1430,19 @@
      "tiempo_min": 40,
      "pasos": [
       "Hornea las papas en bastones con aceite y sal a 220 °C por 30 minutos.",
-      "Agrega las salchichas los últimos 10 minutos."
+      "Agrega las salchichas los últimos 10 minutos.",
+      "Sin estufa, haz la salsa en un molde refractario dentro de la freidora de aire o el horno a 180 °C, 12 a 15 minutos, revolviendo dos veces."
      ]
     }
-   ]
+   ],
+   "tip": "Remoja los bastones de papa 15 minutos en agua fría y sécalos muy bien: sueltan almidón y quedan crocantes.",
+   "salsa": {
+    "nombre": "BBQ criolla de panela y café",
+    "pasos": [
+     "Prepara medio pocillo de café cargado.",
+     "Hierve a fuego bajo la salsa de tomate con la panela, el café, el ajo y unas gotas de limón, 6 a 8 minutos, hasta que cubra la cuchara."
+    ]
+   }
   },
   {
    "id": "tortilla-papa",
@@ -1454,11 +1554,12 @@
       "Arroz en el microondas: el doble de agua, 10 minutos a potencia alta y 8 a media."
      ]
     }
-   ]
+   ],
+   "tip": "Mezcla la papa caliente con el huevo y espera 5 minutos antes de cuajar: se integra y queda jugosa."
   },
   {
    "id": "milanesa-pure",
-   "nombre": "Milanesa de pollo con puré y ensalada",
+   "nombre": "Milanesa de pollo con puré y guacamole",
    "comidas": [
     "almuerzo",
     "cena"
@@ -1514,6 +1615,38 @@
       "12004359"
      ],
      "basico": true
+    },
+    {
+     "ingrediente": "aguacate",
+     "por_persona": 0.5,
+     "opciones": [
+      "12006122"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 10,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 5,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 10,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
     }
    ],
    "variantes": [
@@ -1561,7 +1694,15 @@
       "Cocina la milanesa en la freidora de aire a 190 °C por 12 minutos."
      ]
     }
-   ]
+   ],
+   "tip": "Calienta la leche antes de mezclarla con la papa y no uses licuadora: el puré queda suave y no chicloso.",
+   "salsa": {
+    "nombre": "Guacamole con limón",
+    "pasos": [
+     "Aplasta el aguacate con tenedor, dejando trozos.",
+     "Mezcla con cebolla y cilantro bien picados, limón y sal justo antes de servir."
+    ]
+   }
   },
   {
    "id": "sopa-verduras-pan",
@@ -1673,7 +1814,8 @@
       "Sirve con pan y arepa asada."
      ]
     }
-   ]
+   ],
+   "tip": "Tuesta el pan en cubos en sartén con ajo y ponlo al servir: crutones caseros."
   },
   {
    "id": "arepa-queso-avena",
@@ -1742,7 +1884,8 @@
       "Sirve con la avena."
      ]
     }
-   ]
+   ],
+   "tip": "Ponle una pizca de sal al queso si está muy suave y deja que se tueste un poco por fuera de la arepa."
   },
   {
    "id": "caldo-papa-huevo",
@@ -1828,11 +1971,12 @@
       "Agrega el huevo batido, revuelve y cocina 1 a 2 minutos más. Termina con cilantro."
      ]
     }
-   ]
+   ],
+   "tip": "Baja el fuego antes de echar el huevo: con el hervor fuerte se desbarata. El cilantro, siempre al final."
   },
   {
    "id": "arroz-huevo-tajadas",
-   "nombre": "Arroz con huevo frito y tajadas",
+   "nombre": "Arroz con huevo, tajadas y hogao",
    "comidas": [
     "almuerzo",
     "cena"
@@ -1892,6 +2036,30 @@
       "12002874"
      ],
      "basico": true
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 60,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 30,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
     }
    ],
    "variantes": [
@@ -1915,7 +2083,8 @@
      "pasos": [
       "Arroz en la olla arrocera con el doble de agua y sal.",
       "Tajadas de plátano maduro en la freidora de aire a 190 °C por 12 minutos; luego los huevos en un molde pequeño, 6 a 8 minutos.",
-      "Sirve con aguacate."
+      "Sirve con aguacate.",
+      "Sin estufa, haz la salsa en un molde refractario dentro de la freidora de aire o el horno a 180 °C, 12 a 15 minutos, revolviendo dos veces."
      ]
     },
     {
@@ -1930,7 +2099,15 @@
       "Sirve con aguacate."
      ]
     }
-   ]
+   ],
+   "tip": "Usa el plátano bien maduro y fuego medio: carameliza sin quemarse.",
+   "salsa": {
+    "nombre": "Hogao",
+    "pasos": [
+     "Cocina a fuego bajo la cebolla picada con aceite y una pizca de sal, 5 minutos, sin dorarla.",
+     "Agrega el tomate picado y el ajo y deja 10 a 12 minutos, hasta que brille y se sienta espeso."
+    ]
+   }
   },
   {
    "id": "pasta-atun",
@@ -2017,7 +2194,2226 @@
       "Mezcla cebolla picada, salsa y atún y calienta 2 minutos. Mezcla con la pasta."
      ]
     }
-   ]
+   ],
+   "tip": "Saca la pasta un minuto antes y termínala en la salsa con un poco de su agua: absorbe todo el sabor."
+  },
+  {
+   "id": "muslos-bbq-panela-cafe",
+   "nombre": "Muslos en BBQ de panela y café con papas en gajos",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "pollo (muslos)",
+     "por_persona": 200,
+     "opciones": [
+      "12001273"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 200,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "salsa de tomate",
+     "por_persona": 40,
+     "opciones": [
+      "12000266"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "panela",
+     "por_persona": 15,
+     "opciones": [
+      "12002415"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "café",
+     "por_persona": 4,
+     "opciones": [
+      "12002417"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 10,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "freidora_de_aire",
+      "estufa"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Sazona los muslos con ajo y sal. Cocínalos en la freidora de aire a 190 °C por 22 minutos, volteando a mitad.",
+      "Haz la BBQ en la estufa mientras tanto. Pinta el pollo y déjalo 3 minutos más, hasta que no se vea rosado junto al hueso.",
+      "Corta las papas en gajos y mézclalas con aceite y sal. Van en la freidora a 200 °C por 18 minutos."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "horno",
+      "estufa"
+     ],
+     "tiempo_min": 60,
+     "pasos": [
+      "Corta las papas en gajos y mézclalas con aceite y sal. Ponlas en una bandeja con los muslos sazonados con ajo y sal.",
+      "Hornea a 200 °C por 40 minutos, volteando a mitad, mientras haces la BBQ en la estufa.",
+      "Pinta el pollo y hornea 5 a 8 minutos más, hasta que no se vea rosado junto al hueso."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 50,
+     "pasos": [
+      "Cocina las papas en gajos en agua con sal 12 minutos y escúrrelas.",
+      "Dora los muslos con ajo y sal en sartén tapada a fuego medio 25 minutos, volteando. Retíralos y dora las papas ahí mismo.",
+      "Haz la BBQ en una olla pequeña y glasea el pollo 3 minutos a fuego bajo."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "BBQ criolla de panela y café",
+    "pasos": [
+     "Prepara medio pocillo de café cargado.",
+     "Hierve a fuego bajo la salsa de tomate con la panela, el café, el ajo y unas gotas de limón, 6 a 8 minutos, hasta que cubra la cuchara."
+    ]
+   },
+   "tip": "Pinta el pollo con la salsa solo al final: la panela se quema rápido. Dos capas delgadas quedan más brillantes que una gruesa."
+  },
+  {
+   "id": "pollo-limon-panela",
+   "nombre": "Pollo glaseado al limón y panela con arroz de cilantro",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "pollo",
+     "por_persona": 130,
+     "opciones": [
+      "12001277",
+      "12002595"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arroz",
+     "por_persona": 80,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 30,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "panela",
+     "por_persona": 15,
+     "opciones": [
+      "12002415"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 10,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 20,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Cocina el arroz con el doble de agua y sal, tapado a fuego bajo 18 minutos.",
+      "Dora el pollo en trozos con aceite y sal, 4 minutos por lado, hasta que no esté rosado por dentro. Agrega la cebolla en plumas 2 minutos.",
+      "Haz el glaseado en la misma sartén y baña el pollo.",
+      "Mezcla el arroz con el cilantro picado cuando ya esté apagado."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "olla_arrocera"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Pon el arroz en la olla arrocera con el doble de agua y sal.",
+      "Dora el pollo en trozos con aceite y sal, 4 minutos por lado, hasta que no esté rosado por dentro. Agrega la cebolla en plumas 2 minutos.",
+      "Haz el glaseado en la misma sartén y baña el pollo.",
+      "Mezcla el cilantro picado con el arroz listo."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Glaseado de limón y panela",
+    "pasos": [
+     "Mezcla el jugo de limón con la panela, el ajo y tres cucharadas de agua.",
+     "Viértelo en la sartén del pollo y raspa lo dorado del fondo; hierve 2 a 3 minutos hasta que quede como miel."
+    ]
+   },
+   "tip": "Seca el pollo con papel y no lo muevas los primeros 3 minutos: así dora en vez de soltar agua. Lo pegado en la sartén es el sabor de la salsa."
+  },
+  {
+   "id": "patacon-pollo-hogao",
+   "nombre": "Patacón pisao con pollo en hogao y guacamole",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "plátano",
+     "por_persona": 250,
+     "opciones": [
+      "12000110"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "pollo",
+     "por_persona": 110,
+     "opciones": [
+      "12001277",
+      "12002595"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 80,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 50,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aguacate",
+     "por_persona": 0.5,
+     "opciones": [
+      "12006122"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 15,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 5,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 20,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 50,
+     "pasos": [
+      "Cocina el pollo en agua con sal 15 minutos y desmenúzalo. Haz el hogao y mézclalo con el pollo.",
+      "Fríe el plátano verde en trozos 3 minutos por lado, aplástalo y vuelve a freírlo 2 minutos por lado. Que esté bien seco: el agua hace saltar el aceite.",
+      "Sirve el patacón con el pollo encima y termina con guacamole."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 50,
+     "pasos": [
+      "Cocina el pollo en agua con sal 15 minutos y desmenúzalo. Haz el hogao y mézclalo con el pollo.",
+      "Unta de aceite el plátano verde en trozos y ponlo en la freidora de aire a 180 °C por 10 minutos. Aplástalo, úntalo otra vez y dale 8 minutos a 200 °C.",
+      "Sirve el patacón con el pollo encima y termina con guacamole."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Hogao y guacamole",
+    "pasos": [
+     "Cocina a fuego bajo la cebolla picada con aceite y una pizca de sal, 5 minutos, sin dorarla.",
+     "Agrega el tomate picado y el ajo y deja 10 a 12 minutos, hasta que brille y se sienta espeso.",
+     "Aplasta el aguacate con tenedor, dejando trozos.",
+     "Mezcla con cebolla y cilantro bien picados, limón y sal justo antes de servir."
+    ]
+   },
+   "tip": "Compra el plátano bien verde. Después de aplastarlo, pásalo unos segundos por agua con sal y ajo y sécalo muy bien antes de la segunda cocción: queda crocante y con sabor."
+  },
+  {
+   "id": "canoas-platano-carne",
+   "nombre": "Canoas de plátano maduro con carne en hogao y queso",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "plátano",
+     "por_persona": 250,
+     "opciones": [
+      "12000110"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "carne molida",
+     "por_persona": 100,
+     "opciones": [
+      "12006573"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 40,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 70,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 8,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 2,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "horno",
+      "estufa"
+     ],
+     "tiempo_min": 50,
+     "pasos": [
+      "Hornea los plátanos pelados y untados de aceite a 200 °C por 25 minutos.",
+      "Haz el hogao, agrega la carne con sal y cocina 10 minutos, hasta que no quede rosada.",
+      "Abre los plátanos a lo largo, rellénalos con la carne, cúbrelos con queso y hornea 8 minutos."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "freidora_de_aire",
+      "estufa"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Pon los plátanos pelados y untados de aceite en la freidora de aire a 180 °C por 15 minutos.",
+      "Haz el hogao, agrega la carne con sal y cocina 10 minutos, hasta que no quede rosada.",
+      "Abre los plátanos, rellénalos con carne y queso, y dales 4 minutos más."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Dora los plátanos enteros en sartén tapada con aceite a fuego bajo 20 minutos, girándolos.",
+      "Haz el hogao, agrega la carne con sal y cocina 10 minutos, hasta que no quede rosada.",
+      "Abre los plátanos, rellénalos con carne y queso y tapa 4 minutos."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Hogao",
+    "pasos": [
+     "Cocina a fuego bajo la cebolla picada con aceite y una pizca de sal, 5 minutos, sin dorarla.",
+     "Agrega el tomate picado y el ajo y deja 10 a 12 minutos, hasta que brille y se sienta espeso."
+    ]
+   },
+   "tip": "El plátano debe estar bien pintado de negro: ahí está el dulce que contrasta con la carne y el queso salado."
+  },
+  {
+   "id": "arepa-burger-criolla",
+   "nombre": "Arepa-burger con queso, hogao y BBQ criolla",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "arepa",
+     "por_persona": 2,
+     "opciones": [
+      "12006920"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "carne molida",
+     "por_persona": 125,
+     "opciones": [
+      "12006573"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 40,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 60,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "salsa de tomate",
+     "por_persona": 30,
+     "opciones": [
+      "12000266"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "panela",
+     "por_persona": 10,
+     "opciones": [
+      "12002415"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "café",
+     "por_persona": 3,
+     "opciones": [
+      "12002417"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 5,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 8,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 2,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Haz el hogao y la BBQ criolla.",
+      "Forma hamburguesas delgadas, ponles sal y cocínalas a fuego medio-alto 4 minutos por lado, hasta que no queden rosadas en el centro. Tapa con el queso el último minuto.",
+      "Asa las arepas hasta que estén crocantes y arma: arepa, BBQ, carne con queso, hogao y arepa."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Hogao y BBQ criolla",
+    "pasos": [
+     "Cocina a fuego bajo la cebolla picada con aceite y una pizca de sal, 5 minutos, sin dorarla.",
+     "Agrega el tomate picado y el ajo y deja 10 a 12 minutos, hasta que brille y se sienta espeso.",
+     "Prepara medio pocillo de café cargado.",
+     "Hierve a fuego bajo la salsa de tomate con la panela, el café, el ajo y unas gotas de limón, 6 a 8 minutos, hasta que cubra la cuchara."
+    ]
+   },
+   "tip": "No amases la carne de más y hazle un hoyito en el centro con el dedo: queda jugosa y no se infla. La sal va por fuera, justo antes de la sartén."
+  },
+  {
+   "id": "mazorcada-pollo",
+   "nombre": "Mazorcada casera de pollo con salsa de queso",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "maíz tierno",
+     "por_persona": 85,
+     "opciones": [
+      "12000191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "pollo",
+     "por_persona": 110,
+     "opciones": [
+      "12001277",
+      "12002595"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 150,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 40,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "leche",
+     "por_persona": 60,
+     "opciones": [
+      "12000094"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "harina de maíz",
+     "por_persona": 3,
+     "opciones": [
+      "12001208"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 20,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 10,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 12,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Corta la papa en palitos muy delgados, sécala bien y fríela hasta que quede crocante.",
+      "Tuesta el maíz escurrido en sartén seca 5 minutos.",
+      "Dora el pollo en cubos con ajo, sal y cebolla, 8 minutos, hasta que no esté rosado. Termina con limón.",
+      "Haz la salsa de queso y arma en capas: maíz, pollo, salsa y papitas encima."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Corta la papa en palitos, mézclala con aceite y sal y ponla en la freidora de aire a 200 °C por 15 minutos, agitando.",
+      "Tuesta el maíz escurrido en sartén seca 5 minutos.",
+      "Dora el pollo en cubos con ajo, sal y cebolla, 8 minutos, hasta que no esté rosado. Termina con limón.",
+      "Haz la salsa de queso y arma en capas: maíz, pollo, salsa y papitas encima."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Salsa de queso",
+    "pasos": [
+     "Disuelve una cucharadita de harina de maíz en la leche fría.",
+     "Calienta a fuego bajo sin dejar de revolver hasta que espese, apaga y agrega el queso rallado."
+    ]
+   },
+   "tip": "Escurre el maíz y tuéstalo en la sartén seca hasta que tenga puntos negros: ese ahumadito es el que lo hace saber a puesto de calle."
+  },
+  {
+   "id": "albondigas-criollas",
+   "nombre": "Albóndigas en salsa criolla con arroz",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "carne molida",
+     "por_persona": 110,
+     "opciones": [
+      "12006573"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "pan tajado",
+     "por_persona": 15,
+     "opciones": [
+      "12000050"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "leche",
+     "por_persona": 20,
+     "opciones": [
+      "12000094"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arroz",
+     "por_persona": 70,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 90,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "salsa de tomate",
+     "por_persona": 20,
+     "opciones": [
+      "12000266"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 5,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Mezcla la carne con el pan remojado en leche, ajo y sal. Haz bolitas.",
+      "Dóralas con aceite por todos lados y retíralas. Haz la salsa criolla ahí mismo.",
+      "Devuelve las albóndigas y tapa a fuego bajo 12 minutos, hasta que no queden rosadas por dentro.",
+      "Cocina el arroz aparte y termina con cilantro."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "olla_arrocera"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Pon el arroz en la olla arrocera con el doble de agua y sal.",
+      "Mezcla la carne con el pan remojado en leche, ajo y sal. Haz bolitas y dóralas con aceite.",
+      "Haz la salsa criolla en la misma sartén, devuelve las albóndigas y tapa a fuego bajo 12 minutos, hasta que no queden rosadas por dentro.",
+      "Termina con cilantro."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Salsa criolla",
+    "pasos": [
+     "Sofríe la cebolla y el tomate picados con ajo en la sartén donde doraste la carne, 8 minutos.",
+     "Agrega la salsa de tomate y medio vaso de agua y hierve 3 minutos."
+    ]
+   },
+   "tip": "Remoja el pan en leche y mézclalo con la carne: es el truco para que las albóndigas queden suaves. Mójate las manos para que no se peguen."
+  },
+  {
+   "id": "arroz-atollado-pollo",
+   "nombre": "Arroz atollado de pollo con hogao",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "arroz",
+     "por_persona": 75,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "pollo (muslos)",
+     "por_persona": 170,
+     "opciones": [
+      "12001273"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 80,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arveja",
+     "por_persona": 30,
+     "opciones": [
+      "12006459"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 70,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 5,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 10,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 60,
+     "pasos": [
+      "Hierve los muslos en agua con sal y ajo 30 minutos. Desmenúzalos y guarda el caldo.",
+      "Haz el hogao en una olla grande, separa la mitad y agrega el arroz a la otra mitad.",
+      "Agrega cuatro partes de caldo por una de arroz y la papa en cubos. Cocina 20 minutos a fuego medio-bajo, revolviendo a ratos.",
+      "Agrega la arveja y el pollo, 5 minutos más. Sirve con el hogao que guardaste, cilantro y limón."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Hogao",
+    "pasos": [
+     "Cocina a fuego bajo la cebolla picada con aceite y una pizca de sal, 5 minutos, sin dorarla.",
+     "Agrega el tomate picado y el ajo y deja 10 a 12 minutos, hasta que brille y se sienta espeso."
+    ]
+   },
+   "tip": "Usa el caldo donde cocinaste el pollo para el arroz y apágalo cuando todavía esté húmedo: el atollado debe quedar meloso, no seco."
+  },
+  {
+   "id": "tilapia-patacon-aji",
+   "nombre": "Tilapia dorada con patacones y ají de cilantro",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos",
+    "pescetariano"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "tilapia",
+     "por_persona": 130,
+     "opciones": [
+      "12001958"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "plátano",
+     "por_persona": 200,
+     "opciones": [
+      "12000110"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "harina de maíz",
+     "por_persona": 15,
+     "opciones": [
+      "12001208"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 30,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 20,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 10,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 25,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 20,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Haz el ají primero para que repose.",
+      "Fríe el plátano verde en trozos 3 minutos por lado, aplástalo y fríelo otros 2 minutos por lado.",
+      "Pasa la tilapia con sal y ajo por harina de maíz y dórala 3 a 4 minutos por lado, hasta que se separe en lascas."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Haz el ají primero para que repose.",
+      "Unta de aceite el plátano verde en trozos: 10 minutos a 180 °C, aplástalo y 8 minutos a 200 °C.",
+      "Pasa la tilapia con sal y ajo por harina de maíz, úntala de aceite y cocínala a 190 °C por 10 a 12 minutos, hasta que se separe en lascas."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Ají de cilantro sin picante",
+    "pasos": [
+     "Pica muy fino el cilantro, la cebolla y el tomate.",
+     "Mezcla con limón, sal, una cucharada de agua y una de aceite, y deja reposar 10 minutos. Si te gusta el picante, ponle ají."
+    ]
+   },
+   "tip": "Pasa la tilapia bien seca por una capa delgadita de harina de maíz: queda crocante y no se pega. Ponle el limón al servir, no antes."
+  },
+  {
+   "id": "arroz-camaron-costeno",
+   "nombre": "Arroz con camarones a la costeña",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos",
+    "pescetariano"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "arroz",
+     "por_persona": 80,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "camarón",
+     "por_persona": 100,
+     "opciones": [
+      "12001961"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 70,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "zanahoria",
+     "por_persona": 30,
+     "opciones": [
+      "12002258"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 5,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 20,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "salsa de tomate",
+     "por_persona": 15,
+     "opciones": [
+      "12000266"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Descongela los camarones en la nevera y sécalos.",
+      "Haz el hogao con la zanahoria rallada y la salsa de tomate en una olla. Agrega el arroz y revuelve 2 minutos.",
+      "Agrega el doble de agua y sal, y tapa a fuego bajo 18 minutos.",
+      "Mezcla los camarones y tapa 4 minutos, hasta que estén bien calientes. Termina con limón y cilantro."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Hogao",
+    "pasos": [
+     "Cocina a fuego bajo la cebolla picada con aceite y una pizca de sal, 5 minutos, sin dorarla.",
+     "Agrega el tomate picado y el ajo y deja 10 a 12 minutos, hasta que brille y se sienta espeso."
+    ]
+   },
+   "tip": "El camarón ya viene precocido: agrégalo solo al final, para calentarlo. Si hierve mucho queda como caucho."
+  },
+  {
+   "id": "hamburguesas-lenteja",
+   "nombre": "Torticas de lenteja con guacamole y arroz",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "lenteja",
+     "por_persona": 60,
+     "opciones": [
+      "12000042"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arroz",
+     "por_persona": 60,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "harina de maíz",
+     "por_persona": 20,
+     "opciones": [
+      "12001208"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "zanahoria",
+     "por_persona": 30,
+     "opciones": [
+      "12002258"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aguacate",
+     "por_persona": 0.5,
+     "opciones": [
+      "12006122"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 15,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 8,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 12,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 60,
+     "pasos": [
+      "Cocina las lentejas 25 minutos, escúrrelas muy bien y aplasta la mitad.",
+      "Mezcla con la zanahoria rallada, cebolla picada, ajo, sal y harina de maíz. Forma torticas y enfríalas 15 minutos.",
+      "Dóralas con aceite 4 minutos por lado. Cocina el arroz aparte y sirve con guacamole."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 60,
+     "pasos": [
+      "Cocina las lentejas 25 minutos, escúrrelas muy bien y aplasta la mitad. Cocina el arroz aparte.",
+      "Mezcla con la zanahoria rallada, cebolla picada, ajo, sal y harina de maíz. Forma torticas y enfríalas 15 minutos.",
+      "Úntalas de aceite y ponlas en la freidora de aire a 190 °C por 14 minutos, volteando a mitad. Sirve con guacamole."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Guacamole con limón",
+    "pasos": [
+     "Aplasta el aguacate con tenedor, dejando trozos.",
+     "Mezcla con cebolla y cilantro bien picados, limón y sal justo antes de servir."
+    ]
+   },
+   "tip": "Escurre muy bien las lentejas y aplasta solo la mitad: la otra mitad da textura. Quince minutos de nevera evitan que se desbaraten."
+  },
+  {
+   "id": "papas-chorreadas-huevo",
+   "nombre": "Papas chorreadas con huevo y maíz tostado",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "papa",
+     "por_persona": 250,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "huevo",
+     "por_persona": 2,
+     "opciones": [
+      "12000291",
+      "12003315"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "maíz tierno",
+     "por_persona": 50,
+     "opciones": [
+      "12000191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 40,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "leche",
+     "por_persona": 60,
+     "opciones": [
+      "12000094"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 80,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 8,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Cocina las papas con cáscara en agua con sal 25 minutos. En los últimos 10 minutos agrega los huevos en su cáscara, lavados.",
+      "Tuesta el maíz escurrido en sartén seca 5 minutos.",
+      "Haz el chorreado, báñalo sobre las papas abiertas y termina con el huevo en cuartos y el maíz."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Chorreado de queso y tomate",
+    "pasos": [
+     "Sofríe la cebolla y el tomate picados con aceite y sal 10 minutos.",
+     "Baja el fuego, agrega la leche y luego el queso rallado, y revuelve hasta que se funda. No lo dejes hervir."
+    ]
+   },
+   "tip": "Cocina las papas enteras y con cáscara: absorben menos agua y el chorreado se les pega mejor."
+  },
+  {
+   "id": "torticas-atun-aji",
+   "nombre": "Torticas crocantes de atún con ají de cilantro y arroz",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo",
+    "sin_lacteos",
+    "pescetariano"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "atún",
+     "por_persona": 85,
+     "opciones": [
+      "12004370",
+      "12004360"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "papa",
+     "por_persona": 100,
+     "opciones": [
+      "12006191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "huevo",
+     "por_persona": 0.5,
+     "opciones": [
+      "12000291",
+      "12003315"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "harina de maíz",
+     "por_persona": 15,
+     "opciones": [
+      "12001208"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arroz",
+     "por_persona": 60,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 30,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 30,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 10,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "limón",
+     "por_persona": 20,
+     "opciones": [
+      "12005541"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 12,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 2,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Cocina el arroz aparte. Cocina la papa en cubos 12 minutos, escúrrela y aplástala.",
+      "Mezcla la papa con el atún, el huevo, parte de la cebolla y sal. Forma torticas y pásalas por harina de maíz.",
+      "Dóralas con aceite 3 a 4 minutos por lado, hasta que estén cocidas en el centro, y sirve con el ají."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 45,
+     "pasos": [
+      "Cocina el arroz aparte. Cocina la papa en cubos 12 minutos, escúrrela y aplástala.",
+      "Mezcla la papa con el atún, el huevo, parte de la cebolla y sal. Forma torticas y pásalas por harina de maíz.",
+      "Úntalas de aceite y ponlas en la freidora de aire a 200 °C por 12 minutos, volteando a mitad. Sirve con el ají."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Ají de cilantro sin picante",
+    "pasos": [
+     "Pica muy fino el cilantro, la cebolla y el tomate.",
+     "Mezcla con limón, sal, una cucharada de agua y una de aceite, y deja reposar 10 minutos. Si te gusta el picante, ponle ají."
+    ]
+   },
+   "tip": "Exprime el atún con la tapa de la lata hasta que no suelte líquido. Es la diferencia entre una tortica crocante y una que se deshace."
+  },
+  {
+   "id": "pasta-pollo-crema-maiz",
+   "nombre": "Spaghetti con pollo en crema de maíz",
+   "comidas": [
+    "almuerzo",
+    "cena"
+   ],
+   "dieta": [
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "spaghetti",
+     "por_persona": 100,
+     "opciones": [
+      "12000286"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "pollo",
+     "por_persona": 100,
+     "opciones": [
+      "12001277",
+      "12002595"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "maíz tierno",
+     "por_persona": 85,
+     "opciones": [
+      "12000191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "leche",
+     "por_persona": 100,
+     "opciones": [
+      "12000094"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 25,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 30,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 3,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 8,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 3,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa",
+      "licuadora"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Cocina la pasta en agua con sal y guarda medio pocillo del agua.",
+      "Dora el pollo en cubos con aceite y sal 8 minutos, hasta que no esté rosado. Dora ahí mismo el maíz que no licuaste.",
+      "Haz la crema, mezcla con la pasta y el pollo y suelta la salsa con el agua que guardaste. Termina con cilantro."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Crema de maíz",
+    "pasos": [
+     "Licúa dos tercios del maíz escurrido con la leche y el ajo.",
+     "Hiérvela a fuego bajo con la cebolla sofrita 5 minutos y apaga. Agrega el queso rallado."
+    ]
+   },
+   "tip": "Guarda medio pocillo del agua de la pasta: un chorrito al final vuelve la salsa sedosa sin crema de leche."
+  },
+  {
+   "id": "arepizza-criolla",
+   "nombre": "Arepizza con hogao, maíz y queso dorado",
+   "comidas": [
+    "cena"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "arepa",
+     "por_persona": 2,
+     "opciones": [
+      "12006920"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 60,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 80,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "maíz tierno",
+     "por_persona": 40,
+     "opciones": [
+      "12000191"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 6,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 1,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Haz el hogao bien espeso.",
+      "Tuesta las arepas en sartén 4 minutos por lado.",
+      "Ponles hogao, maíz y queso rallado y tapa la sartén a fuego bajo 4 minutos."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "freidora_de_aire"
+     ],
+     "tiempo_min": 25,
+     "pasos": [
+      "Haz el hogao bien espeso en la estufa.",
+      "Tuesta las arepas en la freidora de aire a 200 °C por 5 minutos.",
+      "Ponles hogao, maíz y queso, y dales 5 minutos más, hasta que el queso dore."
+     ]
+    },
+    {
+     "electrodomesticos": [
+      "estufa",
+      "horno"
+     ],
+     "tiempo_min": 30,
+     "pasos": [
+      "Haz el hogao bien espeso en la estufa.",
+      "Tuesta las arepas en el horno a 220 °C por 8 minutos.",
+      "Ponles hogao, maíz y queso, y hornea 8 minutos más."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Hogao",
+    "pasos": [
+     "Cocina a fuego bajo la cebolla picada con aceite y una pizca de sal, 5 minutos, sin dorarla.",
+     "Agrega el tomate picado y el ajo y deja 10 a 12 minutos, hasta que brille y se sienta espeso."
+    ]
+   },
+   "tip": "Tuesta la arepa por los dos lados antes de ponerle nada: esa costra evita que el hogao la ablande."
+  },
+  {
+   "id": "huevos-ahogados-hogao",
+   "nombre": "Huevos ahogados en hogao con queso y arepa",
+   "comidas": [
+    "desayuno"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "huevo",
+     "por_persona": 2,
+     "opciones": [
+      "12000291",
+      "12003315"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arepa",
+     "por_persona": 1,
+     "opciones": [
+      "12006920"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 100,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 25,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cilantro",
+     "por_persona": 3,
+     "opciones": [
+      "12007450"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 8,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 1,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 25,
+     "pasos": [
+      "Haz el hogao en una sartén y agrégale un chorrito de agua para que quede jugoso.",
+      "Abre huecos, pon los huevos y tapa a fuego bajo 5 a 7 minutos, hasta que cuajen.",
+      "Termina con queso y cilantro. Sirve con arepa asada."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Hogao",
+    "pasos": [
+     "Cocina a fuego bajo la cebolla picada con aceite y una pizca de sal, 5 minutos, sin dorarla.",
+     "Agrega el tomate picado y el ajo y deja 10 a 12 minutos, hasta que brille y se sienta espeso."
+    ]
+   },
+   "tip": "Haz huequitos en el hogao con una cuchara, pon ahí los huevos y tapa: el vapor cuaja la clara. Haz hogao doble y guárdalo tapado en la nevera hasta 3 días."
+  },
+  {
+   "id": "calentado-lentejas",
+   "nombre": "Calentado de lentejas con huevo, hogao y arepa",
+   "comidas": [
+    "desayuno"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo",
+    "sin_lacteos"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "lenteja",
+     "por_persona": 40,
+     "opciones": [
+      "12000042"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arroz",
+     "por_persona": 35,
+     "opciones": [
+      "12002416",
+      "12002073"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "huevo",
+     "por_persona": 1,
+     "opciones": [
+      "12000291",
+      "12003315"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "arepa",
+     "por_persona": 1,
+     "opciones": [
+      "12006920"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 60,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 30,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 2,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 40,
+     "pasos": [
+      "Si no tienes sobras, cocina las lentejas 25 minutos y el arroz 18 minutos.",
+      "Haz el hogao, separa la mitad y mezcla el resto con las lentejas y el arroz. Dora en la sartén 5 minutos, hasta que esté bien caliente.",
+      "Sirve con huevo frito, arepa asada y el hogao que guardaste encima."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Hogao",
+    "pasos": [
+     "Cocina a fuego bajo la cebolla picada con aceite y una pizca de sal, 5 minutos, sin dorarla.",
+     "Agrega el tomate picado y el ajo y deja 10 a 12 minutos, hasta que brille y se sienta espeso."
+    ]
+   },
+   "tip": "Hazlo con arroz y lentejas que sobraron, guardados en la nevera el mismo día. Aplástalo contra la sartén y no lo muevas 3 minutos para que haga pega."
+  },
+  {
+   "id": "cayeye-queso-hogao",
+   "nombre": "Cayeye de plátano verde con queso y hogao",
+   "comidas": [
+    "desayuno"
+   ],
+   "dieta": [
+    "vegetariano",
+    "sin_cerdo"
+   ],
+   "ingredientes": [
+    {
+     "ingrediente": "plátano",
+     "por_persona": 200,
+     "opciones": [
+      "12000110"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "queso campesino",
+     "por_persona": 40,
+     "opciones": [
+      "12006219"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "tomate",
+     "por_persona": 60,
+     "opciones": [
+      "12005556"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "cebolla",
+     "por_persona": 40,
+     "opciones": [
+      "12005767"
+     ],
+     "basico": false
+    },
+    {
+     "ingrediente": "ajo",
+     "por_persona": 1,
+     "opciones": [
+      "12003293"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "aceite",
+     "por_persona": 10,
+     "opciones": [
+      "12004359"
+     ],
+     "basico": true
+    },
+    {
+     "ingrediente": "sal",
+     "por_persona": 2,
+     "opciones": [
+      "12002874"
+     ],
+     "basico": true
+    }
+   ],
+   "variantes": [
+    {
+     "electrodomesticos": [
+      "estufa"
+     ],
+     "tiempo_min": 35,
+     "pasos": [
+      "Cocina el plátano verde en trozos en agua con sal 20 minutos, hasta que esté blando.",
+      "Haz el hogao mientras tanto.",
+      "Aplasta el plátano caliente con un poco de su agua y la mitad del hogao. Sirve con el resto encima y queso rallado."
+     ]
+    }
+   ],
+   "salsa": {
+    "nombre": "Hogao",
+    "pasos": [
+     "Cocina a fuego bajo la cebolla picada con aceite y una pizca de sal, 5 minutos, sin dorarla.",
+     "Agrega el tomate picado y el ajo y deja 10 a 12 minutos, hasta que brille y se sienta espeso."
+    ]
+   },
+   "tip": "En el Magdalena se hace con guineo verde; con plátano verde también funciona. Guarda agua de la cocción y aplasta en caliente con un chorrito: queda cremoso, no seco."
   }
  ]
 }

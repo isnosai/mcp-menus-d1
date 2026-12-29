@@ -12,6 +12,8 @@
   body { margin:0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
   header { background:var(--accent); color:#fff; padding:28px 20px 22px; }
   header h1 { margin:0 0 6px; font-size:28px; }
+  header h1 { display:flex; align-items:center; gap:12px; }
+  header h1 img { border-radius:8px; background:#fff; }
   header p { margin:0; opacity:.9; max-width:760px; }
   main { max-width:1100px; margin:0 auto; padding:20px; display:grid; grid-template-columns: 340px 1fr; gap:20px; }
   @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
@@ -35,6 +37,7 @@
   td, th { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-size:15px; }
   th { font-size:13px; color:var(--muted); font-weight:600; }
   .plato { color:var(--accent); cursor:pointer; text-decoration:underline dotted; }
+  .tip { background:#f1f7e2; border-left:4px solid var(--lime); border-radius:8px; padding:10px 12px; }
   .antes { color:var(--muted); font-size:13px; }
   h2 { font-size:18px; margin:0 0 10px; }
   .seccion { margin:14px 0 4px; font-weight:700; font-size:14px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
@@ -43,6 +46,18 @@
   .avisos { font-size:14px; color:var(--muted); padding-left:18px; }
   .acciones { display:flex; gap:8px; margin:10px 0 0; }
   .acciones button { border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:9px; padding:8px 12px; cursor:pointer; font-weight:600; }
+  .acciones { flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 16px; border:1px solid var(--accent); border-radius:10px; background:#fff; color:var(--accent); font:inherit; font-weight:600; text-decoration:none; cursor:pointer; }
+  .btn.wa { background:#128c4a; border-color:#128c4a; color:#fff; }
+  .btn.pri { background:var(--accent); color:#fff; }
+  .btn:disabled { opacity:.5; cursor:wait; }
+  .btn:focus-visible, input:focus-visible { outline:3px solid var(--lime); outline-offset:2px; }
+  .enviar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; }
+  .enviar h2 { margin:0 8px 0 0; }
+  header .btn { margin-top:14px; }
+  #tiendas { grid-column:1 / -1; scroll-margin-top:12px; }
+  .buscar { display:flex; flex-wrap:wrap; gap:8px; }
+  .buscar input { flex:1 1 220px; min-width:0; min-height:44px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; font-size:16px; }
   dialog { border:0; border-radius:14px; max-width:560px; width:92vw; padding:22px; }
   dialog::backdrop { background:rgba(0,0,0,.35); }
   footer { max-width:1100px; margin:0 auto; padding:10px 20px 40px; color:var(--muted); font-size:13px; }
@@ -53,13 +68,14 @@
 </head>
 <body>
 <header>
-  <h1>🍽️ Menús D1</h1>
-  <p>Dinos cuánta plata hay para la semana y qué hay en tu cocina. Te armamos el menú con productos de D1, la lista de compras en paquetes reales y cuánto sale cada plato. Corre en tu navegador con el mismo planeador del servidor MCP.</p>
+  <h1><img src="logo-d1.png" alt="D1" width="56" height="56"> Menús D1</h1>
+  <p>Dinos cuánta plata hay para la semana y qué hay en tu cocina. Te armamos el menú con productos de D1, la lista de compras en paquetes reales y cuánto sale cada plato. Corre en tu navegador con el mismo planeador del servidor MCP. <b>Proyecto no oficial, sin relación con D1.</b></p>
+  <a class="btn" href="#tiendas">📍 Buscar el D1 más cercano</a>
 </header>
 <main>
   <form class="card" id="f">
     <div class="row">
-      <div><label class="t" for="presupuesto">Presupuesto (COP)</label><input type="number" id="presupuesto" value="150000" min="0" step="5000"></div>
+      <div><label class="t" for="presupuesto">Presupuesto (COP)</label><input type="number" id="presupuesto" inputmode="numeric" placeholder="Opcional" min="0" step="any"></div>
       <div><label class="t" for="dias">Días</label><input type="number" id="dias" value="7" min="1" max="14"></div>
     </div>
     <label class="t" for="personas">Personas</label><input type="number" id="personas" value="2" min="1" max="12">
@@ -75,9 +91,18 @@
     <div id="estado">Cargando el planeador (unos segundos la primera vez)…</div>
   </form>
   <section id="res"><div class="card"><h2>¿Cómo funciona?</h2><p>El planeador elige cada plato por lo que agrega a la compra en paquetes enteros: si ya compraste 2,5 kg de papa, la tortilla del miércoles casi no cuesta papa. Con más presupuesto el menú varía más; con menos, repite los platos más baratos.</p><p>Para usarlo dentro de Claude u otro cliente MCP, mira <a href="https://github.com/isnosai/mcp-menus-d1">el repositorio</a>.</p></div></section>
+  <section class="card" id="tiendas">
+    <h2>📍 Encuentra tu D1 más cercano</h2>
+    <form class="buscar" id="ft">
+      <a class="btn pri" id="cerca" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=tiendas%20D1%20cerca%20de%20m%C3%AD">Cerca de mi ubicación</a>
+      <input id="direccion" type="text" autocomplete="street-address" aria-label="Dirección, barrio o ciudad" placeholder="O escribe: Calle 72 # 10-34, Bogotá">
+      <button type="submit" class="btn">Buscar</button>
+    </form>
+    <p class="antes">Se abre en Google Maps, con las tiendas, sus horarios y cómo llegar. Este sitio no ve ni guarda tu ubicación ni tu dirección.</p>
+  </section>
 </main>
 <footer>
-  Hecho por <a href="https://isnosai.com">Isnos AI</a>. Proyecto abierto y <b>no oficial</b>, sin relación con D1 S.A.S. D1 es una marca de su dueño y se nombra solo para describir de dónde vienen los precios. No es asesoría nutricional; revisa alergias e intolerancias. Los precios son una muestra de páginas públicas de d1.com.co, con su fecha, y pueden haber cambiado; verifica en la app de D1 antes de comprar. Código con licencia MIT.
+  Hecho por <a href="https://isnosai.com">Isnos AI</a>. Proyecto abierto y <b>no oficial</b>, sin relación con D1 S.A.S. El nombre y el logo de D1 son de su dueño y se muestran solo para identificar de dónde vienen los productos y precios. No es asesoría nutricional; revisa alergias e intolerancias. Los precios son una muestra de páginas públicas de d1.com.co, con su fecha, y pueden haber cambiado; verifica en la app de D1 antes de comprar. Código y recetas con <a href="https://github.com/isnosai/mcp-menus-d1/blob/main/LICENSE">licencia MIT</a>, que no cubre el nombre ni el logo de D1.
 </footer>
 <dialog id="dlg"><div id="dlgc"></div><div class="acciones"><button onclick="document.getElementById('dlg').close()">Cerrar</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js" crossorigin="anonymous"></script>
@@ -103,8 +128,6 @@ function fallo(msg) {
   $("estado").innerHTML = esc(msg) + ' Puedes ver <a href="demo.gif">el video de la demo</a> o instalarlo desde <a href="https://github.com/isnosai/mcp-menus-d1">GitHub</a>.';
   $("go").textContent = "No disponible";
 }
-// Mientras carga Pyodide (unos 10 MB), mostrar un resultado ya calculado con los valores por defecto.
-fetch("ejemplo.json").then(r => r.ok ? r.json() : null).then(m => { if (m && !armar) pintar(m, true); }).catch(() => {});
 async function iniciar() {
   if (typeof loadPyodide !== "function") { fallo("No se pudo cargar el motor de Python desde el CDN (¿bloqueador o sin conexión?)."); return; }
   py = await loadPyodide();
@@ -144,32 +167,46 @@ document.getElementById("f").addEventListener("submit", ev => {
   pintar(out);
 });
 
-function pintar(m, esEjemplo = false) {
+function pintar(m) {
   const res = document.getElementById("res");
   if (m.error) { res.innerHTML = `<div class="card"><h2>No se pudo armar</h2><p>${esc(m.error)}</p></div>`; return; }
   const r = m.resumen;
   const alcanza = r.presupuesto_cop == null ? "" : (r.alcanza ? `<small class="ok">Alcanza: sobran ${cop(r.diferencia_cop)}</small>` : `<small class="bad">Faltan ${cop(-r.diferencia_cop)}</small>`);
-  const filas = m.menu.map(d => `<tr><td><b>Día ${d.dia}</b></td><td>${d.comidas.map(c => `${c.comida[0].toUpperCase() + c.comida.slice(1)}: <span class="plato" data-id="${esc(c.receta_id)}">${esc(c.plato)}</span>`).join("<br>")}${(d.antes||[]).map(a => `<div class="antes">⏰ ${esc(a)}</div>`).join("")}</td></tr>`).join("");
+  const filas = m.menu.map(d => `<tr><td><b>Día ${d.dia}</b></td><td>${d.comidas.map(c => `${c.comida[0].toUpperCase() + c.comida.slice(1)}: <span class="plato" data-id="${esc(c.receta_id)}">${esc(c.plato)}</span>${c.salsa ? ` <span title="Con salsa: ${esc(c.salsa)}">🥣</span>` : ""}`).join("<br>")}${(d.antes||[]).map(a => `<div class="antes">⏰ ${esc(a)}</div>`).join("")}</td></tr>`).join("");
   let seccion = null, lista = "";
   for (const f of m.lista_de_compras) {
     const s = f.basico_de_despensa ? "Básicos de despensa" : f.seccion;
     if (s !== seccion) { lista += `<div class="seccion">${esc(s)}</div>`; seccion = s; }
     for (const c of f.compra) lista += `<label class="item"><input type="checkbox"> ${c.paquetes} × ${esc(c.producto)}<span class="p">${cop(c.precio_cop * c.paquetes)}</span></label>`;
   }
-  res.innerHTML = (esEjemplo ? `<p class="antes">Ejemplo con los valores de la izquierda, calculado antes. Cuando cargue el planeador, cambia lo que quieras y oprime Armar menú.</p>` : "") + `
+  res.innerHTML = `
     <div class="stats">
       <div class="stat"><small>Compra en D1</small><b>${cop(r.total_cop)}</b>${alcanza}</div>
       <div class="stat"><small>Por plato</small><b>${cop(r.por_plato_cop)}</b><small>en lo que se usa</small></div>
       <div class="stat"><small>Platos distintos</small><b>${r.platos_distintos}</b><small>en ${r.dias} días para ${r.personas}</small></div>
     </div>
+    <div class="card enviar"><h2>Enviar menú y lista</h2>
+      <a class="btn wa" id="wae" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" id="correo">Correo</a>
+      <a class="btn" id="gmail" target="_blank" rel="noopener">Gmail</a>
+      <button type="button" class="btn" id="compartir" hidden>Más opciones</button>
+      <button type="button" class="btn" id="wa">Copiar</button>
+      <textarea id="watxt" readonly aria-label="Texto del menú" style="display:none;width:100%;height:160px"></textarea>
+    </div>
     <div class="grid2">
-      <div class="card"><h2>Menú</h2><table>${filas}</table><p class="antes">Toca un plato para ver la receta con tus electrodomésticos.</p></div>
-      <div class="card"><h2>Lista de compras</h2>${lista}
-        <div class="acciones"><a id="wae" target="_blank" rel="noopener"><button type="button">Enviar por WhatsApp</button></a><button type="button" id="wa">Copiar texto</button></div>
-        <textarea id="watxt" readonly style="display:none;width:100%;height:160px;margin-top:8px"></textarea></div>
+      <div class="card"><h2>Menú</h2><table>${filas}</table><p class="antes">Toca un plato para ver la receta y su tip. 🥣 = trae salsa casera.</p></div>
+      <div class="card"><h2>Lista de compras</h2>${lista}</div>
     </div>
     <div class="card" style="margin-top:16px"><h2>Avisos</h2><ul class="avisos">${m.avisos.map(a => `<li>${esc(a)}</li>`).join("")}</ul><p class="antes">Precios desde el ${esc(r.precios_desde)}.</p></div>`;
   $("wae").href = "https://wa.me/?text=" + encodeURIComponent(m.texto);
+  const asunto = `Menú de ${r.dias} días y lista de compras`;
+  const correo = "subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(m.texto.replace(/\n/g, "\r\n"));
+  $("correo").href = "mailto:?" + correo;
+  $("gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&su=" + correo.slice("subject=".length);
+  if (navigator.share) {
+    $("compartir").hidden = false;
+    $("compartir").onclick = () => navigator.share({ title: asunto, text: m.texto }).catch(() => {});
+  }
   $("wa").onclick = async () => {
     try { await navigator.clipboard.writeText(m.texto); $("wa").textContent = "¡Copiado!"; }
     catch { const t = $("watxt"); t.style.display = "block"; t.value = m.texto; t.select(); $("wa").textContent = "Selecciona y copia"; }
@@ -183,9 +220,19 @@ function verReceta(id) {
   c.innerHTML = r.error ? `<p>${esc(r.error)}</p>` : `<h2>${esc(r.nombre)}</h2>
     <p class="antes">Para ${esc(r.para_personas)} · ${esc(r.tiempo_min)} min · con ${esc(r.con.map(x => x.replaceAll("_", " ")).join(" y "))}</p>
     <b>Ingredientes</b><ul>${r.ingredientes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
-    <b>Pasos</b><ol>${r.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>`;
+    <b>Pasos</b><ol>${r.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
+    ${r.salsa ? `<b>La salsa: ${esc(r.salsa.nombre)}</b><ol>${r.salsa.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>` : ""}
+    ${r.tip ? `<p class="tip"><b>💡 El tip:</b> ${esc(r.tip)}</p>` : ""}`;
   document.getElementById("dlg").showModal();
 }
+
+// --- D1 más cercano: abre Google Maps, que ubica bien las direcciones colombianas y tiene las tiendas al día. ---
+$("ft").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const dir = $("direccion").value.trim();
+  if (!dir) { $("direccion").focus(); return; }
+  window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`tiendas D1 cerca de ${dir}, Colombia`), "_blank", "noopener");
+});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
