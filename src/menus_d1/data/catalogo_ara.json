@@ -2,7 +2,7 @@
  "_aviso": "Generado por scripts/precios.py. 'folleto', 'tirilla' y 'estante' son precios vistos en Ara; 'ajustado' es un precio viejo de Ara actualizado con un índice; 'estimado' sale de un producto parecido de D1. Proyecto no oficial, sin relación con Ara ni con Jerónimo Martins Colombia S.A.S.",
  "fuente": "https://aratiendas.com/",
  "moneda": "COP",
- "calculado_el": "2026-12-28",
+ "calculado_el": "2026-12-29",
  "equivalencias": {
   "arroz": [
    "ara-arroz-3000",
@@ -368,7 +368,7 @@
    "unidad": "und",
    "precio_cop": 8150,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -381,7 +381,7 @@
    "unidad": "g",
    "precio_cop": 2950,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -394,7 +394,7 @@
    "unidad": "g",
    "precio_cop": 2050,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -407,7 +407,7 @@
    "unidad": "g",
    "precio_cop": 2750,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -420,7 +420,7 @@
    "unidad": "g",
    "precio_cop": 4600,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -433,7 +433,7 @@
    "unidad": "g",
    "precio_cop": 5350,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -446,7 +446,7 @@
    "unidad": "g",
    "precio_cop": 5800,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -459,7 +459,7 @@
    "unidad": "g",
    "precio_cop": 6100,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -472,7 +472,7 @@
    "unidad": "g",
    "precio_cop": 3750,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -485,7 +485,7 @@
    "unidad": "g",
    "precio_cop": 15950,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -496,9 +496,9 @@
    "categoria": "pollo-carne-y-pescado",
    "cantidad": 400,
    "unidad": "g",
-   "precio_cop": 14150,
+   "precio_cop": 14200,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -511,7 +511,7 @@
    "unidad": "g",
    "precio_cop": 19500,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -524,7 +524,7 @@
    "unidad": "g",
    "precio_cop": 9650,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -537,7 +537,7 @@
    "unidad": "und",
    "precio_cop": 5100,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -550,7 +550,7 @@
    "unidad": "und",
    "precio_cop": 2050,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -563,7 +563,7 @@
    "unidad": "g",
    "precio_cop": 5600,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -576,7 +576,7 @@
    "unidad": "g",
    "precio_cop": 4600,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -589,7 +589,7 @@
    "unidad": "g",
    "precio_cop": 13800,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -600,9 +600,9 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 1000,
    "unidad": "g",
-   "precio_cop": 2650,
+   "precio_cop": 3800,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -615,7 +615,7 @@
    "unidad": "g",
    "precio_cop": 3900,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -626,9 +626,9 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 1000,
    "unidad": "g",
-   "precio_cop": 3500,
+   "precio_cop": 3550,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -639,9 +639,9 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 1,
    "unidad": "und",
-   "precio_cop": 1600,
+   "precio_cop": 1150,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -654,7 +654,7 @@
    "unidad": "g",
    "precio_cop": 2950,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
@@ -667,7 +667,7 @@
    "unidad": "und",
    "precio_cop": 600,
    "url": "",
-   "fecha_precio": "2026-12-28",
+   "fecha_precio": "2026-12-29",
    "fuente_precio": "estimado",
    "aproximado": true,
    "margen": 0.2
