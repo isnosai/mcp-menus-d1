@@ -1,8 +1,6 @@
-# 🍽️ Menús D1 y Ara
+# 🍽️ Menús D1 y Ara · MCP
 
-**¿Qué cocino esta semana con la plata que tengo?**
-
-Pensar todos los días qué hacer de comer cansa, y mercar sin un plan sale caro. Dinos dónde mercas, cuánto tienes y cuántos son en casa: te decimos qué cocinar cada día, qué comprar en D1 o Ara y cuánto te cuesta.
+**Dile a Claude cuánta plata tienes y qué hay en tu cocina. Te arma el menú de la semana con productos de D1 o Ara, la lista de compras en paquetes reales y cuánto sale cada plato.**
 
 *Tell Claude your budget and what's in your kitchen. It plans the week's meals with products from D1 or Ara (Colombian discount grocers), a shopping list in real package sizes, and the cost per plate. English below.*
 
@@ -10,11 +8,7 @@ Pensar todos los días qué hacer de comer cansa, y mercar sin un plan sale caro
 
 > ⚠️ Proyecto abierto y **no oficial**, sin relación con D1 S.A.S. ni con Ara (Jerónimo Martins Colombia S.A.S.). Los nombres y logos de D1 y Ara son de sus dueños; se usan solo para identificar de dónde salen los productos y precios, y la licencia MIT de este proyecto no los cubre. Los precios de D1 son una muestra leída de páginas públicas de d1.com.co; los de Ara salen de sus folletos públicos y **la mayoría son aproximados**. Todos llevan fecha y pueden estar desactualizados. No se vende ni se cobra. No es asesoría nutricional: revisa alergias e intolerancias.
 
-### 👉 [Arma tu menú en menus.isnosai.com](https://menus.isnosai.com)
-
-Gratis, sin registrarte y sin instalar nada. Para la mayoría de personas, con eso basta.
-
-**¿Usas Claude en tu computador?** También puedes conectarle Menús D1 y Ara y pedirle el menú conversando ([mira un ejemplo](docs/conversacion-ejemplo.md)). Esa conexión se llama *MCP*: es la forma de darle a un asistente como Claude una herramienta nueva, en este caso la de planear tu mercado. Abajo está [cómo instalarlo](#instalación).
+**[Pruébalo en el navegador](https://menus.isnosai.com)** sin instalar nada · **[Ver una conversación de ejemplo](docs/conversacion-ejemplo.md)**
 
 ---
 
@@ -128,7 +122,7 @@ Los términos de uso de la plataforma de D1 dicen que su uso autorizado es hacer
 
 ### Contribuir
 
-Se buscan recetas (sobre todo de otras regiones), productos de D1 con precio y fecha, y versiones para otras cadenas. Corre las pruebas con `pip install -e . pytest && pytest`. Si cambias precios, recetas o el planeador, actualiza el ejemplo de la página con `python scripts/ejemplo_web.py`. Cada ingrediente debe apuntar a productos que existan en el catálogo; las pruebas lo verifican. Probado con el SDK oficial de MCP para Python 1.30 y 2.3 (ver `.github/workflows/tests.yml`).
+Se buscan recetas (sobre todo de otras regiones), productos de D1 con precio y fecha, y versiones para otras cadenas. Corre las pruebas con `pip install -e . pytest && pytest`. Cada ingrediente debe apuntar a productos que existan en el catálogo; las pruebas lo verifican. Probado con el SDK oficial de MCP para Python 1.30 y 2.3 (ver `.github/workflows/tests.yml`).
 
 ---
 
