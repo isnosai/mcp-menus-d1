@@ -1,0 +1,43 @@
+id,nombre,categoria,cantidad,unidad,ingrediente,referencia_d1
+ara-arroz-3000,Arroz Del Costal 3000 g,despensa,3000,g,arroz,12002416
+ara-arroz-1000,Arroz Doña Pepa 1000 g,despensa,1000,g,arroz,12002073
+ara-aceite-3000,Mezcla de Aceite Vegetal Sonelo 3000 ml,despensa,3000,ml,aceite,12004359
+ara-aceite-900,Aceite Oleocali 900 ml,despensa,900,ml,aceite,12004359
+ara-lenteja-500,Lenteja Del Costal 500 g,despensa,500,g,lenteja,12000042
+ara-frijol-500,Fríjol Nima Diana 500 g,despensa,500,g,fríjol,12000041
+ara-spaghetti-500,Spaghetti A la Mesa 500 g,despensa,500,g,spaghetti,12000286
+ara-harina-1000,Harina de Maíz Blanco Diana 1000 g,despensa,1000,g,harina de maíz,12001208
+ara-panela-912,Panelín Redonda Juan Molienda 912 g,despensa,912,g,panela,12002415
+ara-chocolate-500,Chocolate Tradicional Molenillo 500 g,despensa,500,g,chocolate de mesa,12001919
+ara-huevo-30,Huevos Santa Anita AA x30,lacteos-y-huevos,30,und,huevo,12003315
+ara-muslos-500,Muslos de Pollo Refrigerados 500 g,pollo-carne-y-pescado,500,g,pollo (muslos),12001273
+ara-pechuga-600,Filete de Pechuga Congelada Bucanero 600 g,pollo-carne-y-pescado,600,g,pollo,12002595
+ara-milanesa-279,Milanesa de Pollo Kokoriko 279 g,pollo-carne-y-pescado,279,g,milanesa de pollo,12006081
+ara-leche-900,Leche Entera De la Cuesta 900 ml,lacteos-y-huevos,900,ml,leche,12000094
+ara-pan-450,Pan Tajado Blanco Amapan 450 g,panaderia,450,g,pan tajado,12000050
+ara-atun-170,Atún Rallado en Aceite Costa Blanca 170 g,despensa,170,g,atún,12004370
+ara-cafe-500,Café Molido Monumental 500 g,despensa,500,g,café,12002417
+ara-huevo-12,Huevos AA x12,lacteos-y-huevos,12,und,huevo,12000291
+ara-sal-1000,Sal 1000 g,despensa,1000,g,sal,12002874
+ara-ajo-28,Ajo granulado 28 g,despensa,28,g,ajo,12003293
+ara-garbanzo-500,Garbanzo Del Costal 500 g,despensa,500,g,garbanzo,12000044
+ara-salsa-500,Salsa de tomate 500 g,despensa,500,g,salsa de tomate,12000266
+ara-maiz-340,Maíz tierno 340 g,despensa,340,g,maíz tierno,12000191
+ara-verduras-500,Mezcla de verduras congeladas 500 g,congelados,500,g,verduras congeladas,12002532
+ara-arveja-500,Arveja verde congelada 500 g,congelados,500,g,arveja,12006459
+ara-salchicha-225,Salchicha Tradicional Kai 225 g,carnes-frias,225,g,salchicha,12005816
+ara-molida-500,Carne molida de res 500 g,pollo-carne-y-pescado,500,g,carne molida,12006573
+ara-tilapia-400,Filetes de tilapia 400 g,pollo-carne-y-pescado,400,g,tilapia,12001958
+ara-camaron-400,Camarón precocido 400 g,pollo-carne-y-pescado,400,g,camarón,12001961
+ara-queso-350,Queso campesino 350 g,lacteos-y-huevos,350,g,queso campesino,12006219
+ara-avena-3,Avena lista 3 x 200 ml,lacteos-y-huevos,3,und,avena lista,12003212
+ara-arepa-5,Arepa blanca x5,despensa,5,und,arepa,12006920
+ara-tomate-1000,Tomate chonto 1000 g,frutas-y-verduras,1000,g,tomate,12005556
+ara-cebolla-1000,Cebolla cabezona en malla 1000 g,frutas-y-verduras,1000,g,cebolla,12005767
+ara-papa-2500,Papa pastusa 2500 g,frutas-y-verduras,2500,g,papa,12006191
+ara-zanahoria-1000,Zanahoria 1000 g,frutas-y-verduras,1000,g,zanahoria,12002258
+ara-platano-1000,Plátano 1000 g,frutas-y-verduras,1000,g,plátano,12000110
+ara-limon-1000,Limón Tahití 1000 g,frutas-y-verduras,1000,g,limón,12005541
+ara-aguacate,Aguacate (unidad),frutas-y-verduras,1,und,aguacate,12006122
+ara-cilantro-100,Cilantro 100 g,frutas-y-verduras,100,g,cilantro,12007450
+ara-banano,Banano (unidad),frutas-y-verduras,1,und,fruta (banano),12005468

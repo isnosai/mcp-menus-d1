@@ -585,6 +585,7 @@ class Planeador:
         extras_consumido = self._canasta_base(dias, personas, comidas, extras, canasta.excluir).consumido()
         consumido = canasta.consumido()
         aproximados = sum(c["aproximado"] for f in filas for c in f["compra"])
+        holgura = sum(self.cat.productos[c["id"]].margen * c["precio_cop"] * c["paquetes"] for f in filas for c in f["compra"])
         resumen = {
             "tienda": self.cat.nombre_tienda,
             "productos_con_precio_aproximado": aproximados,
@@ -605,6 +606,12 @@ class Planeador:
             resumen["presupuesto_cop"] = presupuesto
             resumen["alcanza"] = total <= presupuesto
             resumen["diferencia_cop"] = presupuesto - total
+        if aproximados:
+            # Como si todos los precios aproximados fallaran a la vez y hacia el mismo lado: mejor que sobre.
+            resumen["total_minimo_cop"] = int((total - holgura) // 1000 * 1000)
+            resumen["total_maximo_cop"] = int(-(-(total + holgura) // 1000) * 1000)
+            if presupuesto is not None:
+                resumen["alcanza_seguro"] = resumen["total_maximo_cop"] <= presupuesto
         if basicos:
             avisos.append(
                 f"El total incluye {formatear_cop(basicos)} de básicos de despensa (sal, aceite, ajo...). "
@@ -616,7 +623,7 @@ class Planeador:
         )
         nombre = self.cat.nombre_tienda
         if aproximados:
-            avisos.append(f"{aproximados} productos de esta lista tienen precio aproximado: el total en {nombre} puede variar.")
+            avisos.append(f"{aproximados} productos de esta lista tienen precio aproximado: en {nombre} calcula entre {formatear_cop(resumen['total_minimo_cop'])} y {formatear_cop(resumen['total_maximo_cop'])}.")
         avisos.append(f"Precios de una muestra de {self.cat.sitio} con fecha; cambian por tienda y semana. Proyecto no oficial, sin relación con {nombre}.")
         return {
             "resumen": resumen,
@@ -673,8 +680,11 @@ def como_texto(menu: dict[str, Any]) -> str:
         f"Compra en {tienda}: {'≈ ' if aprox else ''}{formatear_cop(r['total_cop'])}",
         f"Cada plato sale a {formatear_cop(r['por_plato_cop'])} en lo que se usa (lo demás queda en la alacena)",
     ]
+    if aprox:
+        lineas.append(f"Lleva entre {formatear_cop(r['total_minimo_cop'])} y {formatear_cop(r['total_maximo_cop'])}")
     if "presupuesto_cop" in r:
-        lineas.append(f"Presupuesto: {formatear_cop(r['presupuesto_cop'])} " + ("✅" if r["alcanza"] else "⚠️ no alcanza"))
+        estado = "⚠️ no alcanza" if not r["alcanza"] else "⚠️ puede quedar justo" if r.get("alcanza_seguro") is False else "✅"
+        lineas.append(f"Presupuesto: {formatear_cop(r['presupuesto_cop'])} {estado}")
     lineas.append("")
     for d in menu["menu"]:
         platos = " · ".join(f"{c['comida'].capitalize()}: {c['plato']}" for c in d["comidas"])

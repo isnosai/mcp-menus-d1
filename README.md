@@ -48,15 +48,27 @@ También trae el prompt `planear_semana` (aparece como comando en Claude Desktop
 
 Todas aceptan `tienda="d1"` (por defecto) o `tienda="ara"`.
 
-### Precios de Ara
+### Base de precios
 
-Ara no publica precios de todo su surtido. El catálogo (`src/menus_d1/data/catalogo_ara.json`) tiene 42 productos:
+`datos/historial_precios.csv` guarda cada precio visto (fecha, tienda, fuente y si era promoción) y nunca borra los anteriores. De ahí `scripts/precios.py` genera los dos catálogos; no se editan a mano.
 
-- **14 con precio leído** en los folletos de aratiendas.com de junio y octubre de 2026 (pueden ser de promoción).
-- **4 de un folleto de febrero de 2026**, marcados como aproximados por viejos.
-- **24 estimados** con el precio por unidad de un producto equivalente de D1, sobre todo fruver. También van marcados.
+D1 publica sus precios. Ara no publica los de todo su surtido, así que sus 42 productos se calculan en este orden:
 
-Lo aproximado se muestra con ≈ y trae `aproximado: true`. Por eso estos datos **no sirven para decir cuál tienda es más barata**.
+1. **Visto:** precio de Ara de los últimos 180 días que no sea promoción (hoy, 6).
+2. **Ajustado:** un precio más viejo de Ara, movido con lo que cambió el producto parecido de D1; si no hay precio de D1 de esa época, con la inflación anual del DANE (hoy, 12; margen ±10%).
+3. **Estimado:** nunca visto en Ara; sale del producto parecido de D1 (hoy, 24, casi todo el fruver; margen ±20%, el error promedio en los 18 productos que sí se pueden comparar).
+
+Los dos últimos llevan ≈ y `aproximado: true`, y el menú da un rango de cuánta plata llevar. Estos datos **no sirven para decir cuál tienda es más barata**.
+
+```bash
+node scripts/leer_d1.js > precios.json            # relee D1 (necesita Playwright)
+python scripts/precios.py agregar-d1 precios.json
+python scripts/precios.py agregar ara ara-papa-2500 9900 --fuente tirilla   # un precio visto en la tienda
+python scripts/precios.py construir
+python scripts/precios.py medir                   # qué tanto falla el cálculo
+```
+
+El flujo `precios` de GitHub Actions hace la lectura de D1 cada martes y abre un pull request con lo que cambió.
 
 ### Instalación
 
@@ -138,7 +150,7 @@ The planner picks each meal by its **marginal cost on a basket bought in whole p
 
 **Install in Claude Desktop** with the JSON config above (`uvx --from git+https://github.com/isnosai/mcp-menus-d1 isnos-mcp-menus-d1`). Python 3.10+. Tested with the official MCP Python SDK 1.30 and 2.3.
 
-**Stores:** every tool takes `tienda="d1"` (default) or `"ara"`. Of the 42 Ara products, 14 prices were read from June and October 2026 flyers; the other 28 are approximate (an old flyer, or estimated from the D1 equivalent) and flagged `aproximado: true`, so do not use them to compare stores.
+**Stores:** every tool takes `tienda="d1"` (default) or `"ara"`. Of the 42 Ara products, 6 have a recent observed price; the other 36 are approximate (an older flyer price moved with an index, or derived from a similar D1 product), flagged `aproximado: true` and given with a range, so do not use them to compare stores. Every observed price is kept in `datos/historial_precios.csv`.
 
 **D1 data:** a dated sample of 49 products read from public d1.com.co product pages. Prices change by store and week. The optional live refresh (`MENUS_D1_EN_VIVO=1`) reads at most 5 product pages per call, honours robots.txt, waits 3 s between requests, caches for 24 h and stops on the first error.
 

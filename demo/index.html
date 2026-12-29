@@ -82,6 +82,7 @@
   .barra i { display:block; height:100%; background:var(--ok); }
   .barra.no i { background:var(--warn); }
   .ok { color:var(--ok); font-weight:600; } .bad { color:var(--warn); font-weight:600; }
+  .justo { color:#8a5a00; font-weight:600; }
   .aprox { margin-top:14px; padding:10px 14px; border-radius:10px; background:#fff6d8; font-size:14.5px; }
   .enviar { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; padding-top:18px; border-top:1px solid var(--line); }
   .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 16px; border:1.5px solid #cdc6b8; border-radius:12px; background:var(--card); color:var(--ink); font-weight:600; text-decoration:none; cursor:pointer; }
@@ -145,7 +146,7 @@
   <fieldset class="tiendas" id="tienda">
     <legend>¿Dónde vas a mercar?</legend>
     <label class="tienda"><input class="sr" type="radio" name="tienda" id="tienda-d1" value="d1" checked><img src="logo-d1.png" alt=""><span><b>D1</b><small>Precios leídos de su página</small></span></label>
-    <label class="tienda"><input class="sr" type="radio" name="tienda" id="tienda-ara" value="ara"><img src="logo-ara.svg" alt=""><span><b>Ara</b><small>Muchos precios aproximados</small></span></label>
+    <label class="tienda"><input class="sr" type="radio" name="tienda" id="tienda-ara" value="ara"><img src="logo-ara.svg" alt=""><span><b>Ara</b><small>Precios aproximados</small></span></label>
     <a class="ir" href="#tiendas">📍 Buscar un&nbsp;<span class="nt">D1</span>&nbsp;cerca</a>
   </fieldset>
 </div></header>
@@ -301,7 +302,8 @@ function pintar(m) {
   if (r.presupuesto_cop != null) {
     const pct = r.presupuesto_cop ? Math.min(100, r.total_cop / r.presupuesto_cop * 100) : 100;
     plata = `<div class="barra ${r.alcanza ? "" : "no"}"><i style="width:${pct}%"></i></div>` + (r.alcanza
-      ? `<p class="ok">Te alcanza y sobran ${cop(r.diferencia_cop)} de ${cop(r.presupuesto_cop)}</p>`
+      ? r.alcanza_seguro === false ? `<p class="justo">Puede quedar justo: si los precios suben, llegaría a ${cop(r.total_maximo_cop)}</p>`
+      : `<p class="ok">Te alcanza y sobran ${cop(r.diferencia_cop)} de ${cop(r.presupuesto_cop)}</p>`
       : `<p class="bad">Faltan ${cop(-r.diferencia_cop)} para completar</p>`);
   }
   const dias = m.menu.map(d => `<div class="dia"><h3>Día ${d.dia}</h3>${d.comidas.map(c => `<button type="button" class="plato" data-id="${esc(c.receta_id)}"><b>${esc(c.plato)}</b><small>${esc(mayus(c.comida))} · ${m.recetas[c.receta_id].tiempo_min} min${c.salsa ? " · con salsa casera" : ""}</small><i aria-hidden="true">›</i></button>`).join("")}${(d.antes || []).map(a => `<p class="remojo">⏰ ${esc(a)}</p>`).join("")}</div>`).join("");
@@ -320,7 +322,7 @@ function pintar(m) {
         <div class="c"><b>${r.platos_distintos}</b><span class="nota">platos distintos</span></div>
       </div>
       ${plata}
-      ${nAprox ? `<p class="aprox"><b>≈ Precio aproximado.</b> ${nAprox} de ${n} productos no tienen precio reciente publicado por ${esc(r.tienda)}: usamos folletos viejos o el precio de algo parecido en D1. Lleva un poco más por si acaso.</p>` : ""}
+      ${nAprox ? `<p class="aprox"><b>Lleva entre ${cop(r.total_minimo_cop)} y ${cop(r.total_maximo_cop)}.</b> ${esc(r.tienda)} no publica todos sus precios: los ${nAprox} marcados con ≈ son calculados.</p>` : ""}
       <div class="enviar">
         <a class="btn wa" id="wae" target="_blank" rel="noopener">Enviar por WhatsApp</a>
         <a class="btn" id="correo">Correo</a>

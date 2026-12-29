@@ -1,7 +1,8 @@
 {
- "_aviso": "Productos de Ara. Los de fuente \"folleto\" se leyeron de los folletos públicos de aratiendas.com de febrero, junio y octubre de 2026; los de febrero se marcan aproximados. Los de fuente \"estimado\" no tienen precio publicado: se calculan con el precio de un producto equivalente de D1 y siempre van marcados aproximados. Proyecto no oficial, sin relación con Ara ni con Jerónimo Martins Colombia S.A.S.",
+ "_aviso": "Generado por scripts/precios.py. 'folleto', 'tirilla' y 'estante' son precios vistos en Ara; 'ajustado' es un precio viejo de Ara actualizado con un índice; 'estimado' sale de un producto parecido de D1. Proyecto no oficial, sin relación con Ara ni con Jerónimo Martins Colombia S.A.S.",
  "fuente": "https://aratiendas.com/",
  "moneda": "COP",
+ "calculado_el": "2026-12-28",
  "equivalencias": {
   "arroz": [
    "ara-arroz-3000",
@@ -135,7 +136,8 @@
    "url": "https://aratiendas.com/wp-content/uploads/2026/10/folleto-s41-ahorro.pdf",
    "fecha_precio": "2026-10-08",
    "fuente_precio": "folleto",
-   "aproximado": false
+   "aproximado": false,
+   "margen": 0.0
   },
   {
    "id": "ara-arroz-1000",
@@ -143,11 +145,12 @@
    "categoria": "despensa",
    "cantidad": 1000,
    "unidad": "g",
-   "precio_cop": 4990,
+   "precio_cop": 5200,
    "url": "https://aratiendas.com/wp-content/uploads/2026/06/Folleto-S26_TiendasARA_Nacional_205x27cm_NACIONAL-copia.pdf",
    "fecha_precio": "2026-06-25",
-   "fuente_precio": "folleto",
-   "aproximado": false
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-aceite-3000",
@@ -159,7 +162,8 @@
    "url": "https://aratiendas.com/wp-content/uploads/2026/10/folleto-s41-ahorro.pdf",
    "fecha_precio": "2026-10-08",
    "fuente_precio": "folleto",
-   "aproximado": false
+   "aproximado": false,
+   "margen": 0.0
   },
   {
    "id": "ara-aceite-900",
@@ -167,11 +171,12 @@
    "categoria": "despensa",
    "cantidad": 900,
    "unidad": "ml",
-   "precio_cop": 7890,
+   "precio_cop": 8200,
    "url": "https://aratiendas.com/wp-content/uploads/2026/06/Folleto-S26_TiendasARA_Nacional_205x27cm_NACIONAL-copia.pdf",
    "fecha_precio": "2026-06-25",
-   "fuente_precio": "folleto",
-   "aproximado": false
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-lenteja-500",
@@ -183,7 +188,8 @@
    "url": "https://aratiendas.com/wp-content/uploads/2026/10/folleto-s41-ahorro.pdf",
    "fecha_precio": "2026-10-08",
    "fuente_precio": "folleto",
-   "aproximado": false
+   "aproximado": false,
+   "margen": 0.0
   },
   {
    "id": "ara-frijol-500",
@@ -191,11 +197,12 @@
    "categoria": "despensa",
    "cantidad": 500,
    "unidad": "g",
-   "precio_cop": 5690,
+   "precio_cop": 5900,
    "url": "https://aratiendas.com/wp-content/uploads/2026/06/Folleto-S26_TiendasARA_Nacional_205x27cm_NACIONAL-copia.pdf",
    "fecha_precio": "2026-06-25",
-   "fuente_precio": "folleto",
-   "aproximado": false
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-spaghetti-500",
@@ -203,11 +210,12 @@
    "categoria": "despensa",
    "cantidad": 500,
    "unidad": "g",
-   "precio_cop": 1980,
+   "precio_cop": 2050,
    "url": "https://aratiendas.com/wp-content/uploads/2026/06/Folleto-S26_TiendasARA_Nacional_205x27cm_NACIONAL-copia.pdf",
    "fecha_precio": "2026-06-25",
-   "fuente_precio": "folleto",
-   "aproximado": false
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-harina-1000",
@@ -219,7 +227,8 @@
    "url": "https://aratiendas.com/wp-content/uploads/2026/10/folleto-s41-ahorro.pdf",
    "fecha_precio": "2026-10-08",
    "fuente_precio": "folleto",
-   "aproximado": false
+   "aproximado": false,
+   "margen": 0.0
   },
   {
    "id": "ara-panela-912",
@@ -231,7 +240,8 @@
    "url": "https://aratiendas.com/wp-content/uploads/2026/10/folleto-s41-ahorro.pdf",
    "fecha_precio": "2026-10-08",
    "fuente_precio": "folleto",
-   "aproximado": false
+   "aproximado": false,
+   "margen": 0.0
   },
   {
    "id": "ara-chocolate-500",
@@ -239,11 +249,12 @@
    "categoria": "despensa",
    "cantidad": 500,
    "unidad": "g",
-   "precio_cop": 9760,
+   "precio_cop": 10100,
    "url": "https://aratiendas.com/wp-content/uploads/2026/06/Folleto-S26_TiendasARA_Nacional_205x27cm_NACIONAL-copia.pdf",
    "fecha_precio": "2026-06-25",
-   "fuente_precio": "folleto",
-   "aproximado": false
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-huevo-30",
@@ -251,11 +262,12 @@
    "categoria": "lacteos-y-huevos",
    "cantidad": 30,
    "unidad": "und",
-   "precio_cop": 16990,
+   "precio_cop": 17600,
    "url": "https://aratiendas.com/wp-content/uploads/2026/06/Folleto-S26_TiendasARA_Nacional_205x27cm_NACIONAL-copia.pdf",
    "fecha_precio": "2026-06-25",
-   "fuente_precio": "folleto",
-   "aproximado": false
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-muslos-500",
@@ -263,11 +275,12 @@
    "categoria": "pollo-carne-y-pescado",
    "cantidad": 500,
    "unidad": "g",
-   "precio_cop": 6740,
+   "precio_cop": 7000,
    "url": "https://aratiendas.com/wp-content/uploads/2026/06/Folleto-S26_TiendasARA_Nacional_205x27cm_NACIONAL-copia.pdf",
    "fecha_precio": "2026-06-25",
-   "fuente_precio": "folleto",
-   "aproximado": false
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-pechuga-600",
@@ -279,7 +292,8 @@
    "url": "https://aratiendas.com/wp-content/uploads/2026/10/folleto-s41-ahorro.pdf",
    "fecha_precio": "2026-10-08",
    "fuente_precio": "folleto",
-   "aproximado": false
+   "aproximado": false,
+   "margen": 0.0
   },
   {
    "id": "ara-milanesa-279",
@@ -287,11 +301,12 @@
    "categoria": "pollo-carne-y-pescado",
    "cantidad": 279,
    "unidad": "g",
-   "precio_cop": 9890,
+   "precio_cop": 10250,
    "url": "https://aratiendas.com/wp-content/uploads/2026/06/Folleto-S26_TiendasARA_Nacional_205x27cm_NACIONAL-copia.pdf",
    "fecha_precio": "2026-06-25",
-   "fuente_precio": "folleto",
-   "aproximado": false
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-leche-900",
@@ -299,11 +314,12 @@
    "categoria": "lacteos-y-huevos",
    "cantidad": 900,
    "unidad": "ml",
-   "precio_cop": 3450,
+   "precio_cop": 3700,
    "url": "https://aratiendas.com/wp-content/uploads/2026/02/DIGITAL-NACIONAL-_-S6-VF.pdf",
    "fecha_precio": "2026-02-05",
-   "fuente_precio": "folleto",
-   "aproximado": true
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-pan-450",
@@ -311,11 +327,12 @@
    "categoria": "panaderia",
    "cantidad": 450,
    "unidad": "g",
-   "precio_cop": 3240,
+   "precio_cop": 3450,
    "url": "https://aratiendas.com/wp-content/uploads/2026/02/DIGITAL-NACIONAL-_-S6-VF.pdf",
    "fecha_precio": "2026-02-05",
-   "fuente_precio": "folleto",
-   "aproximado": true
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-atun-170",
@@ -323,11 +340,12 @@
    "categoria": "despensa",
    "cantidad": 170,
    "unidad": "g",
-   "precio_cop": 3450,
+   "precio_cop": 3700,
    "url": "https://aratiendas.com/wp-content/uploads/2026/02/DIGITAL-NACIONAL-_-S6-VF.pdf",
    "fecha_precio": "2026-02-05",
-   "fuente_precio": "folleto",
-   "aproximado": true
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-cafe-500",
@@ -335,11 +353,12 @@
    "categoria": "despensa",
    "cantidad": 500,
    "unidad": "g",
-   "precio_cop": 19900,
+   "precio_cop": 21100,
    "url": "https://aratiendas.com/wp-content/uploads/2026/02/DIGITAL-NACIONAL-_-S6-VF.pdf",
    "fecha_precio": "2026-02-05",
-   "fuente_precio": "folleto",
-   "aproximado": true
+   "fuente_precio": "ajustado",
+   "aproximado": true,
+   "margen": 0.1
   },
   {
    "id": "ara-huevo-12",
@@ -347,11 +366,12 @@
    "categoria": "lacteos-y-huevos",
    "cantidad": 12,
    "unidad": "und",
-   "precio_cop": 7500,
+   "precio_cop": 8150,
    "url": "",
    "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-sal-1000",
@@ -359,11 +379,12 @@
    "categoria": "despensa",
    "cantidad": 1000,
    "unidad": "g",
-   "precio_cop": 2900,
+   "precio_cop": 2950,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-ajo-28",
@@ -371,11 +392,12 @@
    "categoria": "despensa",
    "cantidad": 28,
    "unidad": "g",
-   "precio_cop": 2000,
+   "precio_cop": 2050,
    "url": "",
-   "fecha_precio": "2026-11-22",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-garbanzo-500",
@@ -383,11 +405,12 @@
    "categoria": "despensa",
    "cantidad": 500,
    "unidad": "g",
-   "precio_cop": 2650,
+   "precio_cop": 2750,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-salsa-500",
@@ -395,11 +418,12 @@
    "categoria": "despensa",
    "cantidad": 500,
    "unidad": "g",
-   "precio_cop": 4500,
+   "precio_cop": 4600,
    "url": "",
-   "fecha_precio": "2026-12-24",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-maiz-340",
@@ -407,35 +431,38 @@
    "categoria": "despensa",
    "cantidad": 340,
    "unidad": "g",
-   "precio_cop": 5250,
+   "precio_cop": 5350,
    "url": "",
    "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-verduras-500",
-   "nombre": "Mezcla de Vegetales Sembralta 500 g",
+   "nombre": "Mezcla de verduras congeladas 500 g",
    "categoria": "congelados",
    "cantidad": 500,
    "unidad": "g",
-   "precio_cop": 5700,
+   "precio_cop": 5800,
    "url": "",
    "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-arveja-500",
-   "nombre": "Arveja Sembralta 500 g",
+   "nombre": "Arveja verde congelada 500 g",
    "categoria": "congelados",
    "cantidad": 500,
    "unidad": "g",
-   "precio_cop": 6000,
+   "precio_cop": 6100,
    "url": "",
    "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-salchicha-225",
@@ -443,11 +470,12 @@
    "categoria": "carnes-frias",
    "cantidad": 225,
    "unidad": "g",
-   "precio_cop": 3700,
+   "precio_cop": 3750,
    "url": "",
-   "fecha_precio": "2026-12-16",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-molida-500",
@@ -455,11 +483,12 @@
    "categoria": "pollo-carne-y-pescado",
    "cantidad": 500,
    "unidad": "g",
-   "precio_cop": 15700,
+   "precio_cop": 15950,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-tilapia-400",
@@ -467,11 +496,12 @@
    "categoria": "pollo-carne-y-pescado",
    "cantidad": 400,
    "unidad": "g",
-   "precio_cop": 13950,
+   "precio_cop": 14150,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-camaron-400",
@@ -479,11 +509,12 @@
    "categoria": "pollo-carne-y-pescado",
    "cantidad": 400,
    "unidad": "g",
-   "precio_cop": 19200,
+   "precio_cop": 19500,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-queso-350",
@@ -491,11 +522,12 @@
    "categoria": "lacteos-y-huevos",
    "cantidad": 350,
    "unidad": "g",
-   "precio_cop": 9500,
+   "precio_cop": 9650,
    "url": "",
    "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-avena-3",
@@ -503,11 +535,12 @@
    "categoria": "lacteos-y-huevos",
    "cantidad": 3,
    "unidad": "und",
-   "precio_cop": 5000,
+   "precio_cop": 5100,
    "url": "",
-   "fecha_precio": "2026-11-04",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-arepa-5",
@@ -515,11 +548,12 @@
    "categoria": "despensa",
    "cantidad": 5,
    "unidad": "und",
-   "precio_cop": 2000,
+   "precio_cop": 2050,
    "url": "",
    "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-tomate-1000",
@@ -527,11 +561,12 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 1000,
    "unidad": "g",
-   "precio_cop": 5500,
+   "precio_cop": 5600,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-cebolla-1000",
@@ -539,11 +574,12 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 1000,
    "unidad": "g",
-   "precio_cop": 4500,
+   "precio_cop": 4600,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-papa-2500",
@@ -551,11 +587,12 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 2500,
    "unidad": "g",
-   "precio_cop": 13600,
+   "precio_cop": 13800,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-zanahoria-1000",
@@ -563,11 +600,12 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 1000,
    "unidad": "g",
-   "precio_cop": 3100,
+   "precio_cop": 2650,
    "url": "",
-   "fecha_precio": "2026-12-24",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-platano-1000",
@@ -575,11 +613,12 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 1000,
    "unidad": "g",
-   "precio_cop": 3800,
+   "precio_cop": 3900,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-limon-1000",
@@ -587,11 +626,12 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 1000,
    "unidad": "g",
-   "precio_cop": 3450,
+   "precio_cop": 3500,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-aguacate",
@@ -599,11 +639,12 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 1,
    "unidad": "und",
-   "precio_cop": 1100,
+   "precio_cop": 1600,
    "url": "",
    "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-cilantro-100",
@@ -611,11 +652,12 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 100,
    "unidad": "g",
-   "precio_cop": 2900,
+   "precio_cop": 2950,
    "url": "",
    "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   },
   {
    "id": "ara-banano",
@@ -623,11 +665,12 @@
    "categoria": "frutas-y-verduras",
    "cantidad": 1,
    "unidad": "und",
-   "precio_cop": 550,
+   "precio_cop": 600,
    "url": "",
-   "fecha_precio": "2026-12-27",
+   "fecha_precio": "2026-12-28",
    "fuente_precio": "estimado",
-   "aproximado": true
+   "aproximado": true,
+   "margen": 0.2
   }
  ]
 }
