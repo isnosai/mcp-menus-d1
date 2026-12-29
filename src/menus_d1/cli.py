@@ -6,12 +6,13 @@ import argparse
 import json
 import sys
 
-from .catalog import Catalogo
+from .catalog import TIENDAS, Catalogo
 from .planner import Planeador, como_texto
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="menus-d1-demo", description="Arma un menú con productos de D1 (proyecto no oficial).")
+    p = argparse.ArgumentParser(prog="menus-d1-demo", description="Arma un menú con productos de D1 o Ara (proyecto no oficial).")
+    p.add_argument("--tienda", choices=list(TIENDAS), default="d1")
     p.add_argument("--presupuesto", type=int, help="Presupuesto total en COP, p. ej. 150000")
     p.add_argument("--dias", type=int, default=7)
     p.add_argument("--personas", type=int, default=2)
@@ -24,7 +25,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true", help="Salida completa en JSON")
     a = p.parse_args(argv)
     try:
-        menu = Planeador(Catalogo.cargar()).armar_menu(
+        menu = Planeador(Catalogo.cargar(tienda=a.tienda)).armar_menu(
             dias=a.dias, personas=a.personas, presupuesto_cop=a.presupuesto, electrodomesticos=a.con,
             comidas=a.comidas, dieta=a.dieta, evitar=a.evitar, tengo_en_casa=a.tengo, incluir_fruta=not a.sin_fruta,
         )

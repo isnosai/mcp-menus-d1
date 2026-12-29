@@ -1,4 +1,4 @@
-"""Catálogo de productos de D1 (muestra local + precios cacheados opcionales)."""
+"""Catálogo de productos por tienda (muestra local + precios cacheados opcionales de D1)."""
 
 from __future__ import annotations
 
@@ -8,6 +8,12 @@ from dataclasses import dataclass, field
 from importlib import resources
 from pathlib import Path
 from typing import Any
+
+
+TIENDAS = {
+    "d1": {"nombre": "D1", "archivo": "catalogo_d1.json", "sitio": "d1.com.co"},
+    "ara": {"nombre": "Ara", "archivo": "catalogo_ara.json", "sitio": "aratiendas.com"},
+}
 
 
 def normalizar(texto: str) -> str:
@@ -26,7 +32,8 @@ class Producto:
     precio_cop: int
     url: str
     fecha_precio: str
-    fuente_precio: str = "muestra"  # "muestra" o "en_vivo"
+    fuente_precio: str = "muestra"  # "muestra", "folleto", "en_vivo"...
+    aproximado: bool = False  # el precio es una estimación, no una lectura de la tienda
 
     @property
     def precio_por_unidad(self) -> float:
@@ -42,6 +49,7 @@ class Producto:
             "precio_texto": formatear_cop(self.precio_cop),
             "fecha_precio": self.fecha_precio,
             "fuente_precio": self.fuente_precio,
+            "aproximado": self.aproximado,
             "url": self.url,
         }
 
@@ -60,16 +68,29 @@ class Catalogo:
     productos: dict[str, Producto]
     aviso: str = ""
     sobrescritos: set[str] = field(default_factory=set)
+    tienda: str = "d1"
+    # Ingrediente del recetario -> productos de esta tienda. Vacío: las recetas ya apuntan a sus productos (D1).
+    equivalencias: dict[str, list[str]] = field(default_factory=dict)
+
+    @property
+    def nombre_tienda(self) -> str:
+        return TIENDAS[self.tienda]["nombre"]
+
+    @property
+    def sitio(self) -> str:
+        return TIENDAS[self.tienda]["sitio"]
 
     @classmethod
-    def cargar(cls, ruta: Path | None = None, cache_precios: dict[str, dict] | None = None) -> "Catalogo":
+    def cargar(cls, ruta: Path | None = None, cache_precios: dict[str, dict] | None = None, tienda: str = "d1") -> "Catalogo":
+        if tienda not in TIENDAS:
+            raise ValueError(f"No conozco la tienda '{tienda}'. Tiendas: " + ", ".join(TIENDAS) + ".")
         if ruta is None:
-            texto = resources.files("menus_d1.data").joinpath("catalogo_d1.json").read_text("utf-8")
+            texto = resources.files("menus_d1.data").joinpath(TIENDAS[tienda]["archivo"]).read_text("utf-8")
         else:
             texto = Path(ruta).read_text("utf-8")
         datos = json.loads(texto)
         productos = {p["id"]: Producto(**p) for p in datos["productos"]}
-        cat = cls(productos=productos, aviso=datos.get("_aviso", ""))
+        cat = cls(productos=productos, aviso=datos.get("_aviso", ""), tienda=tienda, equivalencias=datos.get("equivalencias", {}))
         if cache_precios:
             cat.aplicar_precios(cache_precios)
         return cat

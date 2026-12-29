@@ -236,3 +236,42 @@ def test_menu_incluye_platos_con_salsa_si_hay_presupuesto():
     m = PL.armar_menu(dias=7, personas=2, presupuesto_cop=180000, electrodomesticos=["estufa"])
     assert m["resumen"]["alcanza"]
     assert sum("salsa" in c for d in m["menu"] for c in d["comidas"]) >= 5
+
+
+# --- Ara -----------------------------------------------------------------------
+
+ARA = Catalogo.cargar(tienda="ara")
+PL_ARA = Planeador(ARA)
+
+
+def test_ara_cubre_el_recetario_con_las_mismas_unidades():
+    assert {r.id for r in PL_ARA.recetas} == {r.id for r in PL.recetas}
+    for r in cargar_recetas():
+        for ing in r.ingredientes:
+            ids = ARA.equivalencias[ing["ingrediente"]]
+            assert {ARA.productos[i].unidad for i in ids} == {CAT.productos[ing["opciones"][0]].unidad}, ing["ingrediente"]
+    grupos = [set(g) for g in ARA.equivalencias.values()]
+    assert sum(map(len, grupos)) == len(set().union(*grupos)) == len(ARA.productos)
+
+
+def test_ara_marca_los_precios_que_no_leyo_en_un_folleto_reciente():
+    for p in ARA.productos.values():
+        assert p.aproximado == (p.fuente_precio == "estimado" or p.fecha_precio < "2026-06-01"), p.id
+        assert p.url.startswith("https://aratiendas.com/") == (p.fuente_precio == "folleto"), p.id
+    assert not any(p.aproximado for p in CAT.productos.values())
+
+
+def test_menu_de_ara_usa_solo_productos_de_ara_y_avisa():
+    m = PL_ARA.armar_menu(dias=7, personas=2, presupuesto_cop=180000, electrodomesticos=["estufa", "licuadora"])
+    compra = [c for f in m["lista_de_compras"] for c in f["compra"]]
+    assert compra and all(c["id"].startswith("ara-") for c in compra)
+    assert m["resumen"]["tienda"] == "Ara" and m["resumen"]["alcanza"]
+    assert m["resumen"]["productos_con_precio_aproximado"] == sum(c["aproximado"] for c in compra) > 0
+    texto = como_texto(m)
+    assert "Compra en Ara: ≈" in texto and "no oficial de Ara" in texto and "D1" not in texto
+    assert not any("D1" in a for a in m["avisos"])
+
+
+def test_tienda_desconocida():
+    with pytest.raises(ValueError):
+        Catalogo.cargar(tienda="otra")
