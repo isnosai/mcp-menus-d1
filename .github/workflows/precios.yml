@@ -1,5 +1,7 @@
 # Relee los precios de D1 cada semana, recalcula Ara y abre un pull request para revisarlo.
-# Necesita: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+# Para que el pull request se abra solo: Settings > Actions > General > Workflow permissions >
+# "Allow GitHub Actions to create and approve pull requests". Si está apagado, el flujo deja los
+# precios en una rama y abre un issue con el enlace para crear el pull request a mano.
 name: precios
 on:
   schedule:
@@ -8,13 +10,14 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 jobs:
   actualizar:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
@@ -34,4 +37,19 @@ jobs:
           git add datos src/menus_d1/data
           git commit -m "Actualiza precios"
           git push origin "$rama"
-          gh pr create --title "Actualiza precios" --body-file "$RUNNER_TEMP/cambios.md" --base main --head "$rama"
+          if gh pr create --title "Actualiza precios" --body-file "$RUNNER_TEMP/cambios.md" --base main --head "$rama"; then
+            exit 0
+          fi
+          # GitHub no dejó que la automatización abriera el pull request: se avisa con un issue.
+          enlace="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$rama?expand=1"
+          {
+            echo "Los precios nuevos quedaron en la rama \`$rama\`, pero GitHub no dejó que la automatización abriera el pull request."
+            echo
+            echo "Ábrelo aquí para revisarlos: $enlace"
+            echo
+            echo "Para que la próxima vez se abra solo: Settings > Actions > General > Workflow permissions > marca \"Allow GitHub Actions to create and approve pull requests\"."
+            echo
+            cat "$RUNNER_TEMP/cambios.md"
+          } > "$RUNNER_TEMP/aviso.md"
+          echo "::warning::No se pudo abrir el pull request; los precios están en la rama $rama"
+          gh issue create --title "Precios del $(date +%F) listos para revisar" --body-file "$RUNNER_TEMP/aviso.md"
