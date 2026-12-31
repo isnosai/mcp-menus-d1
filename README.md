@@ -19,14 +19,16 @@
 ```
 Tú:     Somos 2, tenemos $120.000 para 5 días, estufa y freidora de aire.
         Ya tenemos sal, aceite y ajo.
-Claude: Te alcanza: la compra en D1 sale en $109.630 y cada plato
-        sale a unos $2.800 en lo que se usa.
-        Día 1: salchipapa casera · tortilla de papa con arroz
-        Día 2: pasta con atún · sudado de pollo
+Claude: Te alcanza: la compra en D1 sale en $116.880 y cada plato
+        sale a unos $2.900 en lo que se usa.
+        Día 1: tortilla de papa con arroz · patacón pisao con pollo en hogao
+        Día 2: pollo glaseado al limón y panela · pasta con atún
         ...
-        ⏰ El día 3 en la noche remoja los fríjoles y los garbanzos.
-        🛒 1 × Papa Capira 2500 g, 2 × Arroz Diana 500 g, ...
+        ⏰ El día 2 en la noche remoja los garbanzos para el día 3.
+        🛒 1 × Papa Capira 2500 g, 3 × Arroz Diana 500 g, ...
 ```
+
+*Cifras de una corrida real con los precios de D1 del 29 de diciembre de 2026. Los precios se actualizan cada semana, así que tu resultado puede cambiar.*
 
 - **Presupuesto real:** suma paquetes enteros, como en la caja. Si compras 2,5 kg de papa el lunes, la tortilla del miércoles casi no cuesta papa: el planeador elige cada plato por lo que agrega a la compra.
 - **Electrodomésticos:** cada receta tiene versiones para estufa, horno, freidora de aire, olla arrocera, olla a presión, microondas, licuadora o sanduchera. Si solo tienes microondas, solo salen recetas de microondas.
